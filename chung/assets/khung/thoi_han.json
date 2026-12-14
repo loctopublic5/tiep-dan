@@ -1,0 +1,13 @@
+{
+  "_ghi_chu": "Thời hạn từng bước xử lý đơn và giải quyết khiếu nại, tố cáo, dùng cho don-doc, kntc-thu-tuc. Số ngày KHÔNG điền từ trí nhớ: tra bằng tra-cuu-luat (kho luật), điền so_ngay + loai_ngay (lam_viec | lich) + dieu + can_cu (mã trong can_cu.json), rồi cán bộ đổi da_kiem_tra thành true. Còn rỗng thì skill in «CẦN ĐIỀN: thời hạn» và không tính quá hạn.",
+  "_cap_nhat": "2026-12-14",
+  "buoc": [
+    { "ma": "xu_ly_don", "ten": "Xử lý đơn (phân loại, giao, chuyển, hướng dẫn) kể từ ngày nhận", "so_ngay": null, "loai_ngay": "", "dieu": "", "can_cu": "tt_05_2021", "da_kiem_tra": false },
+    { "ma": "kn_thu_ly", "ten": "Khiếu nại: xem xét thụ lý kể từ ngày nhận đơn", "so_ngay": null, "loai_ngay": "", "dieu": "", "can_cu": "luat_khieu_nai", "da_kiem_tra": false },
+    { "ma": "kn_giai_quyet_lan_dau", "ten": "Khiếu nại lần đầu: giải quyết kể từ ngày thụ lý", "so_ngay": null, "loai_ngay": "", "dieu": "", "can_cu": "luat_khieu_nai", "da_kiem_tra": false },
+    { "ma": "kn_giai_quyet_phuc_tap", "ten": "Khiếu nại lần đầu, vụ việc phức tạp", "so_ngay": null, "loai_ngay": "", "dieu": "", "can_cu": "luat_khieu_nai", "da_kiem_tra": false },
+    { "ma": "tc_thu_ly", "ten": "Tố cáo: xem xét thụ lý kể từ ngày nhận", "so_ngay": null, "loai_ngay": "", "dieu": "", "can_cu": "luat_to_cao", "da_kiem_tra": false },
+    { "ma": "tc_giai_quyet", "ten": "Tố cáo: giải quyết kể từ ngày thụ lý", "so_ngay": null, "loai_ngay": "", "dieu": "", "can_cu": "luat_to_cao", "da_kiem_tra": false },
+    { "ma": "tc_gia_han", "ten": "Tố cáo: gia hạn giải quyết", "so_ngay": null, "loai_ngay": "", "dieu": "", "can_cu": "luat_to_cao", "da_kiem_tra": false }
+  ]
+}

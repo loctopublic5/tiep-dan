@@ -1,0 +1,16 @@
+{
+  "_ghi_chu": "Lĩnh vực đơn → đơn vị thường được giao tham mưu giải quyết. tiep-nhan-don chỉ ĐỀ XUẤT từ bảng này; cán bộ chốt. Lập từ PL 01–05 kèm CV 5359/UBND-NC ngày 22/10/2026 và các văn bản giao năm 2026. Phòng ban sắp xếp lại từ 01/10/2026: cán bộ soát lại từng dòng rồi đổi da_kiem_tra thành true.",
+  "_cap_nhat": "2026-12-14",
+  "_nhan_bieu": "Chữ so_don.js ghi vào cột Lĩnh vực của biểu theo dõi (lấy theo cách biểu năm 2026 đang ghi: Đất đai, GPMB, VPTTXD, Tư pháp, Môi trường, Khác). Cán bộ đổi nếu muốn ghi khác.",
+  "da_kiem_tra": false,
+  "linh_vuc": [
+    { "ma": "dat_dai", "nhan_bieu": "Đất đai", "ten": "Đất đai (cấp GCN, tranh chấp, lấn chiếm, chuyển mục đích)", "don_vi": "Phòng Hạ tầng - Nông nghiệp và Môi trường", "can_cu": "PL 05" },
+    { "ma": "gpmb", "nhan_bieu": "GPMB", "ten": "Bồi thường, hỗ trợ, tái định cư, GPMB dự án", "don_vi": "Ban Quản lý dự án Đầu tư - Hạ tầng", "can_cu": "" },
+    { "ma": "xay_dung_trat_tu_do_thi", "nhan_bieu": "VPTTXD", "ten": "Xây dựng, trật tự đô thị, môi trường", "don_vi": "Phòng Hạ tầng - Nông nghiệp và Môi trường", "can_cu": "PL 05" },
+    { "ma": "kinh_te", "nhan_bieu": "Khác", "ten": "Kinh tế, tài chính, kinh doanh", "don_vi": "Phòng Kinh tế", "can_cu": "" },
+    { "ma": "van_hoa_xa_hoi", "nhan_bieu": "Khác", "ten": "Văn hóa, giáo dục, y tế, chính sách xã hội", "don_vi": "Phòng Văn hóa - Xã hội", "can_cu": "" },
+    { "ma": "noi_vu_tu_phap", "nhan_bieu": "Tư pháp", "ten": "Cán bộ, công chức; hộ tịch, chứng thực; hòa giải; thi đua khen thưởng", "don_vi": "Phòng Nội vụ - Tư pháp", "can_cu": "PL 02" },
+    { "ma": "hanh_chinh_tiep_dan", "nhan_bieu": "Khác", "ten": "Thủ tục hành chính, thái độ tiếp dân, văn phòng", "don_vi": "Văn phòng HĐND và UBND xã", "can_cu": "PL 01" },
+    { "ma": "an_ninh_trat_tu", "nhan_bieu": "Khác", "ten": "An ninh, trật tự", "don_vi": "Công an xã", "can_cu": "" }
+  ]
+}

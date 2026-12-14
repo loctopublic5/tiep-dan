@@ -1,0 +1,510 @@
+{
+  "_ghi_chu": "Hạt giống kho luật (kho_luat.js khoi-tao chép sang <gốc>/Kho luật/danh_muc.json — kho mới là bản sống). Mã văn bản trùng noi_vu-tu_phap ở các văn bản chung, để hai plugin dùng chung được một kho. kiem_tra: [{ngay, bac A|B|C, bang, noi_dung, link}]. da_kiem_tra: cán bộ xác nhận. Trích căn cứ chỉ khi có kiem_tra bậc A/B trong 30 ngày; không thì in «CẦN XEM: căn cứ chưa kiểm tra».",
+  "_cap_nhat": "2026-12-14",
+  "_trang_thai": "Khung GĐ0: danh mục văn bản, chưa có quy định cụ thể. Các văn bản pháp luật trong thư mục tiếp dân đều là bản scan không có chữ: tải bản có chữ (vbpl.vn) để nạp kho.",
+  "van_ban": [
+    {
+      "loai": "Luật",
+      "co_quan": "Quốc hội",
+      "hieu_luc_tu": "",
+      "het_hieu_luc": "",
+      "dung_cho": [
+        "tiep-cong-dan",
+        "bao-cao-tcd",
+        "ke-hoach-nam",
+        "tiep-nhan-don"
+      ],
+      "quy_dinh": [],
+      "da_kiem_tra": false,
+      "kiem_tra": [
+        {
+          "ngay": "2026-12-14",
+          "bac": "B",
+          "bang": "lawgical",
+          "noi_dung": "Còn hiệu lực.",
+          "link": "lawgical.vn — Danh mục Luật (get_laws)"
+        },
+        {
+          "ngay": "2026-12-14",
+          "bac": "A",
+          "bang": "web",
+          "noi_dung": "Sửa đổi bởi Luật 136/2025/QH15 (10/12/2025), hiệu lực 01/07/2026.",
+          "link": "https://congbao.chinhphu.vn/van-ban/luat-so-136-2025-qh15-468696.htm"
+        }
+      ],
+      "sua_doi_boi": [
+        "136/2025/QH15"
+      ],
+      "ma": "luat_tiep_cong_dan",
+      "so_hieu": "42/2013/QH13",
+      "ten": "Luật Tiếp công dân"
+    },
+    {
+      "loai": "Luật",
+      "co_quan": "Quốc hội",
+      "hieu_luc_tu": "",
+      "het_hieu_luc": "",
+      "dung_cho": [
+        "kntc-thu-tuc",
+        "don-doc",
+        "tiep-nhan-don"
+      ],
+      "quy_dinh": [],
+      "da_kiem_tra": false,
+      "kiem_tra": [
+        {
+          "ngay": "2026-12-14",
+          "bac": "B",
+          "bang": "lawgical",
+          "noi_dung": "Còn hiệu lực.",
+          "link": "lawgical.vn — Danh mục Luật (get_laws)"
+        },
+        {
+          "ngay": "2026-12-14",
+          "bac": "A",
+          "bang": "web",
+          "noi_dung": "Sửa đổi bởi Luật 136/2025/QH15 (10/12/2025), hiệu lực 01/07/2026. Có văn bản hợp nhất 28/VBHN-VPQH (2026).",
+          "link": "https://congbao.chinhphu.vn/van-ban/luat-so-136-2025-qh15-468696.htm"
+        }
+      ],
+      "sua_doi_boi": [
+        "136/2025/QH15"
+      ],
+      "ma": "luat_khieu_nai",
+      "so_hieu": "02/2011/QH13",
+      "ten": "Luật Khiếu nại",
+      "van_ban_hop_nhat": "28/VBHN-VPQH (2026)"
+    },
+    {
+      "loai": "Luật",
+      "co_quan": "Quốc hội",
+      "hieu_luc_tu": "",
+      "het_hieu_luc": "",
+      "dung_cho": [
+        "kntc-thu-tuc",
+        "don-doc",
+        "tiep-nhan-don"
+      ],
+      "quy_dinh": [],
+      "da_kiem_tra": false,
+      "kiem_tra": [
+        {
+          "ngay": "2026-12-14",
+          "bac": "B",
+          "bang": "lawgical",
+          "noi_dung": "\"Hết hiệu lực một phần\".",
+          "link": "lawgical.vn — Danh mục Luật (get_laws)"
+        },
+        {
+          "ngay": "2026-12-14",
+          "bac": "A",
+          "bang": "web",
+          "noi_dung": "Sửa đổi bởi Luật 136/2025/QH15 (10/12/2025), hiệu lực 01/07/2026.",
+          "link": "https://congbao.chinhphu.vn/van-ban/luat-so-136-2025-qh15-468696.htm"
+        }
+      ],
+      "sua_doi_boi": [
+        "136/2025/QH15"
+      ],
+      "ma": "luat_to_cao",
+      "so_hieu": "25/2018/QH14",
+      "ten": "Luật Tố cáo"
+    },
+    {
+      "ma": "luat_136_2025",
+      "so_hieu": "136/2025/QH15",
+      "ten": "Luật sửa đổi, bổ sung một số điều của Luật Tiếp công dân, Luật Khiếu nại, Luật Tố cáo",
+      "loai": "Luật",
+      "co_quan": "Quốc hội",
+      "hieu_luc_tu": "2026-07-01",
+      "het_hieu_luc": "",
+      "dung_cho": [
+        "tiep-nhan-don",
+        "giao-don",
+        "don-doc",
+        "kntc-thu-tuc",
+        "don-doc",
+        "tiep-cong-dan",
+        "bao-cao-tcd",
+        "ke-hoach-nam"
+      ],
+      "quy_dinh": [],
+      "da_kiem_tra": false,
+      "sua_doi_boi": [],
+      "kiem_tra": [],
+      "_ghi_chu": "Ban hành 10/12/2025; hiệu lực 01/07/2026 theo lần kiểm bậc A của noi_vu-tu_phap (14/12/2026, congbao.chinhphu.vn) ghi ở luat_tiep_cong_dan."
+    },
+    {
+      "ma": "nd_154_2026",
+      "so_hieu": "154/2026/NĐ-CP",
+      "ten": "Nghị định quy định chi tiết một số điều và biện pháp tổ chức thi hành Luật Tiếp công dân (15/5/2026)",
+      "loai": "Nghị định",
+      "co_quan": "Chính phủ",
+      "hieu_luc_tu": "",
+      "het_hieu_luc": "",
+      "dung_cho": [
+        "tiep-cong-dan",
+        "bao-cao-tcd",
+        "ke-hoach-nam"
+      ],
+      "quy_dinh": [],
+      "da_kiem_tra": false,
+      "sua_doi_boi": [],
+      "kiem_tra": [],
+      "_ghi_chu": "Số, ngày đọc từ trang đầu bản scan trong thư mục tài liệu tiếp dân (14/12/2026); chưa kiểm hiệu lực."
+    },
+    {
+      "ma": "nd_124_2020",
+      "so_hieu": "124/2020/NĐ-CP",
+      "ten": "Nghị định quy định chi tiết một số điều và biện pháp thi hành Luật Khiếu nại (19/10/2020)",
+      "loai": "Nghị định",
+      "co_quan": "Chính phủ",
+      "hieu_luc_tu": "",
+      "het_hieu_luc": "",
+      "dung_cho": [
+        "kntc-thu-tuc",
+        "don-doc"
+      ],
+      "quy_dinh": [],
+      "da_kiem_tra": false,
+      "sua_doi_boi": [
+        "155/2026/NĐ-CP"
+      ],
+      "kiem_tra": [],
+      "_ghi_chu": "Số, ngày đọc từ trang đầu bản scan trong thư mục tài liệu tiếp dân (14/12/2026); chưa kiểm hiệu lực."
+    },
+    {
+      "ma": "nd_155_2026",
+      "so_hieu": "155/2026/NĐ-CP",
+      "ten": "Nghị định sửa đổi, bổ sung một số điều của Nghị định 124/2020/NĐ-CP (15/5/2026)",
+      "loai": "Nghị định",
+      "co_quan": "Chính phủ",
+      "hieu_luc_tu": "",
+      "het_hieu_luc": "",
+      "dung_cho": [
+        "kntc-thu-tuc",
+        "don-doc"
+      ],
+      "quy_dinh": [],
+      "da_kiem_tra": false,
+      "sua_doi_boi": [],
+      "kiem_tra": [],
+      "_ghi_chu": "Số, ngày đọc từ trang đầu bản scan trong thư mục tài liệu tiếp dân (14/12/2026); chưa kiểm hiệu lực."
+    },
+    {
+      "ma": "nd_31_2019",
+      "so_hieu": "31/2019/NĐ-CP",
+      "ten": "Nghị định quy định chi tiết một số điều và biện pháp tổ chức thi hành Luật Tố cáo (10/4/2019)",
+      "loai": "Nghị định",
+      "co_quan": "Chính phủ",
+      "hieu_luc_tu": "",
+      "het_hieu_luc": "",
+      "dung_cho": [
+        "kntc-thu-tuc",
+        "don-doc"
+      ],
+      "quy_dinh": [],
+      "da_kiem_tra": false,
+      "sua_doi_boi": [
+        "156/2026/NĐ-CP"
+      ],
+      "kiem_tra": [],
+      "_ghi_chu": "Số, ngày đọc từ trang đầu bản scan trong thư mục tài liệu tiếp dân (14/12/2026); chưa kiểm hiệu lực."
+    },
+    {
+      "ma": "nd_156_2026",
+      "so_hieu": "156/2026/NĐ-CP",
+      "ten": "Nghị định sửa đổi, bổ sung một số điều của Nghị định 31/2019/NĐ-CP (15/5/2026)",
+      "loai": "Nghị định",
+      "co_quan": "Chính phủ",
+      "hieu_luc_tu": "",
+      "het_hieu_luc": "",
+      "dung_cho": [
+        "kntc-thu-tuc",
+        "don-doc"
+      ],
+      "quy_dinh": [],
+      "da_kiem_tra": false,
+      "sua_doi_boi": [],
+      "kiem_tra": [],
+      "_ghi_chu": "Số, ngày đọc từ trang đầu bản scan trong thư mục tài liệu tiếp dân (14/12/2026); chưa kiểm hiệu lực."
+    },
+    {
+      "ma": "tt_05_2021",
+      "so_hieu": "05/2021/TT-TTCP",
+      "ten": "Thông tư quy định quy trình xử lý đơn khiếu nại, đơn tố cáo, đơn kiến nghị, phản ánh (01/10/2021)",
+      "loai": "Thông tư",
+      "co_quan": "Thanh tra Chính phủ",
+      "hieu_luc_tu": "",
+      "het_hieu_luc": "",
+      "dung_cho": [
+        "tiep-nhan-don",
+        "giao-don",
+        "don-doc"
+      ],
+      "quy_dinh": [],
+      "da_kiem_tra": false,
+      "sua_doi_boi": [],
+      "kiem_tra": [],
+      "_ghi_chu": "Số, ngày đọc từ trang đầu bản scan trong thư mục tài liệu tiếp dân (14/12/2026); chưa kiểm hiệu lực. Cần xác định còn hiệu lực sau Luật 136/2025 và NĐ 154–156/2026 không (THIET_KE.md, câu hỏi 6)."
+    },
+    {
+      "ma": "tt_04_2021",
+      "so_hieu": "04/2021/TT-TTCP",
+      "ten": "Thông tư quy định quy trình tiếp công dân (01/10/2021)",
+      "loai": "Thông tư",
+      "co_quan": "Thanh tra Chính phủ",
+      "hieu_luc_tu": "",
+      "het_hieu_luc": "",
+      "dung_cho": [
+        "tiep-cong-dan",
+        "ke-hoach-nam"
+      ],
+      "quy_dinh": [],
+      "da_kiem_tra": false,
+      "sua_doi_boi": [],
+      "kiem_tra": [],
+      "_ghi_chu": "Được KH tiếp dân 2026 của xã dẫn; không có bản trong thư mục. Cần xác định còn hiệu lực sau NĐ 154/2026 không."
+    },
+    {
+      "ma": "nd_64_2014",
+      "so_hieu": "64/2014/NĐ-CP",
+      "ten": "Nghị định quy định chi tiết thi hành một số điều của Luật Tiếp công dân (26/6/2014)",
+      "loai": "Nghị định",
+      "co_quan": "Chính phủ",
+      "hieu_luc_tu": "",
+      "het_hieu_luc": "",
+      "dung_cho": [
+        "ke-hoach-nam"
+      ],
+      "quy_dinh": [],
+      "da_kiem_tra": false,
+      "sua_doi_boi": [],
+      "kiem_tra": [],
+      "_ghi_chu": "Được KH tiếp dân 2026 của xã dẫn; có thể đã bị NĐ 154/2026 thay. Kiểm trước khi dẫn lại trong KH 2027."
+    },
+    {
+      "ma": "luat_pctn_2018",
+      "so_hieu": "36/2018/QH14",
+      "ten": "Luật Phòng, chống tham nhũng",
+      "loai": "Luật",
+      "co_quan": "Quốc hội",
+      "hieu_luc_tu": "",
+      "het_hieu_luc": "",
+      "dung_cho": [
+        "bao-cao-pctn"
+      ],
+      "quy_dinh": [],
+      "da_kiem_tra": false,
+      "sua_doi_boi": [
+        "132/2025/QH15"
+      ],
+      "kiem_tra": [],
+      "_ghi_chu": "Số hiệu cần kiểm; bản sửa đổi 132/2025/QH15 có trong thư mục (scan)."
+    },
+    {
+      "ma": "luat_132_2025",
+      "so_hieu": "132/2025/QH15",
+      "ten": "Luật sửa đổi, bổ sung một số điều của Luật Phòng, chống tham nhũng",
+      "loai": "Luật",
+      "co_quan": "Quốc hội",
+      "hieu_luc_tu": "",
+      "het_hieu_luc": "",
+      "dung_cho": [
+        "bao-cao-pctn"
+      ],
+      "quy_dinh": [],
+      "da_kiem_tra": false,
+      "sua_doi_boi": [],
+      "kiem_tra": [],
+      "_ghi_chu": "Số, ngày đọc từ trang đầu bản scan trong thư mục tài liệu tiếp dân (14/12/2026); chưa kiểm hiệu lực."
+    },
+    {
+      "ma": "nd_267_2026",
+      "so_hieu": "267/2026/NĐ-CP",
+      "ten": "Nghị định quy định chi tiết hình thức áp dụng kỷ luật và bồi thường thiệt hại đối với hành vi gây lãng phí và hành vi trong tổ chức thực hiện phòng, chống lãng phí (01/7/2026)",
+      "loai": "Nghị định",
+      "co_quan": "Chính phủ",
+      "hieu_luc_tu": "",
+      "het_hieu_luc": "",
+      "dung_cho": [
+        "bao-cao-pctn"
+      ],
+      "quy_dinh": [],
+      "da_kiem_tra": false,
+      "sua_doi_boi": [],
+      "kiem_tra": [],
+      "_ghi_chu": "Số, ngày đọc từ trang đầu bản scan trong thư mục tài liệu tiếp dân (14/12/2026); chưa kiểm hiệu lực."
+    },
+    {
+      "ma": "tt_320_2016_btc",
+      "so_hieu": "320/2016/TT-BTC",
+      "ten": "Thông tư quy định chế độ bồi dưỡng đối với người làm nhiệm vụ tiếp công dân, xử lý đơn khiếu nại, tố cáo, kiến nghị, phản ánh",
+      "loai": "Thông tư",
+      "co_quan": "Bộ Tài chính",
+      "hieu_luc_tu": "",
+      "het_hieu_luc": "",
+      "dung_cho": [],
+      "quy_dinh": [],
+      "da_kiem_tra": false,
+      "sua_doi_boi": [
+        "65/2026/TT-BTC"
+      ],
+      "kiem_tra": [],
+      "_ghi_chu": "Số, ngày đọc từ trang đầu bản scan trong thư mục tài liệu tiếp dân (14/12/2026); chưa kiểm hiệu lực."
+    },
+    {
+      "ma": "tt_65_2026_btc",
+      "so_hieu": "65/2026/TT-BTC",
+      "ten": "Thông tư sửa đổi, bổ sung một số điều của Thông tư 320/2016/TT-BTC (11/6/2026)",
+      "loai": "Thông tư",
+      "co_quan": "Bộ Tài chính",
+      "hieu_luc_tu": "",
+      "het_hieu_luc": "",
+      "dung_cho": [],
+      "quy_dinh": [],
+      "da_kiem_tra": false,
+      "sua_doi_boi": [],
+      "kiem_tra": [],
+      "_ghi_chu": "Số, ngày đọc từ trang đầu bản scan trong thư mục tài liệu tiếp dân (14/12/2026); chưa kiểm hiệu lực."
+    },
+    {
+      "ma": "nq_89_2026_hn",
+      "so_hieu": "89/2026/NQ-HĐND",
+      "ten": "Nghị quyết quy định nội dung chi và mức chi bồi dưỡng, hỗ trợ người làm công tác tiếp công dân, xử lý đơn khiếu nại, tố cáo, kiến nghị, phản ánh trên địa bàn thành phố Hà Nội (15/7/2026)",
+      "loai": "Nghị quyết",
+      "co_quan": "HĐND thành phố Hà Nội",
+      "hieu_luc_tu": "",
+      "het_hieu_luc": "",
+      "dung_cho": [],
+      "quy_dinh": [],
+      "da_kiem_tra": false,
+      "sua_doi_boi": [],
+      "kiem_tra": [],
+      "_ghi_chu": "Số, ngày đọc từ trang đầu bản scan trong thư mục tài liệu tiếp dân (14/12/2026); chưa kiểm hiệu lực."
+    },
+    {
+      "ma": "cv_2883_2025_ttcp",
+      "so_hieu": "2883/TTCP-C.I",
+      "ten": "Công văn hướng dẫn nghiệp vụ về xác định thẩm quyền giải quyết tố cáo (19/11/2025)",
+      "loai": "Công văn",
+      "co_quan": "Thanh tra Chính phủ",
+      "hieu_luc_tu": "",
+      "het_hieu_luc": "",
+      "dung_cho": [
+        "tiep-nhan-don",
+        "kntc-thu-tuc"
+      ],
+      "quy_dinh": [],
+      "da_kiem_tra": false,
+      "sua_doi_boi": [],
+      "kiem_tra": [],
+      "_ghi_chu": "Số, ngày đọc từ trang đầu bản scan trong thư mục tài liệu tiếp dân (14/12/2026); chưa kiểm hiệu lực."
+    },
+    {
+      "ma": "qd_1508_2025_ttpvhcc",
+      "so_hieu": "1508/QĐ-TTPVHCC",
+      "ten": "Quy trình nội bộ, quy trình điện tử giải quyết TTHC lĩnh vực giải quyết khiếu nại, tố cáo của Thanh tra thành phố Hà Nội (Phụ lục II, 29/10/2025)",
+      "loai": "Quyết định",
+      "co_quan": "Trung tâm Phục vụ hành chính công thành phố Hà Nội",
+      "hieu_luc_tu": "",
+      "het_hieu_luc": "",
+      "dung_cho": [
+        "kntc-thu-tuc"
+      ],
+      "quy_dinh": [],
+      "da_kiem_tra": false,
+      "sua_doi_boi": [],
+      "kiem_tra": [],
+      "_ghi_chu": "Số, ngày đọc từ trang đầu bản scan trong thư mục tài liệu tiếp dân (14/12/2026); chưa kiểm hiệu lực."
+    },
+    {
+      "ma": "nd_30_2020",
+      "so_hieu": "30/2020/NĐ-CP",
+      "ten": "Nghị định về công tác văn thư",
+      "hieu_luc_tu": "2020-03-05",
+      "het_hieu_luc": "",
+      "dung_cho": [
+        "giao-don",
+        "don-doc",
+        "bao-cao-tcd",
+        "bao-cao-pctn",
+        "kntc-thu-tuc",
+        "tiep-cong-dan",
+        "ke-hoach-nam"
+      ],
+      "quy_dinh": [],
+      "da_kiem_tra": false,
+      "loai": "Nghị định",
+      "co_quan": "Chính phủ",
+      "kiem_tra": [
+        {
+          "ngay": "2026-12-14",
+          "bac": "C",
+          "bang": "web",
+          "noi_dung": "vbpl.vn ghi \"Còn hiệu lực\" nhưng không rõ ngày cập nhật; không thấy văn bản sửa đổi/thay thế 2025–2026. Cần kiểm Lawgical hoặc vbpl.vn mục văn bản liên quan.",
+          "link": "https://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=141142"
+        }
+      ]
+    },
+    {
+      "ma": "luat_bvdlcn",
+      "so_hieu": "91/2025/QH15",
+      "ten": "Luật Bảo vệ dữ liệu cá nhân",
+      "hieu_luc_tu": "2026-01-01",
+      "het_hieu_luc": "",
+      "dung_cho": [
+        "tiep-nhan-don",
+        "kntc-thu-tuc"
+      ],
+      "quy_dinh": [],
+      "da_kiem_tra": false,
+      "loai": "Luật",
+      "co_quan": "Quốc hội",
+      "kiem_tra": [
+        {
+          "ngay": "2026-12-14",
+          "bac": "B",
+          "bang": "lawgical",
+          "noi_dung": "Còn hiệu lực; ban hành 26/06/2025.",
+          "link": "lawgical.vn — Danh mục Luật (get_laws)"
+        },
+        {
+          "ngay": "2026-12-14",
+          "bac": "A",
+          "bang": "web",
+          "noi_dung": "Hiệu lực 01/01/2026 (Điều 38).",
+          "link": "https://vanban.chinhphu.vn/?classid=1&docid=214590&pageid=27160"
+        }
+      ]
+    },
+    {
+      "ma": "luat_ai",
+      "so_hieu": "134/2025/QH15",
+      "ten": "Luật Trí tuệ nhân tạo",
+      "hieu_luc_tu": "2026-03-01",
+      "het_hieu_luc": "",
+      "dung_cho": [],
+      "quy_dinh": [],
+      "da_kiem_tra": false,
+      "loai": "Luật",
+      "co_quan": "Quốc hội",
+      "kiem_tra": [
+        {
+          "ngay": "2026-12-14",
+          "bac": "B",
+          "bang": "lawgical",
+          "noi_dung": "Còn hiệu lực; ban hành 10/12/2025.",
+          "link": "lawgical.vn — Danh mục Luật (get_laws)"
+        },
+        {
+          "ngay": "2026-12-14",
+          "bac": "A",
+          "bang": "web",
+          "noi_dung": "Hiệu lực 01/03/2026; chuyển tiếp 12–18 tháng cho hệ thống AI đang có.",
+          "link": "https://congbao.chinhphu.vn/van-ban/luat-so-134-2025-qh15-468694.htm"
+        }
+      ]
+    }
+  ]
+}

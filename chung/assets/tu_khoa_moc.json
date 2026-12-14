@@ -1,0 +1,87 @@
+{
+  "_ghi_chu": "Từ khoá mỏ neo cho scripts/loc_trang.js, hồ sơ của Phòng Kinh tế xã. CHỈ dùng được khi PDF có lớp chữ thật (file xuất từ Word, file đã OCR). Bản scan thuần ảnh (máy HP, CamScanner) không dùng bảng này. So khớp sau khi bỏ dấu và viết hoa. Mốc 'don_de_nghi' bắt buộc phải có: thiếu thì loc_trang.js cảnh báo.",
+  "_phien_ban": 1,
+  "_cap_nhat": "2026-11-17",
+  "moc": [
+    {
+      "ma": "don_de_nghi",
+      "ten": "Đơn đề nghị (Mẫu 15 đăng ký lần đầu, đơn chuyển mục đích Mẫu 01)",
+      "vi_sao": "Người đề nghị, thửa, tờ, diện tích, mục đích, nguồn gốc kê khai — nguồn của phần lớn dữ kiện.",
+      "tu_khoa": [
+        "ĐƠN ĐĂNG KÝ ĐẤT ĐAI, TÀI SẢN GẮN LIỀN VỚI ĐẤT",
+        "ĐƠN XIN CHUYỂN MỤC ĐÍCH SỬ DỤNG ĐẤT",
+        "ĐƠN ĐỀ NGHỊ GIAO ĐẤT",
+        "ĐƠN ĐỀ NGHỊ CHUYỂN MỤC ĐÍCH"
+      ],
+      "keo_them": [
+        1
+      ]
+    },
+    {
+      "ma": "danh_sach_su_dung_chung",
+      "ten": "Mẫu 15a — danh sách người sử dụng chung",
+      "vi_sao": "Căn cước, ngày cấp, nơi cấp của từng người đứng tên.",
+      "tu_khoa": [
+        "NHỮNG NGƯỜI SỬ DỤNG CHUNG THỬA ĐẤT"
+      ],
+      "keo_them": []
+    },
+    {
+      "ma": "gcn",
+      "ten": "Giấy chứng nhận đã cấp",
+      "vi_sao": "Số phát hành, số vào sổ, thửa, tờ, diện tích, mục đích, trang ghi biến động.",
+      "tu_khoa": [
+        "GIẤY CHỨNG NHẬN QUYỀN SỬ DỤNG ĐẤT",
+        "QUYỀN SỬ DỤNG ĐẤT, QUYỀN SỞ HỮU TÀI SẢN GẮN LIỀN VỚI ĐẤT"
+      ],
+      "keo_them": [
+        1
+      ]
+    },
+    {
+      "ma": "trich_do",
+      "ten": "Trích đo / trích lục bản đồ địa chính",
+      "vi_sao": "Số thửa, tờ mới theo bản đồ, diện tích đo đạc, đơn vị đo, ngày xác nhận.",
+      "tu_khoa": [
+        "TRÍCH ĐO BẢN ĐỒ ĐỊA CHÍNH",
+        "TRÍCH LỤC BẢN ĐỒ ĐỊA CHÍNH"
+      ],
+      "keo_them": []
+    },
+    {
+      "ma": "giay_to_nguon_goc",
+      "ten": "Giấy tờ về nguồn gốc (xác nhận nhân khẩu giao đất 5%, giấy tặng cho…)",
+      "vi_sao": "Căn cứ dòng 'Nguồn gốc sử dụng đất' của tờ trình và phiếu chuyển.",
+      "tu_khoa": [
+        "NHÂN KHẨU CỦA HỘ ĐƯỢC GIAO ĐẤT NÔNG NGHIỆP",
+        "GIẤY TẶNG CHO",
+        "HỢP ĐỒNG TẶNG CHO",
+        "HỢP ĐỒNG CHUYỂN NHƯỢNG"
+      ],
+      "keo_them": []
+    }
+  ],
+  "loai_bo": {
+    "_ghi_chu": "Trang chắc chắn không dùng để soạn. Chỉ loại khi trang KHÔNG đồng thời khớp một mốc ở trên. Tờ khai thuế lặp lại dữ kiện của đơn.",
+    "tu_khoa": [
+      "PHIẾU TIẾP NHẬN VÀ HẸN TRẢ KẾT QUẢ",
+      "GIẤY BIÊN NHẬN HỒ SƠ",
+      "PHIẾU KIỂM SOÁT QUÁ TRÌNH GIẢI QUYẾT",
+      "TỜ KHAI TIỀN SỬ DỤNG ĐẤT",
+      "TỜ KHAI LỆ PHÍ TRƯỚC BẠ",
+      "TỜ KHAI THUẾ THU NHẬP CÁ NHÂN",
+      "TỜ KHAI THUẾ SỬ DỤNG ĐẤT PHI NÔNG NGHIỆP"
+    ]
+  },
+  "nguong": {
+    "_ghi_chu": "Ngưỡng cho làn ảnh scan, chép từ plugin vpdk (đo trên hồ sơ Chi nhánh ngày 2026-09-09). Mọi ngưỡng nghiêng về phía GIỮ trang. Chưa đo lại trên hồ sơ của xã — xem chi_tiet_trang trong loc.json trước khi chỉnh.",
+    "ky_tu_moi_trang_coi_la_co_lop_chu": 40,
+    "ti_le_muc_trang_trang": 0.008,
+    "khac_biet_van_tay_coi_la_trung": 2,
+    "le_cat_bo_khi_do_muc": 0.06,
+    "dpi_do_muc": 20,
+    "toi_da_anh_nho": 30,
+    "canh_dai_anh": 1400,
+    "_canh_dai_anh": "Cạnh dài ảnh trang scan (điểm ảnh), JPEG. Đo 25/11/2026: 1400 đọc rõ chữ viết tay, ~240 KB, 0,6 s/trang. Không dùng dpi: file từ dịch vụ công khai khổ trang sai (72 ppi) làm ảnh phình 5 MB."
+  }
+}

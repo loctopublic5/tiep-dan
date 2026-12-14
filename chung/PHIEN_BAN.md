@@ -1,0 +1,46 @@
+# Lõi chung lấy từ noi_vu-tu_phap
+
+| Mục | Giá trị |
+|---|---|
+| Repo nguồn | `D:\CODE\noi_vu-tu_phap` |
+| Commit | **Chưa có** — chép từ bản chưa commit (commit gần nhất `f1b89cc`, 10/12/2026). Khi noi_vu-tu_phap commit, ghi hash vào đây và so lại SHA-256 bên dưới |
+| Ngày chép | 14/12/2026 |
+| Nguồn xa hơn | Phần lớn script đến từ phong-kte `47a71ca` (0.7.1), xem `noi_vu-tu_phap/chung/PHIEN_BAN.md` |
+
+## Đã chép nguyên văn (không sửa)
+
+| File | SHA-256 lúc chép (8 ký tự đầu) | Dùng làm gì |
+|---|---|---|
+| `dong_goi.js` (gốc repo) | `81370e09` | Đóng `dist/<name>-<version>.zip`; dừng nếu có PDF/ảnh, file Office ngoài `chung/assets/mau/`, số căn cước, số điện thoại (cả dạng có dấu chấm, máy bàn 11 số, trong .docx, .xlsx, ô số mất số 0) |
+| `scripts/docx_lib.js` | `4142eff7` | Đọc, ghi zip của .docx/.xlsx |
+| `scripts/dien_mau.js` | `8cc7123f` | Điền mẫu Word, ô thiếu in «CẦN ĐIỀN», không ghi đè |
+| `scripts/can_trang.js` | `18ae0905` | `dien_mau.js` cần: căn trang, không để khối chữ ký tách trang |
+| `scripts/ghep.js` | `759e1c5c` | `dien_mau.js`, `dien_bang.js` cần: trộn `cau_hinh_phong.json` với dữ liệu. Phần ghép ô đất đai để nguyên, không dùng |
+| `scripts/dien_bang.js` | `f166ff49` | Điền mẫu Excel (biểu kèm báo cáo, biểu đôn đốc), nhân dòng |
+| `scripts/tao_mau.js` | `a409a1b9` | Làm mẫu từ văn bản đã ký |
+| `scripts/kiem_tra_mau.js` | `50d2915b` | Soát mẫu không còn dữ liệu thật |
+| `scripts/xem_mau.js` | `bc40948c` | In các ô trong mẫu |
+| `scripts/loc_trang.js` | `1698280c` | Rút chữ, ảnh từ đơn scan; `kho_luat.js` cần |
+| `scripts/kho_luat.js` | `2440b1be` | Kho luật (skill `tra-cuu-luat`). Lệnh `can-cu` đọc phiếu thẩm định, không dùng ở đây |
+| `scripts/phieu.js` | `dc12249c` | `kho_luat.js` cần (chỉ hàm `chuDocx`); phần phiếu thẩm định không dùng |
+| `assets/tu_khoa_moc.json` | `d19454e2` | `loc_trang.js` bắt buộc đọc. Từ khoá đang là của hồ sơ đất đai — thay bằng bộ từ khoá đơn thư ở GĐ1 (khi đó chuyển dòng này xuống "Đã sửa") |
+| `test/ghep.test.js`, `test/loc_trang.test.js`, `test/loc_trang_poppler.test.js` | — | Bài kiểm tra đi kèm script trên |
+| `test/dong_goi.test.js` | — | Các bài `đóng gói:` của `noi_vu-tu_phap/test/khung.test.js` (trừ bài kiểm tra cả repo), thêm phần đầu file |
+
+Không chép `test/kho_luat.test.js`, `test/phieu.test.js` vì gắn với danh mục luật đất đai và phiếu thẩm định của
+noi_vu-tu_phap; `test/khung.test.js` của repo này có một bài chạy `khoi-tao`, `soat` trên `can_cu.json` riêng.
+
+## Viết mới cho plugin này
+
+`assets/can_cu.json` (mã văn bản chung trùng noi_vu-tu_phap), `assets/cau_hinh_phong.json` (giữ tên file vì
+`ghep.js`, `kiem_tra_mau.js` đọc đúng tên này), `assets/linh_vuc_don_vi.json`, `assets/khung/thoi_han.json`,
+`QUY_TAC.md`, `skills/*`, `test/khung.test.js`, `scripts/so_don.js` + `test/so_don.test.js` (14/12/2026).
+
+## Không chép
+
+`dau_trang.js`, `giay_to_tham_dinh.json`, `khung/tham_dinh.json`, `khung/tieu_chi_*.json` (riêng thẩm định đất đai).
+
+## Cập nhật lõi
+
+Sửa ở noi_vu-tu_phap trước, chạy test ở đó, rồi chép nguyên văn đúng file đó sang đây, chạy
+`node --test "test/*.test.js"` và sửa bảng trên (SHA-256, commit, ngày). Không sửa trực tiếp bản ở đây.

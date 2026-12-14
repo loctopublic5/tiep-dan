@@ -1,0 +1,18 @@
+{
+  "_ghi_chu": "Giá trị KHÔNG đổi theo việc: tên đơn vị, ký hiệu, người ký. dien_mau.js (qua ghep.js) tự trộn vào mọi văn bản; giá trị trong file dữ liệu thắng, trừ ô rỗng. Đổi người thì SỬA Ở ĐÂY, không sửa mẫu. Tên file giữ là cau_hinh_phong.json vì ghep.js, kiem_tra_mau.js (chép nguyên từ noi_vu-tu_phap) đọc đúng tên này.",
+  "_canh_bao": "Ô rỗng in «CẦN ĐIỀN». Điền theo văn bản đã ký gần nhất, không điền theo trí nhớ. Đơn vị chủ quản chờ cán bộ xác nhận (THIET_KE.md, câu hỏi 1).",
+  "_cap_nhat": "2026-12-14",
+  "gia_tri": {
+    "ten_don_vi": "Văn phòng HĐND và UBND xã",
+    "ten_bo_phan": "Bộ phận tiếp công dân",
+    "ky_hieu_don_vi": "UBND-VP",
+    "chanh_van_phong": "",
+    "pho_chanh_van_phong": "",
+    "chu_tich": "",
+    "pho_chu_tich": "",
+    "pho_chu_tich_phu_trach": "",
+    "can_bo_tiep_dan": "",
+    "sdt_can_bo_tiep_dan": ""
+  },
+  "_ky": "Văn bản giao, chuyển, đôn đốc một vụ: TL. CHỦ TỊCH – CHÁNH VĂN PHÒNG (hoặc KT. CHÁNH VĂN PHÒNG – PHÓ CHÁNH VĂN PHÒNG). Đôn đốc tổng hợp, báo cáo: TM. ỦY BAN NHÂN DÂN – KT. CHỦ TỊCH – PHÓ CHỦ TỊCH. Kế hoạch năm, kết luận tố cáo: CHỦ TỊCH. Ghi theo các bản đã ký năm 2026."
+}
