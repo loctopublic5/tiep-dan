@@ -315,6 +315,7 @@ function them(file, { don: fileDon, sheet: tenSheet, vanThem = false, bayGio = n
   const s = sheetThang(sheets, tenSheet);
   const gt = giaTriDong(don, nhanLinhVuc || docNhanLinhVuc());
   if (!gt.ten || !gt.noi_dung || !gt.loai) dung('don.json thiếu nguoi_gui.ho_ten, tom_tat hoặc de_xuat.loai.');
+  if (!['KN', 'TC', 'KNPA'].includes(gt.loai)) dung(`de_xuat.loai "${gt.loai}" không phải khieu_nai, to_cao, kien_nghi_phan_anh.`);
   const thangNhan = +(cacNgay(gt.ngay_nhan)[0] || '').slice(5, 7);
   if (!tenSheet && thangNhan && thangNhan !== s.thang) dung(`Đơn nhận tháng ${thangNhan} nhưng sheet mới nhất là "${s.sheet.ten}" (tháng ${s.thang}). Tạo sheet tháng mới trong Excel, hoặc chỉ rõ --sheet.`);
   if (!vanThem) {

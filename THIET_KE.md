@@ -253,6 +253,9 @@ Chép nguyên, không sửa:
 Không chép: `dau_trang.js`, `giay_to_tham_dinh.json`, mọi `khung/tieu_chi_*.json`,
 `tham_dinh.json` (riêng thẩm định đất đai).
 
+Đã làm 14/12/2026: skill `tiep-nhan-don` (SKILL.md; `tu_khoa_moc.json` đổi sang từ khoá đơn thư; `so_don.js them`
+kiểm mã loại đơn; test ghi `don.json` mẫu của skill vào biểu giả). Chưa nghiệm thu trên 20 đơn thật.
+
 Đã làm 14/12/2026: `dong_goi.js` bắt số điện thoại có dấu chấm, cách, gạch, số máy bàn 11 chữ số, dò chữ trong .xlsx
 (cả ô số mất số 0) và đầu, chân trang .docx; tên zip lấy từ `plugin.json`.
 

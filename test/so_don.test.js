@@ -178,6 +178,7 @@ test('so_don them: từ chối khi Excel đang mở, chưa chốt, hết dòng t
   const f = taoBieu(dir);
   const goc = fs.readFileSync(f);
   assert.throws(() => so.them(f, { don: ghiDon(dir, { ...DON, da_chot: false }) }), /chưa có da_chot/);
+  assert.throws(() => so.them(f, { don: ghiDon(dir, { ...DON, de_xuat: { ...DON.de_xuat, loai: 'to_giac' } }) }), /không phải khieu_nai/);
   const khoa = path.join(dir, `~$${path.basename(f).slice(2)}`);
   fs.writeFileSync(khoa, '');
   assert.throws(() => so.them(f, { don: ghiDon(dir) }), /Excel đang mở/);
@@ -189,4 +190,15 @@ test('so_don them: từ chối khi Excel đang mở, chưa chốt, hết dòng t
   const dir2 = thuMuc();
   const f2 = taoBieu(dir2, { dongTrong12: [] });
   assert.throws(() => so.them(f2, { don: ghiDon(dir2) }), /hết dòng trống/);
+});
+
+test('tiep-nhan-don: don.json mẫu trong SKILL.md ghi được vào biểu sau khi chốt', () => {
+  const skill = fs.readFileSync(path.join(__dirname, '../skills/tiep-nhan-don/SKILL.md'), 'utf8');
+  const mau = JSON.parse(skill.match(/## `don\.json` mẫu[\s\S]*?```json\n([\s\S]*?)```/)[1].replace(/"…"/g, '""'));
+  assert.strictEqual(mau.da_chot, null, 'mẫu phải ra với da_chot null');
+  const dir = thuMuc();
+  const f = taoBieu(dir);
+  const r = so.them(f, { don: ghiDon(dir, { ...mau, ngay_nhan: '2026-12-12', da_chot: { nguoi: 'cán bộ tiếp dân', ngay: '2026-12-14' } }) });
+  const d = so.docBieu(f).sheets.find((s) => s.sheet.ten === 'Tháng 12').don.find((x) => x.dong === r.dong);
+  assert.deepStrictEqual([d.ten, d.loai, d.linh_vuc, d.nguon], ['Nguyễn Văn A', 'KNPA', 'Đất đai', 'Bưu điện']);
 });

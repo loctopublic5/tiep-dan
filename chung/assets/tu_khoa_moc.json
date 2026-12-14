@@ -1,76 +1,82 @@
 {
-  "_ghi_chu": "Từ khoá mỏ neo cho scripts/loc_trang.js, hồ sơ của Phòng Kinh tế xã. CHỈ dùng được khi PDF có lớp chữ thật (file xuất từ Word, file đã OCR). Bản scan thuần ảnh (máy HP, CamScanner) không dùng bảng này. So khớp sau khi bỏ dấu và viết hoa. Mốc 'don_de_nghi' bắt buộc phải có: thiếu thì loc_trang.js cảnh báo.",
-  "_phien_ban": 1,
-  "_cap_nhat": "2026-11-17",
+  "_ghi_chu": "Từ khoá mỏ neo cho scripts/loc_trang.js, ĐƠN THƯ của bộ phận tiếp công dân. CHỈ dùng được khi PDF có lớp chữ thật (đơn gõ máy xuất PDF, phiếu chuyển đơn điện tử, file đã OCR). Đơn viết tay scan thuần ảnh không dùng bảng này. So khớp sau khi bỏ dấu và viết hoa. Mốc 'don_de_nghi' (giữ tên này vì loc_trang.js kiểm nó) là chính lá đơn: thiếu thì loc_trang.js cảnh báo 'Không thấy đơn đề nghị (Mẫu 15…)' — câu cảnh báo đó là của hồ sơ đất đai, ở đây hiểu là không thấy trang đơn.",
+  "_phien_ban": 2,
+  "_cap_nhat": "2026-12-14",
   "moc": [
     {
       "ma": "don_de_nghi",
-      "ten": "Đơn đề nghị (Mẫu 15 đăng ký lần đầu, đơn chuyển mục đích Mẫu 01)",
-      "vi_sao": "Người đề nghị, thửa, tờ, diện tích, mục đích, nguồn gốc kê khai — nguồn của phần lớn dữ kiện.",
+      "ten": "Lá đơn (khiếu nại, tố cáo, kiến nghị, phản ánh, đề nghị, trình bày)",
+      "vi_sao": "Người gửi, địa chỉ, nội dung, yêu cầu, ngày viết đơn, chữ ký — nguồn của phiếu đề xuất.",
       "tu_khoa": [
-        "ĐƠN ĐĂNG KÝ ĐẤT ĐAI, TÀI SẢN GẮN LIỀN VỚI ĐẤT",
-        "ĐƠN XIN CHUYỂN MỤC ĐÍCH SỬ DỤNG ĐẤT",
-        "ĐƠN ĐỀ NGHỊ GIAO ĐẤT",
-        "ĐƠN ĐỀ NGHỊ CHUYỂN MỤC ĐÍCH"
+        "ĐƠN KHIẾU NẠI",
+        "ĐƠN TỐ CÁO",
+        "ĐƠN KIẾN NGHỊ",
+        "ĐƠN PHẢN ÁNH",
+        "ĐƠN ĐỀ NGHỊ",
+        "ĐƠN TRÌNH BÀY",
+        "ĐƠN XIN",
+        "ĐƠN KÊU CỨU",
+        "ĐƠN YÊU CẦU",
+        "ĐƠN THƯ"
       ],
       "keo_them": [
         1
       ]
     },
     {
-      "ma": "danh_sach_su_dung_chung",
-      "ten": "Mẫu 15a — danh sách người sử dụng chung",
-      "vi_sao": "Căn cước, ngày cấp, nơi cấp của từng người đứng tên.",
+      "ma": "phieu_chuyen",
+      "ten": "Phiếu chuyển đơn, công văn chuyển đơn của cơ quan khác",
+      "vi_sao": "Nguồn đơn, số và ngày phiếu chuyển, cơ quan chuyển, có yêu cầu báo cáo kết quả không.",
       "tu_khoa": [
-        "NHỮNG NGƯỜI SỬ DỤNG CHUNG THỬA ĐẤT"
+        "PHIẾU CHUYỂN ĐƠN",
+        "PHIẾU CHUYỂN",
+        "V/V CHUYỂN ĐƠN",
+        "CHUYỂN ĐƠN CỦA",
+        "VỀ VIỆC CHUYỂN ĐƠN"
       ],
       "keo_them": []
     },
     {
-      "ma": "gcn",
-      "ten": "Giấy chứng nhận đã cấp",
-      "vi_sao": "Số phát hành, số vào sổ, thửa, tờ, diện tích, mục đích, trang ghi biến động.",
+      "ma": "bien_ban_tiep",
+      "ten": "Biên bản, phiếu ghi lời trình bày khi tiếp công dân",
+      "vi_sao": "Nội dung trình bày trực tiếp thay cho đơn.",
       "tu_khoa": [
-        "GIẤY CHỨNG NHẬN QUYỀN SỬ DỤNG ĐẤT",
-        "QUYỀN SỬ DỤNG ĐẤT, QUYỀN SỞ HỮU TÀI SẢN GẮN LIỀN VỚI ĐẤT"
-      ],
-      "keo_them": [
-        1
-      ]
-    },
-    {
-      "ma": "trich_do",
-      "ten": "Trích đo / trích lục bản đồ địa chính",
-      "vi_sao": "Số thửa, tờ mới theo bản đồ, diện tích đo đạc, đơn vị đo, ngày xác nhận.",
-      "tu_khoa": [
-        "TRÍCH ĐO BẢN ĐỒ ĐỊA CHÍNH",
-        "TRÍCH LỤC BẢN ĐỒ ĐỊA CHÍNH"
+        "BIÊN BẢN GHI LỜI",
+        "GHI LẠI NỘI DUNG TRÌNH BÀY",
+        "BIÊN BẢN LÀM VIỆC VỚI CÔNG DÂN",
+        "SỔ TIẾP CÔNG DÂN"
       ],
       "keo_them": []
     },
     {
-      "ma": "giay_to_nguon_goc",
-      "ten": "Giấy tờ về nguồn gốc (xác nhận nhân khẩu giao đất 5%, giấy tặng cho…)",
-      "vi_sao": "Căn cứ dòng 'Nguồn gốc sử dụng đất' của tờ trình và phiếu chuyển.",
+      "ma": "uy_quyen",
+      "ten": "Giấy ủy quyền khiếu nại, giấy cử người đại diện",
+      "vi_sao": "Người đại diện, phạm vi ủy quyền.",
       "tu_khoa": [
-        "NHÂN KHẨU CỦA HỘ ĐƯỢC GIAO ĐẤT NÔNG NGHIỆP",
-        "GIẤY TẶNG CHO",
-        "HỢP ĐỒNG TẶNG CHO",
-        "HỢP ĐỒNG CHUYỂN NHƯỢNG"
+        "GIẤY ỦY QUYỀN",
+        "GIẤY UỶ QUYỀN",
+        "CỬ NGƯỜI ĐẠI DIỆN"
+      ],
+      "keo_them": []
+    },
+    {
+      "ma": "quyet_dinh_bi_khieu_nai",
+      "ten": "Quyết định hoặc văn bản bị khiếu nại, đã giải quyết trước",
+      "vi_sao": "Biết đơn khiếu nại lần đầu hay lần hai, đã có văn bản giải quyết chưa.",
+      "tu_khoa": [
+        "QUYẾT ĐỊNH GIẢI QUYẾT KHIẾU NẠI",
+        "KẾT LUẬN NỘI DUNG TỐ CÁO",
+        "THÔNG BÁO KẾT QUẢ GIẢI QUYẾT",
+        "VĂN BẢN TRẢ LỜI ĐƠN"
       ],
       "keo_them": []
     }
   ],
   "loai_bo": {
-    "_ghi_chu": "Trang chắc chắn không dùng để soạn. Chỉ loại khi trang KHÔNG đồng thời khớp một mốc ở trên. Tờ khai thuế lặp lại dữ kiện của đơn.",
+    "_ghi_chu": "Trang chắc chắn không dùng. Chỉ loại khi trang KHÔNG đồng thời khớp một mốc.",
     "tu_khoa": [
-      "PHIẾU TIẾP NHẬN VÀ HẸN TRẢ KẾT QUẢ",
-      "GIẤY BIÊN NHẬN HỒ SƠ",
-      "PHIẾU KIỂM SOÁT QUÁ TRÌNH GIẢI QUYẾT",
-      "TỜ KHAI TIỀN SỬ DỤNG ĐẤT",
-      "TỜ KHAI LỆ PHÍ TRƯỚC BẠ",
-      "TỜ KHAI THUẾ THU NHẬP CÁ NHÂN",
-      "TỜ KHAI THUẾ SỬ DỤNG ĐẤT PHI NÔNG NGHIỆP"
+      "PHONG BÌ",
+      "BƯU CỤC"
     ]
   },
   "nguong": {

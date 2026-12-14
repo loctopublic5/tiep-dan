@@ -61,7 +61,7 @@ node <plugin>/chung/scripts/kho_luat.js khoi-tao|nap|tim|xem|luu-dieu|ghi|soat �
 ```
 
 - `loc_trang.js` cần poppler; không có thì bảo cán bộ `winget install oschwartz10612.Poppler`.
-  Từ khoá mỏ neo (`assets/tu_khoa_moc.json`) hiện là của hồ sơ đất đai; bộ từ khoá cho đơn thư làm ở GĐ1.
+  Từ khoá mỏ neo (`assets/tu_khoa_moc.json`) là của đơn thư: lá đơn, phiếu chuyển đơn, biên bản ghi lời trình bày, giấy ủy quyền, văn bản đã giải quyết trước.
 - `dien_mau.js`, `dien_bang.js` không ghi đè file đã có: hỏi rồi mới thêm `--ghi-de`.
 - `so_don.js doc|loc|dem|trung|them --bieu <xlsx>`: đọc, lọc theo hạn, đếm kỳ 15→14, tìm đơn trùng, thêm dòng (xem đầu file). Chỉ `them` ghi: cần `da_chot`, từ chối khi Excel đang mở, sao lưu trước, tự đọc lại. Lần đầu: chạy `doc` trên bản sao biểu, cán bộ xác nhận số đếm rồi mới cho `them`.
 

@@ -30,7 +30,7 @@ test('hồ sơ trộn file có chữ với file scan: trang scan vẫn được 
   const hoSo = path.join(lo, 'Nguyễn Văn A');
   fs.mkdirSync(hoSo);
   // file 1: trang có lớp chữ (như PDF ký số); file 2: trang chỉ có hình, không chữ (như bản scan)
-  taoPdf(path.join(hoSo, '1 đơn.pdf'), 'BT /F1 14 Tf 50 750 Td (DON DANG KY DAT DAI, TAI SAN GAN LIEN VOI DAT - Mau so 15) Tj ET');
+  taoPdf(path.join(hoSo, '1 đơn.pdf'), 'BT /F1 14 Tf 50 750 Td (DON KIEN NGHI ve viec lan chiem loi di chung cua thon, de nghi UBND xa kiem tra) Tj ET');
   taoPdf(path.join(hoSo, '2 sơ đồ.pdf'), '0 0 0 rg 100 200 395 450 re f');
   const ra = path.join(lo, 'ra');
   const cauHinh = JSON.parse(fs.readFileSync(path.join(GOC, 'assets/tu_khoa_moc.json'), 'utf8'));

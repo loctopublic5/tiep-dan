@@ -23,8 +23,7 @@
 | `scripts/loc_trang.js` | `1698280c` | Rút chữ, ảnh từ đơn scan; `kho_luat.js` cần |
 | `scripts/kho_luat.js` | `2440b1be` | Kho luật (skill `tra-cuu-luat`). Lệnh `can-cu` đọc phiếu thẩm định, không dùng ở đây |
 | `scripts/phieu.js` | `dc12249c` | `kho_luat.js` cần (chỉ hàm `chuDocx`); phần phiếu thẩm định không dùng |
-| `assets/tu_khoa_moc.json` | `d19454e2` | `loc_trang.js` bắt buộc đọc. Từ khoá đang là của hồ sơ đất đai — thay bằng bộ từ khoá đơn thư ở GĐ1 (khi đó chuyển dòng này xuống "Đã sửa") |
-| `test/ghep.test.js`, `test/loc_trang.test.js`, `test/loc_trang_poppler.test.js` | — | Bài kiểm tra đi kèm script trên |
+| `test/ghep.test.js`, `test/loc_trang.test.js`, `test/loc_trang_poppler.test.js` | — | Bài kiểm tra đi kèm script trên. `loc_trang_poppler.test.js` dòng 33: chữ trang mẫu đổi sang tiêu đề đơn thư cho khớp `tu_khoa_moc.json` |
 | `test/dong_goi.test.js` | — | Các bài `đóng gói:` của `noi_vu-tu_phap/test/khung.test.js` (trừ bài kiểm tra cả repo), thêm phần đầu file |
 
 Không chép `test/kho_luat.test.js`, `test/phieu.test.js` vì gắn với danh mục luật đất đai và phiếu thẩm định của
@@ -35,6 +34,8 @@ noi_vu-tu_phap; `test/khung.test.js` của repo này có một bài chạy `khoi
 `assets/can_cu.json` (mã văn bản chung trùng noi_vu-tu_phap), `assets/cau_hinh_phong.json` (giữ tên file vì
 `ghep.js`, `kiem_tra_mau.js` đọc đúng tên này), `assets/linh_vuc_don_vi.json`, `assets/khung/thoi_han.json`,
 `QUY_TAC.md`, `skills/*`, `test/khung.test.js`, `scripts/so_don.js` + `test/so_don.test.js` (14/12/2026).
+`assets/tu_khoa_moc.json`: cùng cấu trúc với bản của noi_vu-tu_phap (`loc_trang.js` đọc), từ khoá thay bằng của
+đơn thư, giữ nguyên khối `nguong` (14/12/2026, cho skill `tiep-nhan-don`).
 
 ## Không chép
 

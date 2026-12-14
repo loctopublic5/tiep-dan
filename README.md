@@ -1,7 +1,7 @@
 # tiep-dan
 
 Plugin Claude cho cán bộ tiếp công dân xã Quốc Oai (tên khai báo `tiep-dan`), tách ra từ `noi_vu-tu_phap`.
-Bản 0.1.0 (khung GĐ0): `tra-cuu-luat` dùng thử được; 8 skill còn lại là khung.
+Bản 0.1.0 (khung GĐ0): `tra-cuu-luat`, `tiep-nhan-don` dùng thử được; 7 skill còn lại là khung.
 
 - Thiết kế: [THIET_KE.md](THIET_KE.md)
 - Quy tắc chung cho mọi skill: [chung/QUY_TAC.md](chung/QUY_TAC.md)
