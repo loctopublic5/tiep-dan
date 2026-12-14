@@ -1,0 +1,7 @@
+# Giữ xuống dòng LF trên mọi máy: test đọc frontmatter SKILL.md theo \n.
+* text=auto eol=lf
+*.docx binary
+*.xlsx binary
+*.pdf binary
+*.jpg binary
+*.png binary
