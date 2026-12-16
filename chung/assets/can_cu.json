@@ -255,7 +255,7 @@
       "loai": "Thông tư",
       "co_quan": "Thanh tra Chính phủ",
       "hieu_luc_tu": "",
-      "het_hieu_luc": "",
+      "het_hieu_luc": "2026-10-01",
       "dung_cho": [],
       "quy_dinh": [],
       "da_kiem_tra": false,
@@ -267,9 +267,55 @@
           "bang": "web",
           "noi_dung": "vbpl.vn ghi Hết hiệu lực toàn bộ (không ghi ngày hết hiệu lực, không ghi văn bản thay thế).",
           "link": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-04-2021-tt-ttcp-quy-dinh-quy-trinh-tiep-cong-dan--153680"
+        },
+        {
+          "ngay": "2026-12-16",
+          "bac": "A",
+          "bang": "web",
+          "noi_dung": "Bãi bỏ toàn bộ từ 01/10/2026: khoản 16 Điều 1, khoản 1 Điều 2 TT 03/2026/TT-TTCP (vbpl.vn, Lược đồ TT 04 ghi \"văn bản quy định hết hiệu lực toàn bộ: TT 03/2026/TT-TTCP\").",
+          "link": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-03-2026-tt-ttcp-bai-bo-mot-so-thong-tu-cua-tong-thanh-tra-chinh-phu--52a5f5a0-a1fa-11f1-9e30-d727e74a61bb"
+        },
+        {
+          "ngay": "2026-12-16",
+          "bac": "A",
+          "bang": "web",
+          "noi_dung": "Cổng TTĐT Chính phủ đăng TT 03/2026/TT-TTCP: ban hành 15/8/2026, hiệu lực 01/10/2026, người ký Lê Tiến Đạt.",
+          "link": "https://chinhphu.vn/?classid=1&docid=219272&pageid=27160&typegroupid=6"
+        },
+        {
+          "ngay": "2026-12-16",
+          "bac": "B",
+          "bang": "lawgical",
+          "noi_dung": "Lawgical: TT 03/2026/TT-TTCP, khoản 16 Điều 1 nguyên văn trùng vbpl.vn.",
+          "link": "https://lawgical.vn/tra-cuu/van-ban/thong-tu-03-2026-tt-ttcp#dieu-1&q=Điều+1."
         }
       ],
-      "_ghi_chu": "vbpl.vn (16/12/2026) ghi \"Hết hiệu lực toàn bộ\", không ghi ngày và văn bản thay thế. KH tiếp dân 2026 của xã còn dẫn; quy trình tiếp công dân từ 01/7/2026 theo NĐ 154/2026. Muốn ghi ngày hết hiệu lực thì tra thêm (Lawgical hoặc Công báo)."
+      "_ghi_chu": "BÃI BỎ toàn bộ từ 01/10/2026 bởi TT 03/2026/TT-TTCP (khoản 16 Điều 1). KHÔNG có thông tư thay thế: nội dung quy trình tiếp công dân nay ở NĐ 154/2026 (hiệu lực 01/7/2026) — Điều 1 khoản 2 điểm a, b; Chương IV (xác định nhân thân; tiếp nhận, phân loại, xử lý nội dung KN, TC, KN-PA — Điều 12–15) và Chương VI (trách nhiệm tiếp công dân, theo dõi, quản lý — Điều 25–27). KH tiếp dân 2026 của xã còn dẫn TT 04; từ KH 2027 dẫn NĐ 154/2026. Đã đối chiếu: vbpl.vn, Cổng TTĐT Chính phủ, Lawgical (16/12/2026)."
+    },
+    {
+      "ma": "tt_03_2026_ttcp",
+      "so_hieu": "03/2026/TT-TTCP",
+      "ten": "Thông tư bãi bỏ một số thông tư của Tổng Thanh tra Chính phủ (15/8/2026)",
+      "loai": "Thông tư",
+      "co_quan": "Thanh tra Chính phủ",
+      "hieu_luc_tu": "2026-10-01",
+      "het_hieu_luc": "",
+      "dung_cho": [
+        "tra-cuu-luat"
+      ],
+      "quy_dinh": [],
+      "da_kiem_tra": false,
+      "sua_doi_boi": [],
+      "kiem_tra": [
+        {
+          "ngay": "2026-12-16",
+          "bac": "A",
+          "bang": "web",
+          "noi_dung": "vbpl.vn ghi Còn hiệu lực, hiệu lực 01/10/2026; Cổng TTĐT Chính phủ đăng bản ký.",
+          "link": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-03-2026-tt-ttcp-bai-bo-mot-so-thong-tu-cua-tong-thanh-tra-chinh-phu--52a5f5a0-a1fa-11f1-9e30-d727e74a61bb"
+        }
+      ],
+      "_ghi_chu": "Bãi bỏ 18 thông tư của TTCP, trong đó TT 04/2021 (quy trình tiếp công dân), TT 06/2013 (quy trình giải quyết tố cáo), TT 07/2013 và TT 02/2016 (quy trình giải quyết khiếu nại). Không bãi bỏ TT 05/2021. Chỉ bãi bỏ, không ban hành quy trình thay thế."
     },
     {
       "ma": "nd_64_2014",

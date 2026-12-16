@@ -37,7 +37,8 @@ Cùng máy với plugin noi-vu-tu-phap thì dùng chung một thư mục `Kho lu
   luật có hiệu lực tại thời điểm đó; vụ việc nằm giữa hai luật thì tìm **điều chuyển tiếp**.
 - Mốc đang cần để ý: Luật 136/2025/QH15 sửa Luật Tiếp công dân, Khiếu nại, Tố cáo (từ 01/7/2026); NĐ 154,
   155, 156/2026 thay hoặc sửa các nghị định hướng dẫn. Kho ghi NĐ 64/2014 hết hiệu lực (Điều 44 NĐ 154/2026),
-  TT 04/2021 hết hiệu lực (vbpl.vn); TT 05/2021 còn hiệu lực nhưng NĐ 154/2026 cũng quy định xử lý đơn — chỗ
+  TT 04/2021 bị TT 03/2026/TT-TTCP bãi bỏ từ 01/10/2026, không có thông tư thay — quy trình tiếp công dân
+  nay ở NĐ 154/2026 Chương IV, VI; TT 05/2021 còn hiệu lực nhưng NĐ 154/2026 cũng quy định xử lý đơn — chỗ
   khác nhau thì báo cán bộ. Trạng thái trên vbpl.vn có thể chậm cập nhật (trang NĐ 64 vẫn ghi "Còn hiệu
   lực"): câu chữ điều "hiệu lực thi hành" của văn bản mới thắng. Đơn nhận trước mốc hiệu lực thì tìm điều
   chuyển tiếp. Đọc mốc từ kho, không nhớ.
