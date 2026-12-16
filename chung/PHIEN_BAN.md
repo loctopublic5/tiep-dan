@@ -21,7 +21,7 @@
 | `scripts/kiem_tra_mau.js` | `50d2915b` | Soát mẫu không còn dữ liệu thật |
 | `scripts/xem_mau.js` | `bc40948c` | In các ô trong mẫu |
 | `scripts/loc_trang.js` | `1698280c` | Rút chữ, ảnh từ đơn scan; `kho_luat.js` cần |
-| `scripts/kho_luat.js` | `2440b1be` | Kho luật (skill `tra-cuu-luat`). Lệnh `can-cu` đọc phiếu thẩm định, không dùng ở đây |
+| `scripts/kho_luat.js` | `c91613c2` | Kho luật (skill `tra-cuu-luat`). Chép lại 16/12/2026 sau khi sửa ở noi_vu-tu_phap: `--bac`, tách điều văn bản sửa đổi (điều trích không thành điều), phần kèm theo `kt-N`. Lệnh `can-cu` đọc phiếu thẩm định, không dùng ở đây |
 | `scripts/phieu.js` | `dc12249c` | `kho_luat.js` cần (chỉ hàm `chuDocx`); phần phiếu thẩm định không dùng |
 | `test/ghep.test.js`, `test/loc_trang.test.js`, `test/loc_trang_poppler.test.js` | — | Bài kiểm tra đi kèm script trên. `loc_trang_poppler.test.js` dòng 33: chữ trang mẫu đổi sang tiêu đề đơn thư cho khớp `tu_khoa_moc.json` |
 | `test/dong_goi.test.js` | — | Các bài `đóng gói:` của `noi_vu-tu_phap/test/khung.test.js` (trừ bài kiểm tra cả repo), thêm phần đầu file |
@@ -33,7 +33,6 @@ noi_vu-tu_phap; `test/khung.test.js` của repo này có một bài chạy `khoi
 
 | File | Sửa gì, ngày | Đưa ngược về noi_vu-tu_phap? |
 |---|---|---|
-| `scripts/kho_luat.js` | `nap` thêm `--bac A|B --hieu-luc "…"`: nạp từ trang chính thức và đã đọc tình trạng hiệu lực ở đó thì ghi luôn một lần kiểm (16/12/2026). Test ở `test/khung.test.js` | Đã đưa sang (16/12/2026, chưa commit bên đó) |
 | `scripts/phieu.js` | Xuất thêm `doan`, `ghiWord` cho `phieu_don.js` dùng (16/12/2026). Không đổi hành vi | Không cần |
 
 ## Viết mới cho plugin này

@@ -92,13 +92,26 @@ function chuCuaFile(file) {
 function tachDieu(chu) {
   const dong = chu.replace(/\r/g, '').split('\n');
   const dieu = [], mucLuc = [], dau = [];
-  let hien = null;
+  let hien = null, phan = 0, daCo = new Set(), truoc = 0;
+  // Văn bản sửa đổi (phần đầu có "sửa đổi, bổ sung một số điều"; VBHN ghi "được sửa đổi, bổ sung bởi" thì không) trích nguyên điều của văn bản được sửa,
+  // dấu ngoặc “…” có khi thiếu: điều thật của nó đánh số liền 1, 2, 3… không chữ đuôi — điều khác là chữ trích.
+  let suaDoi = null;
   for (const d of dong) {
-    const m = /^\s*Điều\s+(\d+[a-zđ]?)\s*[.:]\s*(.*)$/i.exec(d);
-    if (m && !(hien && hien.so === m[1])) {
-      hien = { so: m[1], tieu_de: m[2].trim(), dong: [d.trim()] };
+    let m = /^\s*Điều\s+(\d+[a-zđ]?)\s*[.:]\s*(.*)$/i.exec(d);
+    if (m && suaDoi === null) { const dt = dau.join(' '); suaDoi = /sửa đổi,?\s*bổ sung (một số|các) điều/i.test(dt) && !/hợp nhất|được sửa đổi,?\s*bổ sung bởi/i.test(dt); }
+    if (m && suaDoi && hien && !(/^\d+$/.test(m[1]) && (+m[1] === truoc + 1 || +m[1] === 1))) m = null;
+    const n = m ? parseInt(m[1], 10) : 0;
+    // Số điều lùi mà không về 1 = điều trích dẫn trong
+    // chú thích văn bản hợp nhất (vd "Điều 9. Hiệu lực" của nghị định sửa đổi) → giữ làm chữ của điều đang đọc.
+    const noi = m && (!hien || n === 1 || n >= truoc);
+    if (noi && !(hien && hien.so === (phan ? `kt${phan > 1 ? phan : ''}-${m[1]}` : m[1]))) {
+      // Về lại Điều 1 = văn bản kèm theo (quy định ban hành kèm quyết định) đánh số lại: lưu kt-N, không đè.
+      if (daCo.has(m[1])) { phan++; daCo = new Set(); mucLuc.push(`— Văn bản kèm theo (mã điều kt${phan > 1 ? phan : ''}-N) —`); }
+      daCo.add(m[1]); truoc = n;
+      const so = phan ? `kt${phan > 1 ? phan : ''}-${m[1]}` : m[1];
+      hien = { so, tieu_de: m[2].trim(), dong: [d.trim()] };
       dieu.push(hien);
-      mucLuc.push(`  Điều ${m[1]}. ${m[2].trim()}`);
+      mucLuc.push(`  Điều ${so}. ${m[2].trim()}`);
     } else if (/^\s*(Chương|Mục)\s+[IVXLC\d]+/i.test(d)) { mucLuc.push(d.trim()); (hien ? hien.dong : dau).push(d.trim()); }
     else (hien ? hien.dong : dau).push(d);
   }
@@ -107,8 +120,8 @@ function tachDieu(chu) {
 
 function nap(kho, ma, file, { hopNhat = false, nguon = '', bac = '', hieuLuc = '' } = {}) {
   const dm = moKho(kho);
-  const vb = timVb(dm, ma);
   if (bac && (!['A', 'B'].includes(bac) || !hieuLuc || !/^https?:\/\//.test(nguon))) dung('--bac chỉ A hoặc B, kèm --hieu-luc (tình trạng đọc ở trang nguồn) và --nguon là link.');
+  const vb = timVb(dm, ma);
   const chu = chuCuaFile(file);
   if (chu.replace(/\s/g, '').length < 500) dung('File gần như không có chữ (bản scan?). Cần bản có lớp chữ: .docx tải từ vbpl.vn hoặc PDF có chữ.');
   const t = tachDieu(chu);
@@ -199,7 +212,7 @@ const kiemTot = v => (v.kiem_tra || []).filter(k => k.bac === 'A' || k.bac === '
 function canCu(kho, filePhieu, homNay = ngayNay()) {
   const dm = moKho(kho);
   const phieu = docJson(filePhieu);
-  const tieu_chi = [], phai_tra = new Set();
+  const tieu_chi = [], phai_tra = new Set(), loi = [];
   for (const t of phieu.tieu_chi || []) {
     const can = t.dieu && Object.keys(t.dieu).length ? t.dieu : (t.can_cu ? { [t.can_cu]: '' } : {});
     if (!Object.keys(can).length) continue;
@@ -218,9 +231,12 @@ function canCu(kho, filePhieu, homNay = ngayNay()) {
       if (thieu.length) phai_tra.add(`${ten}: chưa có Điều ${thieu.join(', ')} trong kho — nạp toàn văn hoặc luu-dieu`);
       return { ma, so_hieu: v.so_hieu, trang_thai, dieu_co: dieu.filter(d => !thieu.includes(d)), dieu_thieu: thieu };
     });
+    // "Đạt" chỉ khi mọi căn cứ đã kiểm hiệu lực (bậc A/B, còn hạn) và kho có đủ điều cần đọc
+    const chua = vb.filter(x => x.trang_thai !== 'san_sang' || (x.dieu_thieu || []).length);
+    if (t.ket_qua === 'dat' && chua.length) loi.push(`'${t.ma}' chấm Đạt nhưng căn cứ chưa sẵn sàng: ${chua.map(x => `${x.so_hieu || x.ma} (${x.trang_thai}${(x.dieu_thieu || []).length ? `, thiếu Điều ${x.dieu_thieu.join(', ')}` : ''})`).join('; ')} — tra xong mới được Đạt, không thì Cần xem`);
     tieu_chi.push({ ma: t.ma, van_ban: vb });
   }
-  return { hom_nay: homNay, phai_tra: [...phai_tra], tieu_chi };
+  return { hom_nay: homNay, phai_tra: [...phai_tra], loi, tieu_chi };
 }
 
 function soat(kho, homNay = ngayNay()) {
@@ -269,7 +285,7 @@ if (require.main === module) {
     else if (lenh === 'xem') in_(xem(t.kho, t.ma, t.dieu));
     else if (lenh === 'luu-dieu') in_(luuDieu(t.kho, t.ma, t.dieu, t));
     else if (lenh === 'ghi') in_(`Đã ghi (mức: ${ghi(t.kho, t.file)}).`);
-    else if (lenh === 'can-cu') { if (!t.phieu) dung('Cần --phieu "<tham_dinh.json>"'); in_(canCu(t.kho, t.phieu, t.hom_nay)); }
+    else if (lenh === 'can-cu') { if (!t.phieu) dung('Cần --phieu "<tham_dinh.json>"'); const c = canCu(t.kho, t.phieu, t.hom_nay); in_(c); process.exit(c.loi.length ? 1 : 0); }
     else if (lenh === 'soat') { const b = soat(t.kho, t.hom_nay); in_(b); process.exit(b.loi.length ? 1 : 0); }
     else dung('Lệnh: khoi-tao | nap | tim | xem | luu-dieu | ghi | can-cu | soat');
   } catch (e) {
