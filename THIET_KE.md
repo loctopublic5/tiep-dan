@@ -284,6 +284,9 @@ Cùng người bảo trì đang làm `noi_vu-tu_phap` theo đúng lịch này, n
    tháng; báo cáo tiếp dân quý, 6 tháng, năm; báo cáo tiến độ thực hiện kết luận (trước ngày 20).
 6. Sau Luật 136/2025 và NĐ 154/2026, **TT 05/2021 (xử lý đơn), TT 04/2021 (tiếp dân), NĐ 64/2014 còn hiệu lực
    không**, đã có thông tư thay chưa? NĐ 155, 156/2026 sửa mẫu nào của NĐ 124, NĐ 31? Phải rõ trước khi làm mẫu.
+   *Đã tra 16/12/2026:* NĐ 64/2014 hết hiệu lực từ 01/7/2026 (Điều 44 NĐ 154/2026); TT 04/2021 vbpl.vn ghi hết
+   hiệu lực toàn bộ (chưa rõ ngày, văn bản thay); TT 05/2021 vbpl.vn ghi còn hiệu lực. Còn mở: thông tư thay
+   TT 04, chỗ TT 05 khác NĐ 154, và mẫu NĐ 155/156 sửa.
 7. **Văn bản luật trong thư mục đều là bản scan.** Cán bộ hoặc người bảo trì tải bản có chữ (vbpl.vn hoặc
    Lawgical) để nạp kho luật.
 8. `kntc-thu-tuc` làm đến đâu: chỉ văn bản thủ tục và gửi, niêm yết; hay cả khung báo cáo xác minh cho tổ xác minh?

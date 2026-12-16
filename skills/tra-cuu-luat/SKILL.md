@@ -35,9 +35,12 @@ Cùng máy với plugin noi-vu-tu-phap thì dùng chung một thư mục `Kho lu
 
 - Việc gì, **thời điểm áp dụng** là ngày nào (ngày nhận đơn, ngày thụ lý, ngày ký). Luật áp dụng là
   luật có hiệu lực tại thời điểm đó; vụ việc nằm giữa hai luật thì tìm **điều chuyển tiếp**.
-- Mốc đang cần để ý: Luật 136/2025/QH15 sửa Luật Tiếp công dân, Khiếu nại, Tố cáo; NĐ 154, 155, 156/2026 thay
-  hoặc sửa các nghị định hướng dẫn; TT 05/2021, TT 04/2021, NĐ 64/2014 chưa rõ còn hiệu lực. Đơn nhận trước
-  mốc hiệu lực thì tìm điều chuyển tiếp. Đọc mốc từ kho, không nhớ.
+- Mốc đang cần để ý: Luật 136/2025/QH15 sửa Luật Tiếp công dân, Khiếu nại, Tố cáo (từ 01/7/2026); NĐ 154,
+  155, 156/2026 thay hoặc sửa các nghị định hướng dẫn. Kho ghi NĐ 64/2014 hết hiệu lực (Điều 44 NĐ 154/2026),
+  TT 04/2021 hết hiệu lực (vbpl.vn); TT 05/2021 còn hiệu lực nhưng NĐ 154/2026 cũng quy định xử lý đơn — chỗ
+  khác nhau thì báo cán bộ. Trạng thái trên vbpl.vn có thể chậm cập nhật (trang NĐ 64 vẫn ghi "Còn hiệu
+  lực"): câu chữ điều "hiệu lực thi hành" của văn bản mới thắng. Đơn nhận trước mốc hiệu lực thì tìm điều
+  chuyển tiếp. Đọc mốc từ kho, không nhớ.
 
 ## 2. Thứ tự tra — dừng ở bước đầu tiên trả lời được
 
@@ -65,12 +68,15 @@ Cùng máy với plugin noi-vu-tu-phap thì dùng chung một thư mục `Kho lu
    - **Không** dùng `search_legal_docs` với câu hỏi tự do: kết quả đo được toàn quyết định của tỉnh khác.
      Chỉ dùng khi chưa biết số ký hiệu, với từ khoá ngắn là tên văn bản.
    - Còn ≤ 2 lượt: để dành cho xác nhận hiệu lực; hỏi cán bộ trước khi dùng.
-4. **Nạp toàn văn** (0 token, dùng mãi): cán bộ tải bản chính thức (ưu tiên văn bản hợp nhất, dạng .docx
-   hoặc PDF có chữ từ vbpl.vn), rồi:
+4. **Nạp toàn văn** (0 token, dùng mãi): bản chính thức (ưu tiên văn bản hợp nhất; .docx từ Công báo,
+   toàn văn trên trang chi tiết vbpl.vn, hoặc PDF có chữ), rồi:
    ```bash
-   node <plugin>/chung/scripts/kho_luat.js nap --kho "<kho>" --ma <mã> --file "<file>" [--hop-nhat] --nguon "<link>"
+   node <plugin>/chung/scripts/kho_luat.js nap --kho "<kho>" --ma <mã> --file "<file>" [--hop-nhat] --nguon "<link>" \
+     [--bac A --hieu-luc "<tình trạng đọc ở trang nguồn, ngày đọc>"]
    ```
-   File .doc cũ: mở Word, lưu thành .docx. File scan không có chữ: không nạp được, tìm bản khác.
+   Có `--bac` (chỉ khi đã đọc tình trạng hiệu lực ngay trên trang chính thức đó) thì kho ghi luôn một lần kiểm,
+   căn cứ không còn bị gắn «CẦN XEM» trong 30 ngày. File .doc cũ: mở Word, lưu thành .docx. File scan không có
+   chữ (kể cả PDF đã ký có lớp OCR sai dấu): không nạp, tìm bản khác.
 
 ## 3. Bậc nguồn
 

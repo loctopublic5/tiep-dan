@@ -246,7 +246,7 @@
       "da_kiem_tra": false,
       "sua_doi_boi": [],
       "kiem_tra": [],
-      "_ghi_chu": "Số, ngày đọc từ trang đầu bản scan trong thư mục tài liệu tiếp dân (14/12/2026); chưa kiểm hiệu lực. Cần xác định còn hiệu lực sau Luật 136/2025 và NĐ 154–156/2026 không (THIET_KE.md, câu hỏi 6)."
+      "_ghi_chu": "vbpl.vn (15/12/2026) ghi Còn hiệu lực. NĐ 154/2026 (từ 01/7/2026) cũng quy định tiếp nhận, phân loại, xử lý đơn (Điều 1 khoản 2 điểm a): chỗ nào hai văn bản khác nhau thì báo cán bộ, không tự chọn."
     },
     {
       "ma": "tt_04_2021",
@@ -256,15 +256,20 @@
       "co_quan": "Thanh tra Chính phủ",
       "hieu_luc_tu": "",
       "het_hieu_luc": "",
-      "dung_cho": [
-        "tiep-cong-dan",
-        "ke-hoach-nam"
-      ],
+      "dung_cho": [],
       "quy_dinh": [],
       "da_kiem_tra": false,
       "sua_doi_boi": [],
-      "kiem_tra": [],
-      "_ghi_chu": "Được KH tiếp dân 2026 của xã dẫn; không có bản trong thư mục. Cần xác định còn hiệu lực sau NĐ 154/2026 không."
+      "kiem_tra": [
+        {
+          "ngay": "2026-12-16",
+          "bac": "A",
+          "bang": "web",
+          "noi_dung": "vbpl.vn ghi Hết hiệu lực toàn bộ (không ghi ngày hết hiệu lực, không ghi văn bản thay thế).",
+          "link": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-04-2021-tt-ttcp-quy-dinh-quy-trinh-tiep-cong-dan--153680"
+        }
+      ],
+      "_ghi_chu": "vbpl.vn (16/12/2026) ghi \"Hết hiệu lực toàn bộ\", không ghi ngày và văn bản thay thế. KH tiếp dân 2026 của xã còn dẫn; quy trình tiếp công dân từ 01/7/2026 theo NĐ 154/2026. Muốn ghi ngày hết hiệu lực thì tra thêm (Lawgical hoặc Công báo)."
     },
     {
       "ma": "nd_64_2014",
@@ -273,15 +278,21 @@
       "loai": "Nghị định",
       "co_quan": "Chính phủ",
       "hieu_luc_tu": "",
-      "het_hieu_luc": "",
-      "dung_cho": [
-        "ke-hoach-nam"
-      ],
+      "het_hieu_luc": "2026-07-01",
+      "dung_cho": [],
       "quy_dinh": [],
       "da_kiem_tra": false,
       "sua_doi_boi": [],
-      "kiem_tra": [],
-      "_ghi_chu": "Được KH tiếp dân 2026 của xã dẫn; có thể đã bị NĐ 154/2026 thay. Kiểm trước khi dẫn lại trong KH 2027."
+      "kiem_tra": [
+        {
+          "ngay": "2026-12-16",
+          "bac": "A",
+          "bang": "web",
+          "noi_dung": "Hết hiệu lực từ 01/7/2026: Điều 44 NĐ 154/2026 ghi NĐ 64/2014 hết hiệu lực kể từ ngày NĐ 154 có hiệu lực (01/7/2026). Trang vbpl.vn của NĐ 64 vẫn ghi Còn hiệu lực (chưa cập nhật).",
+          "link": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-154-2026-nd-cp-quy-dinh-chi-tiet-mot-so-dieu-va-bien-phap-to-chuc-thi-hanh-luat-tiep-cong-dan--e4fcb3d0-8963-11f1-ae0e-53599d909944"
+        }
+      ],
+      "_ghi_chu": "HẾT HIỆU LỰC từ 01/7/2026 (Điều 44 NĐ 154/2026). KH tiếp dân 2026 của xã còn dẫn; từ KH 2027 dẫn NĐ 154/2026. Trang vbpl.vn của NĐ 64 (16/12/2026) vẫn ghi \"Còn hiệu lực\" — chưa cập nhật, lấy theo câu chữ NĐ 154."
     },
     {
       "ma": "luat_pctn_2018",

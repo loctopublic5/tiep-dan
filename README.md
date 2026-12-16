@@ -1,7 +1,7 @@
 # tiep-dan
 
 Plugin Claude cho cán bộ tiếp công dân xã Quốc Oai (tên khai báo `tiep-dan`), tách ra từ `noi_vu-tu_phap`.
-Bản 0.1.0 (khung GĐ0): `tra-cuu-luat`, `tiep-nhan-don` dùng thử được; 7 skill còn lại là khung.
+Bản 0.2.0: `tra-cuu-luat`, `tiep-nhan-don` dùng thử được (có phiếu đề xuất ra Word, nhớ biểu giữa các phiên, bảng thời hạn đã điền chờ cán bộ đối chiếu); 7 skill còn lại là khung.
 
 - Thiết kế: [THIET_KE.md](THIET_KE.md)
 - Quy tắc chung cho mọi skill: [chung/QUY_TAC.md](chung/QUY_TAC.md)
@@ -17,3 +17,4 @@ Giai đoạn 0 còn phải làm (cán bộ tiếp dân): trả lời câu hỏi 
 tải bản có chữ của văn bản luật để nạp kho; đổi mẫu .doc/.xls sang .docx/.xlsx bằng Word, Excel rồi làm mẫu
 gốc (xoá tên người) vào `chung/assets/mau/`; chạy `node chung/scripts/so_don.js doc --bieu "<bản sao biểu>.xlsx"`
 và xác nhận số đơn từng sheet đúng, rồi mới dùng `them` trên biểu thật.
+Danh sách tài liệu, câu trả lời cần cán bộ gửi để làm 7 skill còn lại: `CAN_GOM.md`.

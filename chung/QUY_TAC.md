@@ -22,8 +22,10 @@ biểu theo dõi (sheet, dòng) hoặc lời cán bộ.
 <gốc>/Kho luật/                       kho của tra-cuu-luat
 ```
 
-Chưa biết `<gốc>` hoặc đường dẫn biểu theo dõi thì hỏi cán bộ một câu. Không bao giờ để kết quả vào
-thư mục đơn gốc cán bộ đưa (chỉ đọc).
+Tìm `<gốc>`: thư mục làm việc của phiên (hoặc thư mục cha của nó) có `Tiếp dân/` hoặc `Kho luật/` thì đó là
+gốc, không hỏi. Đường dẫn biểu đã nhớ ở `<gốc>/Tiếp dân/cau_hinh.json` (`so_don.js cau-hinh --goc "<gốc>"`).
+Vẫn chưa biết thì hỏi cán bộ một câu, và gợi ý cán bộ bảo Claude ghi nhớ đường dẫn gốc. Không bao giờ để kết
+quả vào thư mục đơn gốc cán bộ đưa (chỉ đọc).
 
 ## Máy đề xuất, cán bộ quyết
 
@@ -64,6 +66,20 @@ node <plugin>/chung/scripts/kho_luat.js khoi-tao|nap|tim|xem|luu-dieu|ghi|soat �
   Từ khoá mỏ neo (`assets/tu_khoa_moc.json`) là của đơn thư: lá đơn, phiếu chuyển đơn, biên bản ghi lời trình bày, giấy ủy quyền, văn bản đã giải quyết trước.
 - `dien_mau.js`, `dien_bang.js` không ghi đè file đã có: hỏi rồi mới thêm `--ghi-de`.
 - `so_don.js doc|loc|dem|trung|them --bieu <xlsx>`: đọc, lọc theo hạn, đếm kỳ 15→14, tìm đơn trùng, thêm dòng (xem đầu file). Chỉ `them` ghi: cần `da_chot`, từ chối khi Excel đang mở, sao lưu trước, tự đọc lại. Lần đầu: chạy `doc` trên bản sao biểu, cán bộ xác nhận số đếm rồi mới cho `them`.
+- `so_don.js cau-hinh --goc <gốc> [--bieu <xlsx> [--xac-nhan]]`: nhớ đường dẫn biểu và lần cán bộ xác nhận số đếm, ở `<gốc>/Tiếp dân/cau_hinh.json`, để phiên sau không hỏi lại.
+- `phieu_don.js --don <don.json> [--ghi-de]`: phiếu đề xuất xử lý đơn ra Word, cạnh don.json.
+
+## Tự soát văn bản Word trước khi giao
+
+Mọi file Word giao cán bộ phải được tự soát trước khi báo xong, nhất là phần cuối và khối chữ ký, chỗ hay bị bỏ sót:
+- Phông Times New Roman, cỡ chữ và căn lề (trái 30 mm, phải 15–20 mm, trên/dưới 20–25 mm) theo NĐ 30/2020.
+  Không để lẫn phông hay cỡ chữ.
+- Khối ký (chức danh, chỗ ký, họ tên) phải nằm trên **cùng một trang**, và đi cùng ít nhất đoạn nội dung cuối.
+  Không để chức danh ở cuối trang mà họ tên sang trang sau. Không để khối ký đứng một mình trên một trang.
+- Cách làm: văn bản qua `dien_mau.js` tự được `can_trang.chuanTrang` xử lý. Văn bản tự dựng thì qua
+  `can_trang.giuKhoiKy`. Sau đó chạy `node <plugin>/chung/scripts/can_trang.js "<file>.docx"` (cần Word):
+  phần ký tràn trang thì lệnh tự thu giãn dòng; vẫn báo "⚠ CHỮ KÝ TÁCH TRANG" thì xem lại trước khi giao.
+- Máy không có Word thì nói rõ với cán bộ là chưa đo trang, nhờ mở file xem phần ký trước khi in.
 
 ## Bảo mật và bí mật người tố cáo
 

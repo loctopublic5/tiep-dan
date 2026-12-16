@@ -12,9 +12,14 @@ Kết quả của skill: một `don.json` trong thư mục đơn và một dòng
 
 ## 0. Trước khi làm
 
-- Cần `<gốc>` (thư mục làm việc) và đường dẫn **biểu theo dõi đơn** đang dùng. Chưa biết thì hỏi một câu.
-- **Lần đầu dùng trên máy này:** chạy `so_don.js doc` trên **bản sao** của biểu, đưa cán bộ xem số đơn từng sheet
-  và hỏi có khớp không. Cán bộ chưa xác nhận thì dừng ở bước 5 (phiếu đề xuất), không ghi biểu.
+- Cần `<gốc>` và đường dẫn **biểu theo dõi đơn**. Tìm `<gốc>` như QUY_TAC (thư mục làm việc có `Tiếp dân/`
+  hoặc `Kho luật/` thì đó là gốc), rồi đọc cấu hình đã nhớ:
+  `node <plugin>/chung/scripts/so_don.js cau-hinh --goc "<gốc>"`. Có `bieu` và `bieu_con: true` thì dùng, không
+  hỏi lại. Không có hoặc `bieu_con: false` (file đã chuyển chỗ) thì hỏi một câu.
+- **Biểu chưa có `xac_nhan`** (lần đầu, hoặc vừa đổi biểu): chạy `so_don.js doc` trên **bản sao** của biểu, đưa
+  cán bộ xem số đơn từng sheet và hỏi có khớp không. Cán bộ nói đúng thì ghi nhớ:
+  `so_don.js cau-hinh --goc "<gốc>" --bieu "<biểu>" --xac-nhan`. Chưa xác nhận thì dừng ở bước 5 (phiếu đề
+  xuất), không ghi biểu. Đã có `xac_nhan` thì bỏ qua bước này.
 - Chưa rõ xã cho phép đưa đơn có thông tin cá nhân, đơn tố cáo cho máy đọc hay chưa (câu hỏi 11 ở `THIET_KE.md`)
   thì hỏi cán bộ trước lần đầu. Cán bộ bảo che danh tính người tố cáo thì không đọc, không ghi phần đó:
   `nguoi_gui.ho_ten` để `""`, cán bộ tự gõ vào biểu.
@@ -79,6 +84,11 @@ thành mấy đơn. Tách thì mỗi phần một thư mục (`… 02a`, `… 02
 Ghi `don.json` với `"da_chot": null`, rồi đưa một bảng ngắn: trường | đề xuất | đọc từ (file, trang) hoặc
 căn cứ. Sau bảng là mục **Cần xem** (chỗ đọc không chắc, căn cứ chưa kiểm tra, đơn trùng). Kết thúc bằng một
 câu hỏi: cán bộ chốt như đề xuất, hay sửa trường nào.
+
+Cán bộ cần bản in để trình lãnh đạo thì ra Word (in rõ "CHƯA CHỐT" khi chưa chốt):
+`node <plugin>/chung/scripts/phieu_don.js --don "<thư mục đơn>/don.json"` → `Phiếu đề xuất xử lý đơn.docx` trong
+thư mục đơn. Lệnh tự giữ khối ký cùng trang với đoạn cuối và đo trang bằng Word; kết quả báo "CHỮ KÝ TÁCH
+TRANG" thì xem lại trước khi giao. Sau khi chốt, ra lại; file đã có thì hỏi cán bộ (có thể đã sửa tay) rồi mới thêm `--ghi-de`.
 
 ## 6. Cán bộ chốt
 

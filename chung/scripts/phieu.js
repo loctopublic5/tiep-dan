@@ -343,4 +343,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { soatPhieu, taoPhieu, docHoSo, raWord, chuDocx, taoYKien, soatYKien, raYKien };
+module.exports = { soatPhieu, taoPhieu, docHoSo, raWord, chuDocx, taoYKien, soatYKien, raYKien, doan, ghiWord };

@@ -202,3 +202,15 @@ test('tiep-nhan-don: don.json mẫu trong SKILL.md ghi được vào biểu sau 
   const d = so.docBieu(f).sheets.find((s) => s.sheet.ten === 'Tháng 12').don.find((x) => x.dong === r.dong);
   assert.deepStrictEqual([d.ten, d.loai, d.linh_vuc, d.nguon], ['Nguyễn Văn A', 'KNPA', 'Đất đai', 'Bưu điện']);
 });
+
+test('so_don cau-hinh: nhớ biểu và số đếm đã xác nhận; đổi biểu thì xoá xác nhận', () => {
+  const goc = thuMuc();
+  assert.deepStrictEqual(so.cauHinh(goc).xac_nhan, null);
+  const f = taoBieu(goc);
+  assert.throws(() => so.cauHinh(goc, { xacNhan: true }));
+  const ch = so.cauHinh(goc, { bieu: f, xacNhan: true });
+  assert.deepStrictEqual(ch.xac_nhan.so_don, { 'Tháng 11': 3, 'Tháng 12': 4, KNTC: 2 });
+  assert.strictEqual(so.cauHinh(goc).bieu_con, true, 'phiên sau đọc lại được');
+  const f2 = path.join(goc, 'khac.xlsx'); fs.copyFileSync(f, f2);
+  assert.strictEqual(so.cauHinh(goc, { bieu: f2 }).xac_nhan, null);
+});

@@ -15,6 +15,9 @@
  *        Thêm đơn đã chốt (da_chot) vào dòng trống đầu tiên của phần "đơn phát sinh" ở sheet tháng.
  *        Trước khi ghi: từ chối nếu Excel đang mở file, chép bản sao "<tên> (sao lưu <giờ>).xlsx" cạnh file.
  *        Không chèn dòng: hết dòng trống đã định dạng thì dừng, bảo cán bộ chèn thêm trong Excel.
+ *   node so_don.js cau-hinh --goc <gốc> [--bieu <xlsx> [--xac-nhan]]
+ *        Nhớ giữa các phiên, trong "<gốc>/Tiếp dân/cau_hinh.json": đường dẫn biểu, và (--xac-nhan, chỉ chạy sau
+ *        khi cán bộ nói số đếm đúng) số đơn từng sheet lúc xác nhận. Không --bieu: chỉ đọc. Đổi biểu thì xoá xác nhận cũ.
  *
  * Cột nhận theo chữ ở dòng tiêu đề, không theo vị trí (STT, Tên công dân, Loại đơn, Giao phòng ban, Văn bản giao,
  * Ngày VB giao, Thời gian hoàn thành, Ghi chú (Ngày nhận đơn), Đã/Chưa giải quyết…). Ô gộp (một người nhiều đơn)
@@ -408,6 +411,7 @@ if (require.main === module) {
   const lenh = t._[0];
   const in_ = (o) => console.log(JSON.stringify(o, null, 2));
   try {
+    if (lenh === 'cau-hinh') { in_(cauHinh(t.goc, { bieu: t.bieu, xacNhan: !!t.xac_nhan })); process.exit(0); }
     if (!t.bieu) dung('Cần --bieu "<biểu theo dõi>.xlsx"');
     if (lenh === 'doc') {
       if (t.ra) {
@@ -423,11 +427,28 @@ if (require.main === module) {
     } else if (lenh === 'them') {
       if (!t.don) dung('Cần --don "<don.json>"');
       in_(them(t.bieu, { don: t.don, sheet: t.sheet, vanThem: !!t.van_them }));
-    } else dung('Lệnh: doc | loc | dem | trung | them (xem đầu file)');
+    } else dung('Lệnh: doc | loc | dem | trung | them | cau-hinh (xem đầu file)');
   } catch (e) {
     if (e instanceof LoiDung) { console.error(e.message); process.exit(2); }
     throw e;
   }
 }
 
-module.exports = { cacNgay, docBieu, doc, loc, dem, trung, them, giaTriDong, dangMo };
+/* --------------------------------------------------------------- cấu hình ---- */
+
+function cauHinh(goc, { bieu, xacNhan = false } = {}) {
+  if (!goc || !fs.existsSync(goc)) dung('Cần --goc là thư mục gốc đã có.');
+  const f = path.join(goc, 'Tiếp dân', 'cau_hinh.json');
+  const ch = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : { bieu: '', xac_nhan: null };
+  if (bieu) {
+    if (!fs.existsSync(bieu)) dung(`Không thấy biểu: ${bieu}`);
+    const tuyet = path.resolve(bieu);
+    if (tuyet !== ch.bieu) Object.assign(ch, { bieu: tuyet, xac_nhan: null });
+    if (xacNhan) ch.xac_nhan = { ngay: homNay(), so_don: Object.fromEntries(doc(tuyet).map((x) => [x.sheet, x.so_don])) };
+    fs.mkdirSync(path.dirname(f), { recursive: true });
+    fs.writeFileSync(f, JSON.stringify(ch, null, 2) + '\n');
+  } else if (xacNhan) dung('--xac-nhan cần --bieu.');
+  return { file: f, ...ch, bieu_con: !!ch.bieu && fs.existsSync(ch.bieu) };
+}
+
+module.exports = { cauHinh, cacNgay, docBieu, doc, loc, dem, trung, them, giaTriDong, dangMo };

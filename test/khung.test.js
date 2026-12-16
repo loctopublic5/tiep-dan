@@ -52,6 +52,17 @@ test('kho luật: khoi-tao từ can_cu.json, chạy lại không thêm, soat ch�
   assert.deepStrictEqual(K.soat(kho, '2026-12-14').loi, []);
 });
 
+test('kho luật: nạp kèm --bac ghi lần kiểm, văn bản hết chưa_kiem_tra; --bac thiếu link thì từ chối', () => {
+  const kho = fs.mkdtempSync(path.join(os.tmpdir(), 'kho-'));
+  K.khoiTao(kho);
+  const f = path.join(kho, 'vb.txt');
+  fs.writeFileSync(f, 'NGHỊ ĐỊNH\n' + 'Điều 1. Phạm vi\nNội dung thử nghiệm đủ dài. '.repeat(20) + '\nĐiều 2. Hiệu lực\nCó hiệu lực.\n');
+  assert.throws(() => K.nap(kho, 'nd_154_2026', f, { bac: 'A', hieuLuc: 'Còn hiệu lực', nguon: 'tải về' }));
+  K.nap(kho, 'nd_154_2026', f, { bac: 'A', hieuLuc: 'Còn hiệu lực', nguon: 'https://vbpl.vn/x' });
+  const hom = new Date().toISOString().slice(0, 10);
+  assert.ok(!K.soat(kho, hom).chua_kiem_tra.some(x => x.startsWith('nd_154_2026')));
+});
+
 test('đóng gói: repo hiện tại qua kiểm tra', () => {
   const ds = [];
   const di = d => { for (const e of fs.readdirSync(path.join(GOC, d), { withFileTypes: true })) e.isDirectory() ? di(`${d}/${e.name}`) : ds.push(`${d}/${e.name}`); };

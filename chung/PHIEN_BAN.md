@@ -29,11 +29,19 @@
 Không chép `test/kho_luat.test.js`, `test/phieu.test.js` vì gắn với danh mục luật đất đai và phiếu thẩm định của
 noi_vu-tu_phap; `test/khung.test.js` của repo này có một bài chạy `khoi-tao`, `soat` trên `can_cu.json` riêng.
 
+## Đã sửa sau khi chép (khác bản noi_vu-tu_phap)
+
+| File | Sửa gì, ngày | Đưa ngược về noi_vu-tu_phap? |
+|---|---|---|
+| `scripts/kho_luat.js` | `nap` thêm `--bac A|B --hieu-luc "…"`: nạp từ trang chính thức và đã đọc tình trạng hiệu lực ở đó thì ghi luôn một lần kiểm (16/12/2026). Test ở `test/khung.test.js` | Nên: cùng lỗi "vừa nạp bản chính thức vẫn báo chưa kiểm" |
+| `scripts/phieu.js` | Xuất thêm `doan`, `ghiWord` cho `phieu_don.js` dùng (16/12/2026). Không đổi hành vi | Không cần |
+
 ## Viết mới cho plugin này
 
 `assets/can_cu.json` (mã văn bản chung trùng noi_vu-tu_phap), `assets/cau_hinh_phong.json` (giữ tên file vì
 `ghep.js`, `kiem_tra_mau.js` đọc đúng tên này), `assets/linh_vuc_don_vi.json`, `assets/khung/thoi_han.json`,
-`QUY_TAC.md`, `skills/*`, `test/khung.test.js`, `scripts/so_don.js` + `test/so_don.test.js` (14/12/2026).
+`QUY_TAC.md`, `skills/*`, `test/khung.test.js`, `scripts/so_don.js` + `test/so_don.test.js` (14/12/2026; lệnh `cau-hinh` 16/12/2026),
+`scripts/phieu_don.js` + `test/phieu_don.test.js` (16/12/2026).
 `assets/tu_khoa_moc.json`: cùng cấu trúc với bản của noi_vu-tu_phap (`loc_trang.js` đọc), từ khoá thay bằng của
 đơn thư, giữ nguyên khối `nguong` (14/12/2026, cho skill `tiep-nhan-don`).
 

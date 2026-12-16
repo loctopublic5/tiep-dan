@@ -6,8 +6,10 @@
  *   node kho_luat.js khoi-tao --kho "<gốc>/Kho luật"
  *        Lần đầu: tạo kho từ assets/can_cu.json. Kho đã có: chỉ THÊM văn bản mới của plugin, không đè.
  *   node kho_luat.js nap --kho <kho> --ma <mã> --file <văn bản .docx|.pdf có chữ|.txt> [--hop-nhat] [--nguon "<mô tả/link>"]
+ *        [--bac A|B --hieu-luc "<tình trạng hiệu lực đọc ở trang nguồn>"]
  *        Tách toàn văn thành từng điều: dieu/<mã>/dieu-173.txt, muc_luc.txt. 0 token. --hop-nhat khi file là
- *        văn bản hợp nhất (VBHN) — bản đã gộp các luật sửa đổi.
+ *        văn bản hợp nhất (VBHN) — bản đã gộp các luật sửa đổi. --bac + --hieu-luc: tải từ trang chính thức và đã
+ *        đọc tình trạng hiệu lực ở đó thì ghi luôn một lần kiểm (cần --nguon là link).
  *   node kho_luat.js tim --kho <kho> "<từ khoá>" [--ma <mã>]
  *        Tìm trong toàn văn đã nạp và nhật ký tra cứu cũ. Không tốn lượt connector.
  *   node kho_luat.js xem --kho <kho> --ma <mã> --dieu <số>
@@ -103,9 +105,10 @@ function tachDieu(chu) {
   return { dau: dau.join('\n').trim(), dieu: dieu.map(x => ({ so: x.so, tieu_de: x.tieu_de, chu: x.dong.join('\n').trim() })), muc_luc: mucLuc.join('\n') };
 }
 
-function nap(kho, ma, file, { hopNhat = false, nguon = '' } = {}) {
+function nap(kho, ma, file, { hopNhat = false, nguon = '', bac = '', hieuLuc = '' } = {}) {
   const dm = moKho(kho);
   const vb = timVb(dm, ma);
+  if (bac && (!['A', 'B'].includes(bac) || !hieuLuc || !/^https?:\/\//.test(nguon))) dung('--bac chỉ A hoặc B, kèm --hieu-luc (tình trạng đọc ở trang nguồn) và --nguon là link.');
   const chu = chuCuaFile(file);
   if (chu.replace(/\s/g, '').length < 500) dung('File gần như không có chữ (bản scan?). Cần bản có lớp chữ: .docx tải từ vbpl.vn hoặc PDF có chữ.');
   const t = tachDieu(chu);
@@ -118,6 +121,7 @@ function nap(kho, ma, file, { hopNhat = false, nguon = '' } = {}) {
   fs.writeFileSync(path.join(thuMuc, 'muc_luc.txt'), dauFile + t.muc_luc + '\n');
   fs.writeFileSync(path.join(thuMuc, 'dau.txt'), dauFile + t.dau + '\n');
   vb.toan_van = { file: path.resolve(file), nguon, hop_nhat: hopNhat, so_dieu: t.dieu.length, nap_ngay: ngayNay() };
+  if (bac) vb.kiem_tra = [...(vb.kiem_tra || []), { ngay: ngayNay(), bac, bang: 'nap', noi_dung: hieuLuc, link: nguon }];
   ghiJson(p(kho).dm, dm);
   return { so_dieu: t.dieu.length, thu_muc: thuMuc };
 }
@@ -260,7 +264,7 @@ if (require.main === module) {
   try {
     if (!t.kho) dung('Cần --kho "<thư mục kho luật>". Xem đầu file kho_luat.js.');
     if (lenh === 'khoi-tao') { const m = khoiTao(t.kho); in_(m.length ? `Thêm ${m.length} văn bản: ${m.join(', ')}` : 'Kho đã đủ văn bản của plugin, không thêm gì.'); }
-    else if (lenh === 'nap') in_(nap(t.kho, t.ma, t.file, { hopNhat: t.hop_nhat, nguon: t.nguon }));
+    else if (lenh === 'nap') in_(nap(t.kho, t.ma, t.file, { hopNhat: t.hop_nhat, nguon: t.nguon, bac: t.bac, hieuLuc: t.hieu_luc }));
     else if (lenh === 'tim') in_(tim(t.kho, t._.join(' '), t.ma));
     else if (lenh === 'xem') in_(xem(t.kho, t.ma, t.dieu));
     else if (lenh === 'luu-dieu') in_(luuDieu(t.kho, t.ma, t.dieu, t));
