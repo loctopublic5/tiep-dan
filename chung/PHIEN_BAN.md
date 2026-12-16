@@ -33,7 +33,7 @@ noi_vu-tu_phap; `test/khung.test.js` của repo này có một bài chạy `khoi
 
 | File | Sửa gì, ngày | Đưa ngược về noi_vu-tu_phap? |
 |---|---|---|
-| `scripts/kho_luat.js` | `nap` thêm `--bac A|B --hieu-luc "…"`: nạp từ trang chính thức và đã đọc tình trạng hiệu lực ở đó thì ghi luôn một lần kiểm (16/12/2026). Test ở `test/khung.test.js` | Nên: cùng lỗi "vừa nạp bản chính thức vẫn báo chưa kiểm" |
+| `scripts/kho_luat.js` | `nap` thêm `--bac A|B --hieu-luc "…"`: nạp từ trang chính thức và đã đọc tình trạng hiệu lực ở đó thì ghi luôn một lần kiểm (16/12/2026). Test ở `test/khung.test.js` | Đã đưa sang (16/12/2026, chưa commit bên đó) |
 | `scripts/phieu.js` | Xuất thêm `doan`, `ghiWord` cho `phieu_don.js` dùng (16/12/2026). Không đổi hành vi | Không cần |
 
 ## Viết mới cho plugin này
