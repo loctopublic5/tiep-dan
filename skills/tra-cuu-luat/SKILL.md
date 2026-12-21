@@ -69,8 +69,23 @@ Cùng máy với plugin noi-vu-tu-phap thì dùng chung một thư mục `Kho lu
    - **Không** dùng `search_legal_docs` với câu hỏi tự do: kết quả đo được toàn quyết định của tỉnh khác.
      Chỉ dùng khi chưa biết số ký hiệu, với từ khoá ngắn là tên văn bản.
    - Còn ≤ 2 lượt: để dành cho xác nhận hiệu lực; hỏi cán bộ trước khi dùng.
-4. **Nạp toàn văn** (0 token, dùng mãi): bản chính thức (ưu tiên văn bản hợp nhất; .docx từ Công báo,
-   toàn văn trên trang chi tiết vbpl.vn, hoặc PDF có chữ), rồi:
+4. **Nạp toàn văn** (0 token, dùng mãi). Văn bản có trên vbpl.vn thì máy tự tải:
+   ```bash
+   node <plugin>/chung/scripts/tai_vbpl.js "<link vbpl.vn hoặc ItemID>" --ra "<kho>/toan_van/<mã>.txt"
+   node <plugin>/chung/scripts/kho_luat.js nap --kho "<kho>" --ma <mã> --file "<kho>/toan_van/<mã>.txt" \
+     --nguon "<nguon in ra>" --bac A --hieu-luc "<hieu_luc_doc in ra>" [--hop-nhat]
+   ```
+   - Link lấy bằng tìm web (`site:vbpl.vn <số hiệu>`): nhận cả link mới (`…/van-ban/chi-tiet/…--<mã>`) lẫn link
+     cũ (`…?ItemID=174275`). Không có link thì hỏi cán bộ mở vbpl.vn, tìm theo số ký hiệu, chép link.
+   - `tai_vbpl.js` in `so_hieu`, `tinh_trang`, `hieu_luc_doc` đọc trên chính trang đó → dùng cho `--hieu-luc`.
+     `so_hieu` phải khớp văn bản định nạp, không khớp thì dừng.
+   - `hop_nhat: true` (VBHN) → thêm `--hop-nhat`, nhưng đối chiếu danh sách "được sửa đổi, bổ sung bởi" ở đầu
+     VBHN với `sua_doi_boi` trong danh mục: thiếu văn bản sửa nào thì VBHN đã cũ — nạp như bản gốc (bỏ
+     `--hop-nhat`) và nạp thêm văn bản sửa đó. VBHN không có ô tình trạng: chạy `tai_vbpl.js` trên trang văn bản
+     gốc để lấy tình trạng, ghi cả hai vào `--hieu-luc`.
+   - Dừng "không có toàn văn dạng chữ" = trang chỉ có scan: tìm bản khác.
+
+   Không có trên vbpl.vn: bản chính thức (.docx từ Công báo hoặc PDF có chữ), rồi:
    ```bash
    node <plugin>/chung/scripts/kho_luat.js nap --kho "<kho>" --ma <mã> --file "<file>" [--hop-nhat] --nguon "<link>" \
      [--bac A --hieu-luc "<tình trạng đọc ở trang nguồn, ngày đọc>"]

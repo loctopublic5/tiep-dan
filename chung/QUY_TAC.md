@@ -60,6 +60,7 @@ node <plugin>/chung/scripts/dien_mau.js --mau "<mẫu>.docx" --du-lieu "<dữ li
 node <plugin>/chung/scripts/dien_bang.js --mau "<mẫu>.xlsx" --du-lieu "<dữ liệu>.json" --ra "<ra>.xlsx"
 node <plugin>/chung/scripts/xem_mau.js "<mẫu>.docx"
 node <plugin>/chung/scripts/kho_luat.js khoi-tao|nap|tim|xem|luu-dieu|ghi|soat …  # kho luật (skill tra-cuu-luat)
+node <plugin>/chung/scripts/tai_vbpl.js "<link vbpl.vn | ItemID>" --ra "<file>.txt"   # tải toàn văn + tình trạng hiệu lực từ vbpl.vn để nạp kho
 ```
 
 - `loc_trang.js` cần poppler; không có thì bảo cán bộ `winget install oschwartz10612.Poppler`.

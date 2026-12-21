@@ -22,8 +22,9 @@
 | `scripts/xem_mau.js` | `bc40948c` | In các ô trong mẫu |
 | `scripts/loc_trang.js` | `1698280c` | Rút chữ, ảnh từ đơn scan; `kho_luat.js` cần |
 | `scripts/kho_luat.js` | `c91613c2` | Kho luật (skill `tra-cuu-luat`). Chép lại 16/12/2026 sau khi sửa ở noi_vu-tu_phap: `--bac`, tách điều văn bản sửa đổi (điều trích không thành điều), phần kèm theo `kt-N`. Lệnh `can-cu` đọc phiếu thẩm định, không dùng ở đây |
+| `scripts/tai_vbpl.js` | `0f1e24af` | Tải toàn văn và tình trạng hiệu lực từ vbpl.vn ra .txt cho `kho_luat.js nap` (skill `tra-cuu-luat`). Chép 21/12/2026 từ noi_vu-tu_phap commit `065b4b6` |
 | `scripts/phieu.js` | `dc12249c` | `kho_luat.js` cần (chỉ hàm `chuDocx`); phần phiếu thẩm định không dùng |
-| `test/ghep.test.js`, `test/loc_trang.test.js`, `test/loc_trang_poppler.test.js` | — | Bài kiểm tra đi kèm script trên. `loc_trang_poppler.test.js` dòng 33: chữ trang mẫu đổi sang tiêu đề đơn thư cho khớp `tu_khoa_moc.json` |
+| `test/ghep.test.js`, `test/loc_trang.test.js`, `test/loc_trang_poppler.test.js`, `test/tai_vbpl.test.js` | — | Bài kiểm tra đi kèm script trên. `loc_trang_poppler.test.js` dòng 33: chữ trang mẫu đổi sang tiêu đề đơn thư cho khớp `tu_khoa_moc.json` |
 | `test/dong_goi.test.js` | — | Các bài `đóng gói:` của `noi_vu-tu_phap/test/khung.test.js` (trừ bài kiểm tra cả repo), thêm phần đầu file |
 
 Không chép `test/kho_luat.test.js`, `test/phieu.test.js` vì gắn với danh mục luật đất đai và phiếu thẩm định của
