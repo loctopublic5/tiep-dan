@@ -1,6 +1,6 @@
 {
   "_ghi_chu": "Hạt giống kho luật (kho_luat.js khoi-tao chép sang <gốc>/Kho luật/danh_muc.json — kho mới là bản sống). Mã văn bản trùng noi_vu-tu_phap ở các văn bản chung, để hai plugin dùng chung được một kho. kiem_tra: [{ngay, bac A|B|C, bang, noi_dung, link}]. da_kiem_tra: cán bộ xác nhận. Trích căn cứ chỉ khi có kiem_tra bậc A/B trong 30 ngày; không thì in «CẦN XEM: căn cứ chưa kiểm tra».",
-  "_cap_nhat": "2026-12-14",
+  "_cap_nhat": "2026-12-22",
   "_trang_thai": "Khung GĐ0: danh mục văn bản, chưa có quy định cụ thể. Các văn bản pháp luật trong thư mục tiếp dân đều là bản scan không có chữ: tải bản có chữ (vbpl.vn) để nạp kho.",
   "van_ban": [
     {
@@ -131,7 +131,15 @@
       "quy_dinh": [],
       "da_kiem_tra": false,
       "sua_doi_boi": [],
-      "kiem_tra": [],
+      "kiem_tra": [
+        {
+          "ngay": "2026-12-15",
+          "bac": "A",
+          "bang": "nap",
+          "noi_dung": "vbpl.vn ghi Còn hiệu lực (đọc 15/12/2026); hiệu lực từ 01/7/2026",
+          "link": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-tiep-cong-dan-luat-khieu-nai-luat-to-cao-so-136-2025-qh15--187809"
+        }
+      ],
       "_ghi_chu": "Ban hành 10/12/2025; hiệu lực 01/07/2026 theo lần kiểm bậc A của noi_vu-tu_phap (14/12/2026, congbao.chinhphu.vn) ghi ở luat_tiep_cong_dan."
     },
     {
@@ -150,7 +158,15 @@
       "quy_dinh": [],
       "da_kiem_tra": false,
       "sua_doi_boi": [],
-      "kiem_tra": [],
+      "kiem_tra": [
+        {
+          "ngay": "2026-12-15",
+          "bac": "A",
+          "bang": "nap",
+          "noi_dung": "vbpl.vn ghi Còn hiệu lực (đọc 15/12/2026); hiệu lực từ 01/7/2026",
+          "link": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-154-2026-nd-cp-quy-dinh-chi-tiet-mot-so-dieu-va-bien-phap-to-chuc-thi-hanh-luat-tiep-cong-dan--e4fcb3d0-8963-11f1-ae0e-53599d909944"
+        }
+      ],
       "_ghi_chu": "Số, ngày đọc từ trang đầu bản scan trong thư mục tài liệu tiếp dân (14/12/2026); chưa kiểm hiệu lực."
     },
     {
@@ -170,7 +186,15 @@
       "sua_doi_boi": [
         "155/2026/NĐ-CP"
       ],
-      "kiem_tra": [],
+      "kiem_tra": [
+        {
+          "ngay": "2026-12-15",
+          "bac": "A",
+          "bang": "nap",
+          "noi_dung": "vbpl.vn ghi Còn hiệu lực (đọc 15/12/2026); bị sửa bởi NĐ 155/2026",
+          "link": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-124-2020-nd-cp-quy-dinh-chi-tiet-mot-so-dieu-va-bien-phap-thi-hanh-luat-khieu-nai--147556"
+        }
+      ],
       "_ghi_chu": "Số, ngày đọc từ trang đầu bản scan trong thư mục tài liệu tiếp dân (14/12/2026); chưa kiểm hiệu lực."
     },
     {
@@ -188,7 +212,15 @@
       "quy_dinh": [],
       "da_kiem_tra": false,
       "sua_doi_boi": [],
-      "kiem_tra": [],
+      "kiem_tra": [
+        {
+          "ngay": "2026-12-15",
+          "bac": "A",
+          "bang": "nap",
+          "noi_dung": "vbpl.vn ghi Còn hiệu lực (đọc 15/12/2026)",
+          "link": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-155-2026-nd-cp-sua-doi-bo-sung-mot-so-dieu-cua-nghi-dinh-so-124-2020-nd-cp-ngay-19-thang-10-nam-2020-cua-chinh-phu-quy-dinh-chi-tiet-mot-so-dieu-va-bien-phap-thi-hanh-luat-khieu-nai--34a130f0-8964-11f1-86ec-9dc6a2a02f08"
+        }
+      ],
       "_ghi_chu": "Số, ngày đọc từ trang đầu bản scan trong thư mục tài liệu tiếp dân (14/12/2026); chưa kiểm hiệu lực."
     },
     {
@@ -208,7 +240,15 @@
       "sua_doi_boi": [
         "156/2026/NĐ-CP"
       ],
-      "kiem_tra": [],
+      "kiem_tra": [
+        {
+          "ngay": "2026-12-15",
+          "bac": "A",
+          "bang": "nap",
+          "noi_dung": "vbpl.vn ghi Còn hiệu lực (đọc 15/12/2026); bị sửa bởi NĐ 156/2026",
+          "link": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-31-2019-nd-cp-quy-dinh-chi-tiet-mot-so-dieu-va-bien-phap-to-chuc-thi-hanh-luat-to-cao--135065"
+        }
+      ],
       "_ghi_chu": "Số, ngày đọc từ trang đầu bản scan trong thư mục tài liệu tiếp dân (14/12/2026); chưa kiểm hiệu lực."
     },
     {
@@ -226,7 +266,15 @@
       "quy_dinh": [],
       "da_kiem_tra": false,
       "sua_doi_boi": [],
-      "kiem_tra": [],
+      "kiem_tra": [
+        {
+          "ngay": "2026-12-15",
+          "bac": "A",
+          "bang": "nap",
+          "noi_dung": "vbpl.vn ghi Còn hiệu lực (đọc 15/12/2026)",
+          "link": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-156-2026-nd-cp-sua-doi-bo-sung-mot-so-dieu-cua-nghi-dinh-so-31-2019-nd-cp-ngay-10-thang-4-nam-2019-cua-chinh-phu-quy-dinh-chi-tiet-mot-so-dieu-va-bien-phap-to-chuc-thi-hanh-luat-to-cao--821bc930-8964-11f1-8432-f3c6e3d12e2b"
+        }
+      ],
       "_ghi_chu": "Số, ngày đọc từ trang đầu bản scan trong thư mục tài liệu tiếp dân (14/12/2026); chưa kiểm hiệu lực."
     },
     {
@@ -245,7 +293,15 @@
       "quy_dinh": [],
       "da_kiem_tra": false,
       "sua_doi_boi": [],
-      "kiem_tra": [],
+      "kiem_tra": [
+        {
+          "ngay": "2026-12-15",
+          "bac": "A",
+          "bang": "nap",
+          "noi_dung": "vbpl.vn ghi Còn hiệu lực (đọc 15/12/2026)",
+          "link": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-05-2021-tt-ttcp-quy-dinh-quy-trinh-xu-ly-don-khieu-nai-don-to-cao-don-kien-nghi-phan-anh--153688"
+        }
+      ],
       "_ghi_chu": "vbpl.vn (15/12/2026) ghi Còn hiệu lực. NĐ 154/2026 (từ 01/7/2026) cũng quy định tiếp nhận, phân loại, xử lý đơn (Điều 1 khoản 2 điểm a): chỗ nào hai văn bản khác nhau thì báo cán bộ, không tự chọn."
     },
     {
@@ -356,7 +412,15 @@
       "sua_doi_boi": [
         "132/2025/QH15"
       ],
-      "kiem_tra": [],
+      "kiem_tra": [
+        {
+          "ngay": "2026-12-15",
+          "bac": "A",
+          "bang": "nap",
+          "noi_dung": "VBHN 65/VBHN-VPQH 23/3/2026 (gồm Luật 132/2025); luật gốc vbpl.vn ghi Còn hiệu lực (15/12/2026)",
+          "link": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-65-vbhn-vpqh-469195.htm"
+        }
+      ],
       "_ghi_chu": "Số hiệu cần kiểm; bản sửa đổi 132/2025/QH15 có trong thư mục (scan)."
     },
     {
@@ -373,7 +437,15 @@
       "quy_dinh": [],
       "da_kiem_tra": false,
       "sua_doi_boi": [],
-      "kiem_tra": [],
+      "kiem_tra": [
+        {
+          "ngay": "2026-12-15",
+          "bac": "A",
+          "bang": "nap",
+          "noi_dung": "vbpl.vn ghi Còn hiệu lực (đọc 15/12/2026); hiệu lực từ 01/7/2026",
+          "link": "https://congbao.chinhphu.vn/van-ban/luat-so-132-2025-qh15-468692/61685.htm"
+        }
+      ],
       "_ghi_chu": "Số, ngày đọc từ trang đầu bản scan trong thư mục tài liệu tiếp dân (14/12/2026); chưa kiểm hiệu lực."
     },
     {
@@ -390,7 +462,15 @@
       "quy_dinh": [],
       "da_kiem_tra": false,
       "sua_doi_boi": [],
-      "kiem_tra": [],
+      "kiem_tra": [
+        {
+          "ngay": "2026-12-15",
+          "bac": "A",
+          "bang": "nap",
+          "noi_dung": "vbpl.vn ghi Còn hiệu lực (đọc 15/12/2026)",
+          "link": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-267-2026-nd-cp-quy-dinh-chi-tiet-viec-ap-dung-hinh-thuc-ky-luat-va-boi-thuong-thiet-hai-doi-voi-hanh-vi-gay-lang-phi-va-hanh-vi-vi-pham-trong-to-chuc-thuc-hien-phong-chong-lang-phi--900e94a0-8036-11f1-b112-2781c5cf7352"
+        }
+      ],
       "_ghi_chu": "Số, ngày đọc từ trang đầu bản scan trong thư mục tài liệu tiếp dân (14/12/2026); chưa kiểm hiệu lực."
     },
     {
@@ -501,6 +581,13 @@
           "bang": "web",
           "noi_dung": "vbpl.vn ghi \"Còn hiệu lực\" nhưng không rõ ngày cập nhật; không thấy văn bản sửa đổi/thay thế 2025–2026. Cần kiểm Lawgical hoặc vbpl.vn mục văn bản liên quan.",
           "link": "https://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=141142"
+        },
+        {
+          "ngay": "2026-12-14",
+          "bac": "A",
+          "bang": "vanban.chinhphu.vn + Lawgical",
+          "noi_dung": "Cổng văn bản Chính phủ vẫn đăng (ban hành 05/3/2020); tìm trên chinhphu.vn, vbpl.vn, moj.gov.vn không thấy văn bản thay thế hay sửa đổi. Nguyên văn Điều 8 (thể thức) lấy từ Lawgical (bậc B), khớp số, cơ quan, loại.",
+          "link": "https://vanban.chinhphu.vn/default.aspx?pageid=27160&docid=199378"
         }
       ]
     },

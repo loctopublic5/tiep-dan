@@ -10,6 +10,7 @@
  *   phan:      [{dien_tich, thoi_diem, nguon_goc}] — mỗi phần diện tích có thời điểm/nguồn gốc riêng
  *   thua_cu, to_cu, thua_moi, to_moi  (thua_moi/to_moi = false: không có số mới)
  *   ky_ubnd:   "pho_chu_tich" | "chu_tich"
+ *   ky_phong:  "pho_truong_phong" | "truong_phong" (văn bản phòng ký: báo cáo cấp phòng)
  *   giay_to:   [{ten, so, ngay, tac_gia, ghi_chu}] — cho danh mục và mục lục hồ sơ (bước 4)
  */
 
@@ -112,6 +113,17 @@ function ghepKyUbnd(d) {
   };
 }
 
+/** Người ký văn bản của phòng: mặc định KT. TRƯỞNG PHÒNG – PHÓ TRƯỞNG PHÒNG (như báo cáo phòng đã ký 2026). */
+function ghepKyPhong(d) {
+  const tp = d.ky_phong === 'truong_phong';
+  const ten = tp ? d.truong_phong : d.pho_truong_phong;
+  return {
+    ky_phong_dong_1: tp ? false : 'KT. TRƯỞNG PHÒNG',
+    ky_phong_dong_2: tp ? 'TRƯỞNG PHÒNG' : 'PHÓ TRƯỞNG PHÒNG',
+    ...(coGiaTri(ten) ? { nguoi_ky_phong: ten } : {}),
+  };
+}
+
 /** Một danh sách giấy tờ → danh mục hồ sơ (thứ tự nộp) và mục lục (thứ tự trình ký, ngược lại). */
 function ghepGiayTo({ giay_to: gt }) {
   if (!Array.isArray(gt) || !gt.length) return {};
@@ -145,7 +157,7 @@ function ghepNguonGoc19a({ nguon_goc: ng }) {
 
 function ghep(duLieu) {
   const ra = { ...duLieu };
-  const them = { ...ghepThua(duLieu), ...ghepNguoi(duLieu), ...ghepPhan(duLieu), ...ghepKyUbnd(duLieu), ...ghepGiayTo(duLieu), ...ghepNgay(duLieu), ...ghepNguonGoc19a(duLieu) };
+  const them = { ...ghepThua(duLieu), ...ghepNguoi(duLieu), ...ghepPhan(duLieu), ...ghepKyUbnd(duLieu), ...ghepKyPhong(duLieu), ...ghepGiayTo(duLieu), ...ghepNgay(duLieu), ...ghepNguonGoc19a(duLieu) };
   for (const [k, v] of Object.entries(them)) {
     const daCo = Array.isArray(ra[k]) ? ra[k].length > 0 : coGiaTri(ra[k]) || ra[k] === false;
     if (!daCo) ra[k] = v;

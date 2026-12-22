@@ -259,6 +259,9 @@ function main() {
     process.exit(1);
   }
 
+  // Soát bản in thật: chữ ký cùng trang đoạn cuối, không trang chỉ có chữ ký, phông, căn lề.
+  const trang = require('./can_trang.js').soatTrang(ts.ra);
+  if (trang) console.log(`Trang:    ${trang}`);
   console.log(`Mẫu:      ${ts.mau}`);
   console.log(`Kết quả:  ${ts.ra}`);
   console.log(`Đã điền:  ${daDien.length} biến (${daDien.reduce((s, x) => s + x.lan, 0)} vị trí)`);

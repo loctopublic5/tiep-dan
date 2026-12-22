@@ -13,9 +13,9 @@
 |---|---|---|
 | `dong_goi.js` (gốc repo) | `81370e09` | Đóng `dist/<name>-<version>.zip`; dừng nếu có PDF/ảnh, file Office ngoài `chung/assets/mau/`, số căn cước, số điện thoại (cả dạng có dấu chấm, máy bàn 11 số, trong .docx, .xlsx, ô số mất số 0) |
 | `scripts/docx_lib.js` | `4142eff7` | Đọc, ghi zip của .docx/.xlsx |
-| `scripts/dien_mau.js` | `8cc7123f` | Điền mẫu Word, ô thiếu in «CẦN ĐIỀN», không ghi đè |
-| `scripts/can_trang.js` | `18ae0905` | `dien_mau.js` cần: căn trang, không để khối chữ ký tách trang |
-| `scripts/ghep.js` | `759e1c5c` | `dien_mau.js`, `dien_bang.js` cần: trộn `cau_hinh_phong.json` với dữ liệu. Phần ghép ô đất đai để nguyên, không dùng |
+| `scripts/dien_mau.js` | `d4419433` | Điền mẫu Word, ô thiếu in «CẦN ĐIỀN», không ghi đè; điền xong tự soát bản in. Chép lại 22/12/2026 từ commit `09c38d4`, cùng `can_trang.js`, `ghep.js` |
+| `scripts/can_trang.js` | `0fea81be` | `dien_mau.js` cần: căn trang, không để khối chữ ký tách trang |
+| `scripts/ghep.js` | `ca66ad06` | `dien_mau.js`, `dien_bang.js` cần: trộn `cau_hinh_phong.json` với dữ liệu. Phần ghép ô đất đai để nguyên, không dùng |
 | `scripts/dien_bang.js` | `f166ff49` | Điền mẫu Excel (biểu kèm báo cáo, biểu đôn đốc), nhân dòng |
 | `scripts/tao_mau.js` | `a409a1b9` | Làm mẫu từ văn bản đã ký |
 | `scripts/kiem_tra_mau.js` | `50d2915b` | Soát mẫu không còn dữ liệu thật |
@@ -38,7 +38,7 @@ noi_vu-tu_phap; `test/khung.test.js` của repo này có một bài chạy `khoi
 
 ## Viết mới cho plugin này
 
-`assets/can_cu.json` (mã văn bản chung trùng noi_vu-tu_phap), `assets/cau_hinh_phong.json` (giữ tên file vì
+`assets/can_cu.json` (mã văn bản chung trùng noi_vu-tu_phap; không chép đè cả file: đồng bộ `kiem_tra` từng mã từ noi_vu-tu_phap và kho luật, giữ `dung_cho` và văn bản riêng, lần gần nhất 22/12/2026), `assets/cau_hinh_phong.json` (giữ tên file vì
 `ghep.js`, `kiem_tra_mau.js` đọc đúng tên này), `assets/linh_vuc_don_vi.json`, `assets/khung/thoi_han.json`,
 `QUY_TAC.md`, `skills/*`, `test/khung.test.js`, `scripts/so_don.js` + `test/so_don.test.js` (14/12/2026; lệnh `cau-hinh` 16/12/2026),
 `scripts/phieu_don.js` + `test/phieu_don.test.js` (16/12/2026).

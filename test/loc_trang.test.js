@@ -1,5 +1,6 @@
 // Chạy từ gốc repo: node --test
 'use strict';
+process.env.KHONG_DO_TRANG = '1'; // không mở Word đo trang trong test
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');

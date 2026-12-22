@@ -1,4 +1,5 @@
 'use strict';
+process.env.KHONG_DO_TRANG = '1'; // không mở Word đo trang trong test
 // Cần poppler trên PATH. Không có (hoặc pdftotext là của xpdf, như trong Git Bash) thì bỏ qua.
 const test = require('node:test');
 const assert = require('node:assert');

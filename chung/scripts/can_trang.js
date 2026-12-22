@@ -243,16 +243,25 @@ foreach ($f in $ds) {
     $p = $d.ComputeStatistics(2)
     $r = $d.Content; $r.Collapse(0)
     $y = $r.Information(6); $ps = $r.PageSetup
-    $ky = 0; $truoc = 0; $tk = $null
+    $ky = 0; $truoc = 0; $kyCuoi = 0; $tk = $null
     foreach ($t in $d.Tables) { if ($t.Range.Text -match 'Nơi nhận|CHỦ TỊCH|TRƯỞNG PHÒNG|NGƯỜI LẬP|Đại diện chủ sử dụng đất|CHỮ KÝ') { $tk = $t } }
     if ($tk) {
-      $ky = $tk.Range.Characters.First.Information(3)
+      $ky = $tk.Range.Characters.First.Information(3); $kyCuoi = $tk.Range.Characters.Last.Information(3)
       # đoạn CÓ CHỮ gần nhất trước khối ký (bỏ đoạn trống xen giữa; dòng bảng nội dung cũng tính)
       $pr = $tk.Range.Previous(4, 1); $dem = 0
       while ($pr -and (($pr.Text -replace '[\\s\\a\\r\\x07]', '').Length -eq 0) -and $dem -lt 20) { $pr = $pr.Previous(4, 1); $dem++ }
       if ($pr) { $truoc = $pr.Characters.Last.Information(3) }
     }
-    "$i|$p|$y|$($ps.PageHeight)|$($ps.TopMargin)|$($ps.BottomMargin)|$ky|$truoc"
+    # Phông thật Word dùng (tên lạ như "Times New Roman Bold" Word sẽ thay phông khác) + đoạn văn dài ngoài bảng căn trái
+    $fo = @{}; $trai = 0
+    foreach ($pa in $d.Paragraphs) {
+      $rg = $pa.Range; $tx = ($rg.Text -replace '[\s\a\r\x07]', '')
+      if ($tx.Length -eq 0) { continue }
+      $n = $rg.Font.Name
+      if ($n) { $fo[$n] = 1 } else { foreach ($wd in $rg.Words) { if (($wd.Text -replace '\s', '').Length) { $fo[$wd.Font.Name] = 1 } } }
+      if ($pa.Alignment -eq 0 -and $tx.Length -gt 80 -and -not $rg.Information(12)) { $trai++ }
+    }
+    "$i|$p|$y|$($ps.PageHeight)|$($ps.TopMargin)|$($ps.BottomMargin)|$ky|$truoc|$kyCuoi|$(($fo.Keys | Sort-Object) -join ';')|$trai"
     $d.Close($false)
   } catch { "$i|LOI" }
   try { $w.Quit() } catch {}
@@ -264,11 +273,12 @@ foreach ($f in $ds) {
   fs.rmSync(tam, { recursive: true, force: true });
   const kq = files.map(() => null);
   for (const d of (r.stdout || '').split(/\r?\n/)) {
-    const [i, trang, y, cao, tren, duoi, ky, truoc] = d.trim().split('|');
+    const [i, trang, y, cao, tren, duoi, ky, truoc, kyCuoi, phong, trai] = d.trim().split('|');
     if (trang && trang !== 'LOI') {
       kq[Number(i)] = {
         trang: Number(trang), day: (Number(y) - Number(tren)) / (Number(cao) - Number(tren) - Number(duoi)),
-        trang_ky: Number(ky) || null, trang_doan_truoc_ky: Number(truoc) || null,
+        trang_ky: Number(ky) || null, trang_doan_truoc_ky: Number(truoc) || null, trang_cuoi_ky: Number(kyCuoi) || null,
+        phong_la: (phong || '').split(';').filter((p) => p && p !== 'Times New Roman'), doan_can_trai: Number(trai) || 0,
       };
     }
   }
@@ -280,8 +290,9 @@ function thuGon(files, { nguongDay = 0.4 } = {}) {
   if (!files.length) return [];
   if (!coWord()) return files.map((file) => ({ file, ghi_chu: 'không có Microsoft Word — chưa đo/thu gọn trang (khối chữ ký vẫn giữ liền).' }));
   const dau = doTrang(files);
-  const kyLien = (d) => (d && d.trang_ky ? d.trang_ky === d.trang_doan_truoc_ky : null);
-  const ra = files.map((file, i) => ({ file, truoc: dau[i] && dau[i].trang, sau: dau[i] && dau[i].trang, muc: 0, ky_lien: kyLien(dau[i]) }));
+  const kyLien = (d) => (d && d.trang_ky ? d.trang_ky === d.trang_doan_truoc_ky && (!d.trang_cuoi_ky || d.trang_cuoi_ky === d.trang_ky) : null);
+  const kiem = (d) => (d ? { phong_la: d.phong_la, doan_can_trai: d.doan_can_trai } : {});
+  const ra = files.map((file, i) => ({ file, truoc: dau[i] && dau[i].trang, sau: dau[i] && dau[i].trang, muc: 0, ky_lien: kyLien(dau[i]), ...kiem(dau[i]) }));
   // Chỉ thử với văn bản nhiều trang mà trang cuối dùng chưa tới ~40% — thường là phần ký bị tràn.
   const thu = ra.filter((x, i) => dau[i] && dau[i].trang > 1 && dau[i].day < nguongDay);
   if (!thu.length) return ra;
@@ -311,7 +322,16 @@ function thuGon(files, { nguongDay = 0.4 } = {}) {
 const moTa = (x) => (x.ghi_chu && !x.truoc ? x.ghi_chu
   : (x.muc ? `${x.truoc} → ${x.sau} trang (thu gọn mức ${x.muc}/${MUC.length})` : `${x.truoc} trang`)
     + (x.ky_lien === true ? ', chữ ký cùng trang với đoạn cuối' : x.ky_lien === false ? ', ⚠ CHỮ KÝ TÁCH TRANG — xem lại' : '')
+    + (x.phong_la && x.phong_la.length ? `, ⚠ PHÔNG KHÁC Times New Roman: ${x.phong_la.join(', ')}` : '')
+    + (x.doan_can_trai ? `, ⚠ ${x.doan_can_trai} đoạn văn căn trái (thân văn bản phải căn đều hai bên)` : '')
     + (x.ghi_chu ? ` — ${x.ghi_chu}` : ''));
+
+/** Soát một văn bản vừa ghi (đo bằng Word, thu gọn nếu cần): một dòng "N trang, chữ ký …, ⚠ …".
+ *  KHONG_DO_TRANG=1 (test) hoặc máy không có Word thì trả null / ghi chú. */
+function soatTrang(file) {
+  if (process.env.KHONG_DO_TRANG) return null;
+  try { return moTa(thuGon([file])[0]); } catch (e) { return `chưa đo được trang (${e.message}) — mở Word xem trang cuối trước khi trình ký.`; }
+}
 
 if (require.main === module) {
   const files = process.argv.slice(2);
@@ -319,4 +339,4 @@ if (require.main === module) {
   for (const x of thuGon(files)) console.log(`${path.basename(x.file)}: ${moTa(x)}`);
 }
 
-module.exports = { chuanTrang, chuanLe, chuanChuKy, giuKhoiKy, thuDoanTrongCuoi, thuXml, thuGon, doTrang, moTa, MUC };
+module.exports = { soatTrang, chuanTrang, chuanLe, chuanChuKy, giuKhoiKy, thuDoanTrongCuoi, thuXml, thuGon, doTrang, moTa, MUC };
