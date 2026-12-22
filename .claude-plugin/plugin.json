@@ -1,7 +1,7 @@
 {
   "name": "tiep-dan",
-  "version": "0.2.3",
-  "description": "Trợ lý cho cán bộ tiếp công dân xã Quốc Oai: vào sổ và phân loại đơn, văn bản giao, chuyển, đôn đốc giải quyết đơn, báo cáo tiếp công dân và phòng, chống tham nhũng, văn bản thủ tục giải quyết khiếu nại, tố cáo, kế hoạch năm. Bản 0.1.0: tra-cuu-luat dùng thử được; 8 skill còn lại là khung.",
+  "version": "0.2.4",
+  "description": "Trợ lý cho cán bộ tiếp công dân xã Quốc Oai: tiếp nhận, vào sổ, phân loại đơn và tra cứu luật về tiếp công dân, khiếu nại, tố cáo, phòng, chống tham nhũng.",
   "author": {
     "name": "Bộ phận tiếp công dân xã Quốc Oai"
   }

@@ -11,7 +11,7 @@
 
 | File | SHA-256 lúc chép (8 ký tự đầu) | Dùng làm gì |
 |---|---|---|
-| `dong_goi.js` (gốc repo) | `81370e09` | Đóng `dist/<name>-<version>.zip`; dừng nếu có PDF/ảnh, file Office ngoài `chung/assets/mau/`, số căn cước, số điện thoại (cả dạng có dấu chấm, máy bàn 11 số, trong .docx, .xlsx, ô số mất số 0) |
+| `dong_goi.js` (gốc repo) | `26cf16a7` | Đóng `dist/<name>-<version>.zip`, bỏ skill còn ghi "Trạng thái: CHƯA LÀM" (chép lại 22/12/2026 từ commit `09c38d4`); dừng nếu có PDF/ảnh, file Office ngoài `chung/assets/mau/`, số căn cước, số điện thoại (cả dạng có dấu chấm, máy bàn 11 số, trong .docx, .xlsx, ô số mất số 0) |
 | `scripts/docx_lib.js` | `4142eff7` | Đọc, ghi zip của .docx/.xlsx |
 | `scripts/dien_mau.js` | `d4419433` | Điền mẫu Word, ô thiếu in «CẦN ĐIỀN», không ghi đè; điền xong tự soát bản in. Chép lại 22/12/2026 từ commit `09c38d4`, cùng `can_trang.js`, `ghep.js` |
 | `scripts/can_trang.js` | `0fea81be` | `dien_mau.js` cần: căn trang, không để khối chữ ký tách trang |

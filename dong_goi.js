@@ -26,6 +26,17 @@ const CCCD = /(?<!\d)\d{12}(?!\d)/;
 // Không nhận xuống dòng làm dấu ngăn: layChu tách các ô Excel bằng \n, hai ô số liền nhau không được thành một số.
 const DIEN_THOAI = /(?<!\d)(?:0(?:[. \u00a0-]?\d){9}|\(?02\d\)?(?:[. \u00a0-]?\d){8})(?!\d)/;
 
+// Skill còn ghi "Trạng thái: CHƯA LÀM" vẫn giữ trong repo nhưng không đóng gói: cán bộ chỉ thấy skill dùng được.
+// Làm xong skill nào thì xoá dòng trạng thái đó, lần đóng gói sau skill tự hiện.
+const CHUA_LAM = /Trạng thái: CHƯA LÀM/;
+function skillAn(p) {
+  const m = /^skills\/([^/]+)\//.exec(p);
+  if (!m) return false;
+  const f = path.join(GOC, 'skills', m[1], 'SKILL.md');
+  return fs.existsSync(f) && CHUA_LAM.test(fs.readFileSync(f, 'utf8'));
+}
+const danhSachDongGoi = () => THU_MUC.flatMap(lietKe).filter(p => !skillAn(p)).sort();
+
 function lietKe(thuMuc) {
   const ra = [];
   for (const ten of fs.readdirSync(path.join(GOC, thuMuc), { withFileTypes: true })) {
@@ -50,7 +61,8 @@ function chuOffice(cacMuc) {
   const ra = [];
   for (const { ten } of cacMuc) {
     if (/^word\/(document|header\d*|footer\d*|footnotes|endnotes|comments)\.xml$/.test(ten)) {
-      ra.push(L.layNoiDung(cacMuc, ten).replace(/<\/w:p>/g, '\n').replace(/<[^>]+>/g, ''));
+      // bỏ tọa độ hình vẽ trước: hai tọa độ liền nhau khi bỏ thẻ thành dãy số giả giống số căn cước
+      ra.push(L.layNoiDung(cacMuc, ten).replace(/<wp:posOffset>[^<]*<\/wp:posOffset>/g, ' ').replace(/<\/w:p>/g, '\n').replace(/<[^>]+>/g, ''));
     } else if (/^xl\/(sharedStrings|worksheets\/[^/]+|comments\d*)\.xml$/.test(ten)) {
       const xml = L.layNoiDung(cacMuc, ten);
       ra.push(xml.replace(/<[^>]+>/g, '\n'));
@@ -103,13 +115,15 @@ function dongZip(danhSach, ra) {
 }
 
 if (require.main === module) {
-  const danhSach = THU_MUC.flatMap(lietKe).sort();
+  const danhSach = danhSachDongGoi();
   const loi = kiemTra(danhSach);
   if (loi.length) {
     console.error(`DỪNG — ${loi.length} lỗi, chưa ghi zip:\n- ${loi.join('\n- ')}`);
     process.exit(2);
   }
-  const { name, version } = JSON.parse(fs.readFileSync(path.join(GOC, '.claude-plugin/plugin.json'), 'utf8'));
+  const { name, version, description } = JSON.parse(fs.readFileSync(path.join(GOC, '.claude-plugin/plugin.json'), 'utf8'));
+  // Claude từ chối cài plugin có description quá 500 ký tự.
+  if (String(description || '').length > 500) { console.error(`DỪNG — description trong plugin.json dài ${description.length} ký tự, tối đa 500.`); process.exit(2); }
   if (process.argv.includes('--kiem-tra')) { console.log(`Đạt: ${danhSach.length} file, phiên bản ${version}.`); process.exit(0); }
   const ra = path.join(GOC, 'dist', `${name}-${version}.zip`);
   if (fs.existsSync(ra)) { console.error(`${path.relative(GOC, ra)} đã có — tăng version trong plugin.json hoặc xoá file cũ.`); process.exit(3); }
@@ -117,4 +131,4 @@ if (require.main === module) {
   console.log(`Đã ghi ${path.relative(GOC, ra)} (${danhSach.length} file).`);
 }
 
-module.exports = { kiemTra, chuOffice };
+module.exports = { kiemTra, chuOffice, danhSachDongGoi };

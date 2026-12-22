@@ -5,7 +5,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { kiemTra } = require('../dong_goi.js');
+const { kiemTra, danhSachDongGoi } = require('../dong_goi.js');
 const K = require('../chung/scripts/kho_luat.js');
 
 const GOC = path.join(__dirname, '..');
@@ -68,4 +68,9 @@ test('đóng gói: repo hiện tại qua kiểm tra', () => {
   const di = d => { for (const e of fs.readdirSync(path.join(GOC, d), { withFileTypes: true })) e.isDirectory() ? di(`${d}/${e.name}`) : ds.push(`${d}/${e.name}`); };
   ['.claude-plugin', 'chung', 'skills'].forEach(di);
   assert.deepStrictEqual(kiemTra(ds), []);
+});
+
+test('đóng gói: chỉ có skill đã làm xong', () => {
+  const skill = danhSachDongGoi().filter(p => p.endsWith('/SKILL.md')).map(p => p.split('/')[1]);
+  assert.deepStrictEqual(skill, ['tiep-nhan-don', 'tra-cuu-luat']);
 });
