@@ -1,8 +1,9 @@
 # tiep-dan
 
 Plugin Claude cho cán bộ tiếp công dân xã Quốc Oai (tên khai báo `tiep-dan`), tách ra từ `noi_vu-tu_phap`.
-Bản 0.2.0: `tra-cuu-luat`, `tiep-nhan-don` dùng thử được (có phiếu đề xuất ra Word, nhớ biểu giữa các phiên, bảng thời hạn đã điền chờ cán bộ đối chiếu); 7 skill còn lại là khung.
+Bản 0.2.4: `tiep-nhan-don`, `tra-cuu-luat` dùng thử được. 7 skill còn lại là khung, `dong_goi.js` tự bỏ khỏi gói cài.
 
+- Hướng dẫn cài và sử dụng cho cán bộ: https://claude.ai/artifact/Wuk2N7jFguhquB7aTPYMZH
 - Thiết kế: [THIET_KE.md](THIET_KE.md)
 - Quy tắc chung cho mọi skill: [chung/QUY_TAC.md](chung/QUY_TAC.md)
 - Lõi lấy từ noi_vu-tu_phap bản nào: [chung/PHIEN_BAN.md](chung/PHIEN_BAN.md)
