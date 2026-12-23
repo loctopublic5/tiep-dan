@@ -19,12 +19,14 @@ const dung = (s) => { throw new LoiDung(s); };
 const THU = (n) => new Date(`${n}T00:00:00Z`).getUTCDay();
 const cuoiTuan = (n) => THU(n) % 6 === 0;
 function congLamViec(n, so) { let x = n; while (so > 0) { x = congNgay(x, 1); if (!cuoiTuan(x)) so--; } return x; }
-/** Lễ dương lịch, và khoảng 20/1–25/2 có thể là Tết Nguyên đán. '' nếu không vướng. */
+/** Lễ dương lịch; Tết, Giỗ Tổ theo âm lịch có sẵn trong Node (có năm lệch 1 ngày nên lấy rộng ra hai đầu). '' nếu không vướng. */
+const AM_LICH = new Intl.DateTimeFormat('en-u-ca-chinese', { month: 'numeric', day: 'numeric', timeZone: 'UTC' });
 function gioiThieuLe(n) {
   const md = n.slice(5);
   if (['01-01', '04-30', '05-01', '09-01', '09-02', '09-03'].includes(md)) return 'ngày nghỉ lễ hoặc sát ngày lễ';
-  if (md >= '01-20' && md <= '02-25') return 'có thể trùng dịp Tết Nguyên đán, xem lịch nghỉ Tết';
-  if (md >= '04-05' && md <= '04-29') return 'có thể trùng Giỗ Tổ Hùng Vương (10/3 âm lịch)';
+  const [t, d] = AM_LICH.format(new Date(`${n}T00:00:00Z`)).split('/').map((v) => parseInt(v, 10));
+  if ((t === 12 && d >= 25) || (t === 1 && d <= 8)) return 'có thể trùng dịp Tết Nguyên đán, xem lịch nghỉ Tết';
+  if (t === 3 && d >= 9 && d <= 11) return 'trùng hoặc sát Giỗ Tổ Hùng Vương (10/3 âm lịch)';
   return '';
 }
 const coLe = (tu, den) => { for (let x = congNgay(tu, 1); x <= den; x = congNgay(x, 1)) if (gioiThieuLe(x) && !cuoiTuan(x)) return true; return false; };
@@ -45,7 +47,7 @@ function tinh({ loai, moc = {}, phucTap = false, homNay: hn = homNay() }) {
       r.han = ddmmyyyy(han);
       if (da[b.ma]) r.tinh_trang = da[b.ma] <= han ? `đã làm ngày ${ddmmyyyy(da[b.ma])}, đúng hạn` : `đã làm ngày ${ddmmyyyy(da[b.ma])}, TRỄ ${cachNgay(han, da[b.ma])} ngày`;
       else { const con = cachNgay(hn, han); r.tinh_trang = con < 0 ? `QUÁ HẠN ${-con} ngày` : `còn ${con} ngày`; }
-      if (!b.truoc && b.loai_ngay === 'lam_viec' && coLe(tu, han)) canh_bao.push(`${b.ma}: khoảng ${ddmmyyyy(tu)}–${ddmmyyyy(han)} có thể có ngày lễ, Tết; chưa trừ, cán bộ xem lại.`);
+      if (!b.truoc && b.loai_ngay === 'lam_viec' && coLe(tu, han)) canh_bao.push(`${b.ma}: từ ${ddmmyyyy(tu)} đến ${ddmmyyyy(han)} có ngày lễ, Tết chưa trừ, nên hạn thật muộn hơn. Làm xong trước ${ddmmyyyy(han)} là an toàn; cần dùng hết hạn thì cán bộ tính lại theo lịch nghỉ.`);
       if (b.loai_ngay === 'lich' && cuoiTuan(han)) canh_bao.push(`${b.ma}: hạn ${ddmmyyyy(han)} rơi vào thứ Bảy hoặc Chủ nhật, nên làm xong trước đó.`);
     }
     if (b.ghi_chu) r.ghi_chu = b.ghi_chu;

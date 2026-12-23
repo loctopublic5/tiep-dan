@@ -124,7 +124,7 @@ const x = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>
 const RPR = (dam, co = 26, nghieng = false) => `<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>${dam ? '<w:b/>' : ''}${nghieng ? '<w:i/>' : ''}<w:sz w:val="${co}"/><w:szCs w:val="${co}"/></w:rPr>`;
 /** deu: căn đều hai bên, thụt dòng đầu 1 cm — thân văn bản hành chính (NĐ 30/2020). */
 const doan = (chu, { dam = false, giua = false, co = 26, nghieng = false, deu = false } = {}) =>
-  `<w:p><w:pPr><w:spacing w:before="60" w:after="60"/>${deu ? '<w:ind w:firstLine="567"/><w:jc w:val="both"/>' : giua ? '<w:jc w:val="center"/>' : ''}</w:pPr>${String(chu).split('\n').map((c, i) => `${i ? '<w:r><w:br/></w:r>' : ''}<w:r>${RPR(dam, co, nghieng)}<w:t xml:space="preserve">${x(c)}</w:t></w:r>`).join('')}</w:p>`;
+  `<w:p><w:pPr><w:spacing w:before="60" w:after="60"/>${deu ? '<w:ind w:firstLine="567"/><w:jc w:val="both"/>' : giua ? '<w:jc w:val="center"/>' : ''}</w:pPr>${String(chu).split('\n').map((c, i) => `<w:r>${RPR(dam, co, nghieng)}${i ? '<w:br/>' : ''}<w:t xml:space="preserve">${x(c)}</w:t></w:r>`).join('')}</w:p>`;
 const o = (chu, rong, dam = false) => `<w:tc><w:tcPr><w:tcW w:w="${rong}" w:type="dxa"/></w:tcPr>${doan(chu, { dam, co: 24 })}</w:tc>`;
 const COT = [600, 2600, 1200, 2700, 2235]; // tổng 9335 = A4 trừ lề trái 30 mm, phải 15 mm
 

@@ -34,7 +34,7 @@ noi_vu-tu_phap; `test/khung.test.js` của repo này có một bài chạy `khoi
 
 | File | Sửa gì, ngày | Đưa ngược về noi_vu-tu_phap? |
 |---|---|---|
-| `scripts/phieu.js` | Xuất thêm `doan`, `ghiWord` cho `phieu_don.js` dùng (16/12/2026), `ghiPhan` cho `bang_xlsx.js` (23/12/2026). Không đổi hành vi | Không cần |
+| `scripts/phieu.js` | Xuất thêm `doan`, `ghiWord` cho `phieu_don.js` dùng (16/12/2026), `ghiPhan` cho `bang_xlsx.js` (23/12/2026). Dấu xuống dòng mang phông Times New Roman, trước đó Word hiểu là Calibri (23/12/2026) | Phần phông: đã sửa cả hai bên |
 
 ## Viết mới cho plugin này
 
@@ -42,6 +42,8 @@ noi_vu-tu_phap; `test/khung.test.js` của repo này có một bài chạy `khoi
 `ghep.js`, `kiem_tra_mau.js` đọc đúng tên này), `assets/linh_vuc_don_vi.json`, `assets/khung/thoi_han.json`,
 `QUY_TAC.md`, `skills/*`, `test/khung.test.js`, `scripts/so_don.js` + `test/so_don.test.js` (14/12/2026; lệnh `cau-hinh` 16/12/2026),
 `scripts/phieu_don.js` + `test/phieu_don.test.js` (16/12/2026).
+Bản 0.3.1 (23/12/2026): sửa sau khi đóng vai cán bộ chạy thử gói đã cài: câu ghép trong văn bản, văn bản giao đơn tố cáo, phông phiếu đề xuất, cảnh báo Tết theo âm lịch, đơn dễ báo cáo hai lần, tổng cộng dở trong lời văn, ô chờ nhập tách khỏi ô sai.
+
 Bản 0.3.0 (23/12/2026): `scripts/van_ban.js` + `assets/mau_van_ban/`, `sang_thang.js`, `bang_xlsx.js`, `tiep_dan.js`, `han_kntc.js`, `don_doc.js`,
 `bao_cao.js`; `so_don.js` thêm `soat`, `cap-nhat`; `thoi_han.json` thêm 10 bước; `can_cu.json` thêm TT 06/2025, TT 06/2024, TT 01/2024 (hết hiệu lực),
 Luật Tổ chức chính quyền địa phương; `test/van_ban.test.js`, `test/cong_cu.test.js`.

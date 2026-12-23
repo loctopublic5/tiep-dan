@@ -1,7 +1,7 @@
 # tiep-dan
 
 Plugin Claude cho cán bộ tiếp công dân xã Quốc Oai (tên khai báo `tiep-dan`), tách ra từ `noi_vu-tu_phap`.
-Bản 0.3.0: đủ 9 skill dùng thử được. Cán bộ nói gì, dùng skill nào:
+Bản 0.3.1: đủ 9 skill dùng thử được. Cán bộ nói gì, dùng skill nào:
 
 | Cán bộ nói | Skill |
 |---|---|

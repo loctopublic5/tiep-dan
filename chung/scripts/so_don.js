@@ -527,6 +527,14 @@ function thamSo(argv) {
   return t;
 }
 
+const TEN = [[/^phong (ht|ha tang)\b/, 'Phòng Hạ tầng - Nông nghiệp và Môi trường'], [/^(vp|van phong) hdnd( ubnd| ubnd xa)?$/, 'Văn phòng HĐND và UBND xã'], [/^ban (qlda|quan ly du an)[a-z ]*$/, 'Ban Quản lý dự án Đầu tư - Hạ tầng'],
+  [/^phong noi vu( tu phap)?$/, 'Phòng Nội vụ - Tư pháp'], [/^phong (vh|van hoa)( xh| xa hoi)?$/, 'Phòng Văn hóa - Xã hội'], [/^phong (kt|kinh te)$/, 'Phòng Kinh tế'], [/^cong an( xa)?$/, 'Công an xã']];
+/** Tên đầy đủ của đơn vị ghi tắt trong biểu; ô ghi hai đơn vị thì giữ nguyên. */
+const tenDonVi = (v) => { const k = khoaDonVi(v); return (TEN.find(([re]) => re.test(k)) || [])[1] || v; };
+
+/** Dừng sớm khi máy không thể có Excel (phiên Cowork là máy ảo Linux). */
+const canExcel = (he = process.platform) => { if (he !== 'win32') dung('Lệnh này cần Excel trên Windows. Phiên Cowork chạy trong máy ảo Linux nên không mở được Excel: mở phiên mới ở tab Code, chọn thư mục trên máy (Local). Biểu gốc giữ nguyên.'); };
+
 if (require.main === module) {
   const t = thamSo(process.argv.slice(2));
   const lenh = t._[0];
@@ -574,4 +582,4 @@ function cauHinh(goc, { bieu, xacNhan = false } = {}) {
   return { file: f, ...ch, bieu_con: !!ch.bieu && fs.existsSync(ch.bieu) };
 }
 
-module.exports = { cauHinh, cacNgay, docBieu, doc, loc, soat, dem, trung, them, capNhat, giaTriDong, dangMo, sheetThang, laSheetThang, khoaDonVi, gopDon, congNgay, cachNgay, ddmmyyyy, homNay, moBieu, docO, soCot, chuCot, oMoi, boDau, thamSo, LoiDung };
+module.exports = { tenDonVi, canExcel, cauHinh, cacNgay, docBieu, doc, loc, soat, dem, trung, them, capNhat, giaTriDong, dangMo, sheetThang, laSheetThang, khoaDonVi, gopDon, congNgay, cachNgay, ddmmyyyy, homNay, moBieu, docO, soCot, chuCot, oMoi, boDau, thamSo, LoiDung };

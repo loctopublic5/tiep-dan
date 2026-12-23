@@ -47,6 +47,18 @@ test('văn bản giao đơn: điền từ don.json, chưa chốt thì từ chố
   assert.throws(() => V.soan({ mau: 'kn_thong_bao_thu_ly', ra: path.join(dir, 'c.docx'), don: don(dir, 'to_cao') }), /dùng cho đơn/);
 });
 
+test('câu ghép từ dữ liệu cán bộ gõ: không dính câu, không lặp từ, không mất chủ ngữ; ô nào cũng có nhãn tiếng Việt', () => {
+  const dir = thuMuc(), so = (mau, loai, them, duLieu) => { const ra = path.join(dir, `${mau}_${loai}.docx`); V.soan({ mau, ra, don: loai && don(dir, loai, them), duLieu }); return chu(ra); };
+  const g = so('giao_don', 'kien_nghi_phan_anh', { tom_tat: 'Kiến nghị kiểm tra ngõ đi', yeu_cau: 'Đề nghị xử lý.' });
+  assert.ok(g.includes('Kiến nghị kiểm tra ngõ đi. Công dân đề nghị: xử lý.') && !/\.\./.test(g), g.slice(300, 700));
+  const t = so('giao_don', 'to_cao');
+  assert.ok(/đơn tố cáo của công dân/.test(t) && /đã lược bỏ thông tin về người tố cáo/.test(t));
+  assert.ok(so('kn_thong_bao_thu_ly', 'khieu_nai', { tom_tat: 'Khiếu nại quyết định thu hồi đất' }).includes('về việc: quyết định thu hồi đất.'));
+  assert.ok(so('phuc_dap', 'khieu_nai', { nguon: 'Ban Tiếp công dân Thành phố chuyển đơn, PC số 99 ngày 20/12/2026' }).includes('nhận được Phiếu chuyển số 99 ngày 20/12/2026 của Ban Tiếp công dân Thành phố'));
+  assert.ok(so('thong_bao_ket_luan', '', {}, { ket_luan: [{ cong_dan: 'A', noi_dung: 'ngõ', chi_dao: 'Kiểm tra', giao: 'Phòng HT-NN và MT' }] }).includes('Kiểm tra. Giao Phòng Hạ tầng - Nông nghiệp và Môi trường thực hiện.'));
+  for (const o of V.cacO(V.docMau('bao_cao_tcd'))) assert.ok(o.nhan || o.tuy_chon, `ô ${o.o} chưa có nhãn, cán bộ sẽ thấy mã`);
+});
+
 test('đơn tố cáo: không mẫu nào lộ người tố cáo, trừ mẫu gửi chính người đó hoặc hồ sơ nội bộ', () => {
   const dir = thuMuc();
   for (const m of V.dsMau().filter((x) => (!x.loai_don || x.loai_don.includes('to_cao')) && x.gui_nguoi_to_cao !== 'co')) {

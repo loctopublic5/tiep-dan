@@ -12,9 +12,9 @@ noi_nhan: - Như trên;
 - [[Ông (bà) {{ho_ten}} (để báo tin);]]
 - Lưu: VT.
 ---
-Ngày {{ngay_nhan|ngày nhận đơn}}, UBND xã nhận được đơn {{loai_don|loại đơn}} của [[ông (bà) {{ho_ten}}]][[ và {{so_nguoi_khac}} người khác]][[, địa chỉ: {{dia_chi}}]][[, số điện thoại: {{so_dien_thoai}}]][[ ({{ghi_chu_nguoi_gui}})]] [[(nguồn đơn: {{nguon}})]].
-Đơn có nội dung tóm tắt: {{tom_tat|tóm tắt nội dung đơn}}[[ Công dân đề nghị: {{yeu_cau}}]]
-~ (Nội dung chi tiết trong đơn và tài liệu gửi kèm theo)
+Ngày {{ngay_nhan|ngày nhận đơn}}, UBND xã nhận được đơn {{loai_don|loại đơn}} của {{nguoi_gui|họ tên người gửi đơn}}[[ và {{so_nguoi_khac}} người khác]][[, địa chỉ: {{dia_chi}}]][[, số điện thoại: {{so_dien_thoai}}]][[ ({{ghi_chu_nguoi_gui}})]] [[(nguồn đơn: {{nguon}})]].
+Đơn có nội dung tóm tắt: {{tom_tat|tóm tắt nội dung đơn}}.[[ Công dân đề nghị: {{yeu_cau}}.]]
+~ ({{kem_theo|tài liệu gửi kèm}})
 Sau khi xem xét nội dung đơn, căn cứ {{@tt_xld}}, UBND xã chỉ đạo như sau:
 Giao {{don_vi|đơn vị được giao}} chủ trì, phối hợp với các đơn vị liên quan kiểm tra, tham mưu UBND xã xem xét, giải quyết và trả lời đơn của công dân theo quy định; báo cáo kết quả về UBND xã (qua Bộ phận tiếp công dân thuộc Văn phòng HĐND và UBND xã) **trước ngày {{han|hạn báo cáo kết quả}}** để tổng hợp, theo dõi.
 [[{{chi_dao_them}}]]

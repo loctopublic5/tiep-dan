@@ -45,7 +45,8 @@ node <plugin>/chung/scripts/van_ban.js soan --mau giao_don --don "<thư mục đ
 
 `bo_sung.json` chỉ chứa ô thêm hoặc sửa (ví dụ `{"han": "2027-01-20"}`). Người ký khác mặc định thì thêm `--ky`
 (`TL_PCVP`, `TM_PCT`…). Đọc kết quả in ra: `can_dien` (ô còn thiếu), `canh_bao`, `trang` (chữ ký có cùng trang không).
-Đơn tố cáo: script bỏ tên, địa chỉ và từ chối nếu phần tóm tắt làm lộ; vẫn đọc lại câu tóm tắt, vì quan hệ, chức vụ,
+Đơn tố cáo: văn bản ghi "gửi kèm nội dung đã lược bỏ thông tin người tố cáo", nên nhắc cán bộ tự che tên, địa chỉ, chữ ký trên bản gửi kèm.
+Script bỏ tên, địa chỉ và từ chối nếu phần tóm tắt làm lộ; vẫn đọc lại câu tóm tắt, vì quan hệ, chức vụ,
 số nhà cũng có thể làm lộ người tố cáo.
 
 ## 5. Sau khi văn bản được ký, có số

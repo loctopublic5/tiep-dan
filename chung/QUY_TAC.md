@@ -13,6 +13,13 @@ nhũng; kế hoạch năm.
 Văn bản trình ký chuyển trách nhiệm pháp lý: mọi dữ kiện phải dẫn được về giấy tờ (tên file, số trang),
 biểu theo dõi (sheet, dòng) hoặc lời cán bộ.
 
+## Chạy ở đâu
+
+Phiên phải mở ở **tab Code** của Claude Desktop, trên Windows, chọn thư mục trên máy (Local). Phiên Cowork chạy lệnh trong máy ảo
+Linux: đọc đơn, tra luật được, nhưng không mở được Excel, Word của máy nên không sang tháng, không điền biểu, không đo trang chữ ký.
+Lệnh đầu tiên báo không phải Windows (`node -p process.platform` khác `win32`) thì nói ngay với cán bộ và dừng việc cần Excel, Word.
+Lệnh `node` không chạy được: bảo cán bộ cài Node.js (`winget install OpenJS.NodeJS.LTS`) rồi đóng, mở lại Claude.
+
 ## Thư mục làm việc
 
 ```
@@ -60,7 +67,7 @@ Số ngày, thời hạn, điều khoản **không viết trong SKILL.md** và k
 node <plugin>/chung/scripts/loc_trang.js --pdf "<file hoặc thư mục>" --ra "<thư mục>/_loc"
 node <plugin>/chung/scripts/dien_mau.js --mau "<mẫu>.docx" --du-lieu "<dữ liệu>.json" --ra "<ra>.docx"
 node <plugin>/chung/scripts/dien_bang.js --mau "<mẫu>.xlsx" --du-lieu "<dữ liệu>.json" --ra "<ra>.xlsx"
-node <plugin>/chung/scripts/xem_mau.js "<mẫu>.docx"
+node <plugin>/chung/scripts/xem_mau.js --file "<mẫu>.docx"
 node <plugin>/chung/scripts/kho_luat.js khoi-tao|nap|tim|xem|luu-dieu|ghi|soat …  # kho luật (skill tra-cuu-luat)
 node <plugin>/chung/scripts/van_ban.js ds [--mau <mẫu>] | soan --mau <mẫu> --ra "<file>.docx" [--don don.json] [--du-lieu x.json] [--goc "<gốc>"]
 node <plugin>/chung/scripts/tai_vbpl.js "<link vbpl.vn | ItemID>" --ra "<file>.txt"   # tải toàn văn + tình trạng hiệu lực từ vbpl.vn để nạp kho

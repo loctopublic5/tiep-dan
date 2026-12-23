@@ -54,6 +54,9 @@ function soLieu(bieu, { tu, den, goc }) {
   nguon.push(`02 XLD, 03, 04 (đơn mới): đếm theo NGÀY NHẬN trong biểu theo dõi, ${ddmmyyyy(tu)}–${ddmmyyyy(den)}: ${moi.length} đơn (KN ${KN.length}, TC ${TC.length}, KNPA ${PA.length}).`);
   if (paThang) nguon.push(`02 XLD cột Z, AA: đơn KNPA trên sheet "${sThang.sheet.ten}" và số đã đánh dấu xong.`);
   if (dem.phat_sinh_o_sheet?.lech) can_bo_dien.push(`Lệch: đếm theo ngày nhận ${moi.length} đơn, mục ĐƠN PHÁT SINH của sheet "${dem.phat_sinh_o_sheet.sheet}" có ${dem.phat_sinh_o_sheet.so_don}. Cán bộ chốt lấy số nào (cột D, 02 XLD).`);
+  // Sheet tháng ghi theo tháng dương lịch, kỳ báo cáo 15 → 14: báo cáo trước lấy số của sheet mà kỳ này đếm theo ngày nhận thì có đơn bị tính hai lần.
+  const cu = sheets.filter((s) => s !== sThang && so.laSheetThang(s)).map((s) => [s.sheet.ten, s.don.filter((d) => d.phat_sinh && d.ngay_nhan && d.ngay_nhan >= tu && d.ngay_nhan <= den).length]).filter(([, n]) => n);
+  for (const [ten, n] of cu) can_bo_dien.push(`Dễ tính hai lần: ${n} đơn nhận trong kỳ này nằm ở mục ĐƠN PHÁT SINH của sheet "${ten}". Báo cáo trước lấy số của sheet đó thì ${n} đơn này đã báo cáo rồi. Hỏi cán bộ báo cáo trước đếm theo sheet hay theo ngày nhận, và dùng một cách cho cả năm.`);
   if (dem.khong_ro_ngay_nhan) can_bo_dien.push(`${dem.khong_ro_ngay_nhan} đơn trong biểu không rõ ngày nhận nên chưa đếm.`);
   const laLoai = moi.filter((d) => !['KN', 'TC', 'KNPA'].includes(d.loai));
   if (laLoai.length) can_bo_dien.push(`${laLoai.length} đơn không rõ loại (dòng ${laLoai.slice(0, 8).map((d) => `${d.dong} sheet ${d.sheet}`).join('; ')}): chưa vào cột nào.`);
@@ -95,14 +98,25 @@ const LUAT = [
 /** Cột cộng dồn được: dòng quý, 6 tháng, 9 tháng, năm phải bằng tổng các tháng (công thức trong biểu hay sót tháng). */
 const CONG_DON = { '01 TCD': 'F G H I J K L M N Q R S T', '02 XLD': 'D I O V AC', '03 GQKN': 'D J', '04 GQTC': 'D J', '05 KQTH': 'D E U V', '06 QLKNTC': 'B E F' };
 const THANG_CUA = { 'quy i': [1, 3], 'quy ii': [4, 6], 'quy iii': [7, 9], 'quy iv': [10, 12], '6 thang dau nam': [1, 6], '9 thang dau nam': [1, 9], nam: [1, 12] };
+/** Các ô gõ tay còn trống đứng sau một cột (cột tổng thì xét các cột thành phần). */
+function oTrong(bang, ky, sheet, cot) {
+  const s = timSheet(bang, sheet), r = s && dongKy(s, ky); if (!r) return [];
+  const l = LUAT.find((y) => y[0] === sheet && y[1] === cot && y[2] === '=' && !y[3].includes('!'));
+  if (l) return l[3].split(' ').flatMap((p) => oTrong(bang, ky, sheet, p));
+  const v = s.o.get(r).get(soCot(cot)); return v === undefined || v === '' ? [`${sheet} cột ${cot}`] : [];
+}
 function kiem(file, ky) {
-  const bang = docBang(file), loi = [], khong_thay = [];
+  const bang = docBang(file), loi = [], cho_nhap = [], khong_thay = [];
   if (bang.some((s) => /pctn/.test(chuan(s.ten)))) return { loi, ghi_chu: 'Biểu PCTN: không có công thức kiểm chéo, cán bộ so với tháng trước.' };
   const lay = (sheet, c) => { const s = timSheet(bang, sheet), r = s && dongKy(s, ky); if (!r) { khong_thay.push(sheet); return null; } return Number(s.o.get(r).get(soCot(c)) || 0); };
   for (const [sheet, trai, phep, phai] of LUAT) {
     const a = lay(sheet, trai); if (a === null) continue;
     const b = phai.includes('!') ? lay(...phai.split('!')) : phai.split(' ').reduce((n, c) => n + lay(sheet, c), 0);
-    if (phep === '=' ? Math.abs(a - b) > 1e-6 : a > b) loi.push(`${sheet}, ${ky}: cột ${trai} = ${a}, phải ${phep === '=' ? 'bằng' : 'không lớn hơn'} ${phai.includes('!') ? `cột ${phai.split('!')[1]} của ${phai.split('!')[0]}` : phai.replace(/ /g, '+')} = ${b}.`);
+    if (phep === '=' ? Math.abs(a - b) > 1e-6 : a > b) {
+      const cau = `${sheet}, ${ky}: cột ${trai} = ${a}, phải ${phep === '=' ? 'bằng' : 'không lớn hơn'} ${phai.includes('!') ? `cột ${phai.split('!')[1]} của ${phai.split('!')[0]}` : phai.replace(/ /g, '+')} = ${b}.`;
+      const trong = [...new Set([[sheet, trai], ...(phai.includes('!') ? [phai.split('!')] : phai.split(' ').map((c) => [sheet, c]))].flatMap(([s, c]) => oTrong(bang, ky, s, c)))];
+      if (trong.length) cho_nhap.push(`${cau} Chưa nhập: ${trong.join(', ')}.`); else loi.push(cau);
+    }
   }
   const [tu, den] = THANG_CUA[chuan(ky)] || [];
   if (tu) for (const [sheet, cot] of Object.entries(CONG_DON)) {
@@ -113,7 +127,7 @@ function kiem(file, ky) {
     }
   }
   if (khong_thay.length) loi.push(`Không thấy dòng "${ky}" ở: ${[...new Set(khong_thay)].join(', ')}.`);
-  return { loi };
+  return { loi, cho_nhap };
 }
 
 function docSoLieu(f) {
@@ -172,6 +186,7 @@ function dien(file, { ky, du, ra }) {
       if (mo !== cu && !thay.has(cu) && !coCongThuc(s, chuCot(c) + r)) { thay.add(cu); ghi.push({ sheet: s.ten, o: chuCot(c) + r, v: mo, so: false }); }
     }
   }
+  so.canExcel();
   const tam = fs.mkdtempSync(path.join(os.tmpdir(), 'bao-cao-'));
   let doc;
   try {
@@ -199,13 +214,8 @@ function loiVan(file, { ky, tu, den, bieuTruoc }) {
   const kyTruoc = bieuTruoc ? ky : thang > 1 ? `Tháng ${thang - 1}` : TRUOC[chuan(ky)] || null;
   const bTruoc = bieuTruoc ? docBang(bieuTruoc) : bang;
   const lay = (b, k) => (sheet, c) => { const s = timSheet(b, sheet), r = s && dongKy(s, k); return r ? Number(s.o.get(r).get(soCot(c)) || 0) : null; };
-  // Ô chưa nhập khác với số 0: tổng của toàn ô chưa nhập cũng coi là chưa nhập, để lời văn in «CẦN ĐIỀN» chứ không in 00.
-  const chuaNhap = (sheet, cot) => {
-    const s = timSheet(bang, sheet), r = s && dongKy(s, ky); if (!r) return true;
-    const l = LUAT.find((y) => y[0] === sheet && y[1] === cot && y[2] === '=' && !y[3].includes('!'));
-    if (l) return l[3].split(' ').every((p) => chuaNhap(sheet, p));
-    const v = s.o.get(r).get(soCot(cot)); return v === undefined || v === '';
-  };
+  // Ô chưa nhập khác với số 0; tổng mà còn một thành phần chưa nhập thì cũng là chưa có, không in tổng cộng dở vào lời văn.
+  const chuaNhap = (sheet, cot) => oTrong(bang, ky, sheet, cot).length > 0;
   const trong_o = new Set();
   const doc1 = lay(bang, ky), n = (sheet, cot) => { if (doc1(sheet, 'B') !== null && chuaNhap(sheet, cot)) { trong_o.add(`${sheet} cột ${cot}`); return ''; } return doc1(sheet, cot); }, c = kyTruoc ? lay(bTruoc, kyTruoc) : () => null;
   if (doc1('01 TCD', 'B') === null) dung(`Biểu không có dòng "${ky}".`);

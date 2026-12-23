@@ -123,6 +123,7 @@ function sangThang(file, { thang, nam, ra, dongTrong } = {}) {
   if (!ra || !/\.xlsx$/i.test(ra)) dung('Cần --ra "<file mới.xlsx>".');
   if (fs.existsSync(ra)) dung(`${path.basename(ra)} đã có — chọn tên khác, không ghi đè.`);
   const k = keHoach(file, { thang, nam, dongTrong });
+  so.canExcel();
   const tam = fs.mkdtempSync(path.join(os.tmpdir(), 'sang-thang-'));
   const lam = path.join(tam, 'bieu.xlsx');
   try {

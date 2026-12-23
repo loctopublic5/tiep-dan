@@ -75,7 +75,7 @@ thành mấy đơn. Tách thì mỗi phần một thư mục (`… 02a`, `… 02
 - **`de_xuat.can_cu`**: mã văn bản và điều (`"luat_khieu_nai:dieu_N"`) đã đọc được trong kho. Không có thì `[]`.
 - **`de_xuat.trung_voi`**: chạy
   `node <plugin>/chung/scripts/so_don.js trung --bieu "<biểu>" --ten "<họ tên>" --dia-chi "<địa chỉ>"`.
-  Ghi `sheet`, `dong`, ngày nhận của đơn cũ cùng người. So nội dung bằng mắt: trùng nội dung đã giải quyết thì
+  Ghi `sheet`, `dong`, ngày nhận của đơn cũ cùng người; đã dò mà không có thì `[]` (bỏ trống nghĩa là chưa dò). So nội dung bằng mắt: trùng nội dung đã giải quyết thì
   nói rõ để cán bộ quyết (lưu đơn hay xử lý tiếp).
 - **Đơn tố cáo**: ghi `"bi_mat_nguoi_to_cao": true`. Nhắc cán bộ: các văn bản sau không được lộ tên, địa
   chỉ người tố cáo (QUY_TAC, mục bí mật).

@@ -23,7 +23,7 @@ const fs = require('fs');
 const path = require('path');
 const { ghiWord } = require('./phieu.js');
 const { giuKhoiKy, soatTrang } = require('./can_trang.js');
-const { thamSo, LoiDung, boDau, homNay } = require('./so_don.js');
+const { thamSo, LoiDung, boDau, homNay, tenDonVi } = require('./so_don.js');
 
 const ASSETS = path.join(__dirname, '../assets');
 const MAU = path.join(ASSETS, 'mau_van_ban');
@@ -89,18 +89,28 @@ function gopDuLieu({ fileDon, duLieu = {}, goc }) {
       loai_don: LOAI_DON[dx.loai], don_vi: lv && /^(phong|vp|ban|van phong)/.test(boDau(dx.don_vi || '')) && dx.don_vi.length < lv.don_vi.length ? lv.don_vi : dx.don_vi,
       han: g.han, giay_to_kem: don.giay_to_kem,
     });
+    const chuyen = String(don.nguon || '').match(/^(.+?) chuyển đơn,\s*(.+)$/); // nguồn ghi theo kiểu của biểu: "<cơ quan> chuyển đơn, PC số … ngày …"
+    if (chuyen) Object.assign(d, { noi_chuyen: chuyen[1], van_ban_chuyen: chuyen[2].replace(/^PC\b/, 'Phiếu chuyển') });
   }
   for (const [k, v] of Object.entries(duLieu)) if (!k.startsWith('_') && (!rong(v) || !(k in d))) d[k] = v;
+  if (!rong(d.don_vi)) d.don_vi = tenDonVi(d.don_vi);
   return { d, don };
+}
+
+/** Chữ cán bộ gõ khớp với câu quanh ô: không lặp "về việc: Khiếu nại…", "đề nghị: Đề nghị…", không ra hai dấu câu liền nhau. */
+function khop(v, truoc, sau) {
+  if (/^[.;,]/.test(sau)) v = v.replace(/[.;,\s]+$/, '');
+  const lap = /về việc:? $/u.test(truoc) ? /^(khiếu nại|tố cáo|kiến nghị, phản ánh|kiến nghị|phản ánh)( về việc| về)?:? /iu : /đề nghị: $/u.test(truoc) ? /^đề nghị:? /iu : null;
+  return lap ? v.replace(lap, '') : v;
 }
 
 /** Thay ô trong một đoạn chữ; ghi nhãn ô thiếu vào thieu. */
 function thay(chu, d, nhan, thieu, dung_) {
   const lay = (k) => { dung_.add(k); return rong(d[k]) || Array.isArray(d[k]) || typeof d[k] === 'object' ? '' : vn(d[k]); };
   let s = chu.replace(/\[\[([\s\S]*?)\]\]/g, (a, trong) => ([...trong.matchAll(/\{\{(\w+)/g)].some((m) => !lay(m[1])) ? '' : trong));
-  s = s.replace(/\{\{(\w+)(?:\|([^}]*))?\}\}/g, (a, k, n) => {
+  s = s.replace(/\{\{(\w+)(?:\|([^}]*))?\}\}/g, (a, k, n, vt, ca) => {
     const v = lay(k);
-    if (v) return v.replace(/\*\*/g, '');
+    if (v) return khop(v.replace(/\*\*/g, ''), ca.slice(0, vt), ca.slice(vt + a.length));
     const ten = n || nhan.get(k) || k; thieu.add(ten); return `«CẦN ĐIỀN: ${ten}»`;
   });
   return s.replace(/ +([,.;:])/g, '$1');
@@ -195,7 +205,7 @@ function xmlVanBan(m, d, { ky = m.ky, ngay } = {}) {
         ve((l[1] || '') + l[4].replace(/\[\[[\s\S]*?\]\]/g, '').replace(/\{\{[\s\S]*\}\}/, '{{__ds}}'), { ...d, __ds: `«CẦN ĐIỀN: ${l[3] || l[2]}»` }); thieu.add(l[3] || l[2]); continue;
       }
       ds.forEach((pt, j) => {
-        const o = typeof pt === 'object' ? pt : { _: pt };
+        const o = typeof pt === 'object' ? { ...pt, ...(pt.giao ? { giao: tenDonVi(pt.giao) } : {}) } : { _: pt };
         ve((l[1] || '') + l[4].replace(/\{\{\.\}\}/g, '{{_}}').replace(/\{\{stt\}\}/g, j + 1), { ...d, ...o });
       });
       continue;
@@ -253,6 +263,8 @@ function soan({ mau, ra, don: fileDon, duLieu = {}, goc, ky, ngay = homNay(), gh
     for (const k of ['ho_ten', 'dia_chi', 'so_dien_thoai', 'so_nguoi_khac', 'cccd']) delete d[k];
     canh_bao.push('Đơn tố cáo: văn bản không ghi tên, địa chỉ người tố cáo. Xem lại phần tóm tắt có chi tiết nào làm lộ người tố cáo không; đơn gốc không gửi kèm cho người bị tố cáo.');
   }
+  if (rong(d.nguoi_gui)) d.nguoi_gui = giau ? 'công dân' : rong(d.ho_ten) ? '' : `ông (bà) ${d.ho_ten}`;
+  if (rong(d.kem_theo)) d.kem_theo = giau ? 'Nội dung tố cáo gửi kèm theo đã lược bỏ thông tin về người tố cáo' : 'Nội dung chi tiết trong đơn và tài liệu gửi kèm theo';
   const la = Object.keys(duLieu).filter((k) => !k.startsWith('_') && !cacO(m).some((o) => o.o === k) && !/(chu_tich|van_phong|phu_trach)$/.test(k));
   const { xml, thieu } = xmlVanBan(m, d, { ky: ky || m.ky, ngay });
   if (giau) {

@@ -16,10 +16,7 @@ const { ghiBang } = require('./bang_xlsx.js');
 const { soan } = require('./van_ban.js');
 
 const dung = (s) => { throw new so.LoiDung(s); };
-const TEN = [[/^phong (ht|ha tang)\b/, 'Phòng Hạ tầng - Nông nghiệp và Môi trường'], [/^(vp|van phong) hdnd( ubnd| ubnd xa)?$/, 'Văn phòng HĐND và UBND xã'], [/^ban (qlda|quan ly du an)[a-z ]*$/, 'Ban Quản lý dự án Đầu tư - Hạ tầng'],
-  [/^phong noi vu( tu phap)?$/, 'Phòng Nội vụ - Tư pháp'], [/^phong (vh|van hoa)( xh| xa hoi)?$/, 'Phòng Văn hóa - Xã hội'], [/^phong (kt|kinh te)$/, 'Phòng Kinh tế'], [/^cong an( xa)?$/, 'Công an xã']];
-/** Tên đầy đủ của đơn vị ghi tắt trong biểu; ô ghi hai đơn vị thì giữ nguyên. */
-const tenDonVi = (v) => { const k = so.khoaDonVi(v); return (TEN.find(([re]) => re.test(k)) || [])[1] || v; };
+const { tenDonVi } = so;
 const HAI = (n) => String(n).padStart(2, '0');
 const VIET = { KN: 'khiếu nại', TC: 'tố cáo', KNPA: 'kiến nghị, phản ánh' };
 

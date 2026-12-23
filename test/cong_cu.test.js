@@ -34,7 +34,8 @@ test('tiep_dan lich: thứ Năm tuần 1 và 3; cảnh báo Tết, và khi dư�
   assert.deepStrictEqual(T.lich({ tuThang: '2027-01' }).ngay, ['2027-01-07', '2027-01-21']);
   assert.strictEqual(T.lich({ tuThang: '2026-11', denThang: '2027-02' }).ngay.length, 8, 'qua năm mới');
   assert.ok(T.lich({ tuThang: '2027-06', lan: [1] }).canh_bao.some((c) => /02 ngày/.test(c)));
-  assert.ok(T.lich({ tuThang: '2027-02' }).canh_bao.some((c) => /Tết/.test(c)));
+  const tet = T.lich({ tuThang: '2027-01', denThang: '2027-03' }).canh_bao.join(); // Tết Đinh Mùi 06/02/2027
+  assert.ok(/04\/02\/2027/.test(tet) && !/21\/01|18\/02/.test(tet), tet);
 });
 
 test('han_kntc: ngày làm việc bỏ cuối tuần, trễ, quá hạn, chưa có mốc', () => {
@@ -67,6 +68,7 @@ test('don_doc: số đơn khớp biểu; đơn tố cáo không lộ tên, đị
 test('sang_thang: chỉ chuyển đơn chưa xong; từ chối nhảy tháng', () => {
   const f = taoBieu(thuMuc(), { them12: { N6: 1, O6: 0 } }), k = S.keHoach(f, { thang: 1, nam: 2027 });
   assert.deepStrictEqual([k.ten_moi, k.nam_moi, k.con, k.xoa], ['Tháng 1', true, 3, [6]]);
+  assert.throws(() => so.canExcel('linux'), /tab Code/);
   assert.throws(() => S.keHoach(f, { thang: 2, nam: 2027 }), /tháng tiếp theo phải là tháng 1\/2027/);
 });
 
@@ -76,6 +78,12 @@ test('bao_cao so-lieu: đếm đúng kỳ; ô máy không đếm được để 
   assert.deepStrictEqual([r.so_lieu['03 GQKN'].D, r.so_lieu['04 GQTC'].D], [1, 1]);
   assert.strictEqual(r.so_lieu['02 XLD'].C, null);
   assert.ok(Object.values(r.so_lieu['01 TCD']).every((v) => v === null), 'sổ chưa có lượt nào thì không được ghi 0');
+});
+
+test('bao_cao so-lieu: báo đơn đã nằm ở sheet tháng trước (dễ tính hai lần)', () => {
+  const f = taoBieu(thuMuc(), {}), b = so.docBieu(f).sheets, s = b.filter(so.laSheetThang).find((x) => x.don.some((d) => d.phat_sinh && d.ngay_nhan));
+  const n = s.don.find((d) => d.phat_sinh && d.ngay_nhan).ngay_nhan, sau = new Date(+n.slice(0, 4), +n.slice(5, 7), 14, 12).toISOString().slice(0, 10);
+  assert.ok(B.soLieu(f, { tu: n, den: sau })._can_bo_dien.some((c) => /Dễ tính hai lần/.test(c)));
 });
 
 /** Biểu báo cáo giả: chỉ sheet 01 TCD và 02 XLD, dòng tháng 1–3 và Quý I. */
@@ -89,6 +97,12 @@ function bieuBaoCao(dir, quyF) {
 test('bao_cao kiem: bắt dòng quý sót tháng và vế cộng sai; loi-van để trống ô chưa nhập', () => {
   const dir = thuMuc(), loiF = (f) => B.kiem(f, 'Quý I').loi.filter((l) => /^01 TCD/.test(l) && /cột F /.test(l));
   assert.strictEqual(loiF(bieuBaoCao(dir, 15)).length, 0);
+  // Ô thành phần còn trống: xếp vào "chờ nhập", không báo là sai.
+  const thieu = path.join(dir, 'thieu.xlsx');
+  ghiBang(thieu, { sheet: '01 TCD', tren: [], tieuDe: ['BIỂU'], cot: [{ ten: 'Kỳ', rong: 6 }, ...Array.from({ length: 21 }, (_, i) => ({ ten: `c${i}`, rong: 6 }))], hang: [['Tháng 1', 5, '', '', '', 3, ...Array(16).fill('')]] });
+  const k = B.kiem(thieu, 'Tháng 1');
+  assert.strictEqual(B.loiVan(thieu, { ky: 'Tháng 1', tu: '2026-12-15', den: '2027-01-14' }).du_lieu.luot, '', 'tổng còn thiếu thành phần thì không in');
+  assert.ok(k.cho_nhap.some((l) => /cột B = 5.*Chưa nhập: 01 TCD cột L, 01 TCD cột R/.test(l)) && !k.loi.some((l) => /cột B = 5/.test(l)), JSON.stringify(k));
   assert.match(loiF(bieuBaoCao(dir, 10))[0], /cột F = 10, cộng các tháng 1–3 được 15/);
   const v = B.loiVan(bieuBaoCao(dir, 12), { ky: 'Tháng 2', tu: '2027-01-15', den: '2027-02-14' });
   assert.strictEqual(v.du_lieu.luot, '05');

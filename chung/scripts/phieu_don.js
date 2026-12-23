@@ -49,19 +49,19 @@ function xmlPhieu(d) {
     bang([
       ['Ngày nhận', ngayVN(d.ngay_nhan)], ['Ngày viết đơn', ngayVN(d.ngay_viet_don)], ['Nguồn đơn', cd(d.nguon)],
       ['Người gửi', `${cd(ng.ho_ten)}${ng.so_nguoi > 1 ? ` (và ${ng.so_nguoi - 1} người khác)` : ''}`], ['Địa chỉ', cd(ng.dia_chi)],
-      ['Tóm tắt nội dung', cd(d.tom_tat)], ['Yêu cầu', cd(d.yeu_cau)], ['Giấy tờ kèm theo', (d.giay_to_kem || []).join('; ') || 'Không có'],
+      ['Tóm tắt nội dung', cd(d.tom_tat)], ['Yêu cầu', cd(d.yeu_cau)], ['Giấy tờ kèm theo', Array.isArray(d.giay_to_kem) ? d.giay_to_kem.join('; ') || 'Không có' : cd(d.giay_to_kem)],
     ]),
     doan('II. Đề xuất phân loại, xử lý', { dam: true }),
     bang([
       ['Loại đơn', LOAI[dx.loai] || cd(dx.loai)], ['Lĩnh vực', cd(tenLv)], ['Đơn vị đề xuất giao', cd(dx.don_vi)],
       ['Thuộc thẩm quyền xã', coKhong(dx.thuoc_tham_quyen)], ['Đủ điều kiện xử lý', coKhong(dx.du_dieu_kien)],
       ['Lý do', cd(dx.ly_do)], ['Căn cứ', (dx.can_cu || []).join('; ') || '«CẦN XEM: chưa có căn cứ trong kho luật»'],
-      ['Đơn cũ cùng người', trung.join('; ') || 'Không thấy trong biểu'],
+      ['Đơn cũ cùng người', trung.join('; ') || (Array.isArray(dx.trung_voi) ? 'Không thấy trong biểu' : '«CẦN XEM: chưa dò đơn trùng»')],
     ]),
     ...((d.can_xem || []).length ? [doan('III. Cần xem', { dam: true }), ...d.can_xem.map((c) => doan(`- ${c}`))] : []),
     doan(chot, { dam: true }),
     `<w:tbl><w:tblPr><w:tblW w:w="9335" w:type="dxa"/></w:tblPr><w:tblGrid><w:gridCol w:w="4667"/><w:gridCol w:w="4668"/></w:tblGrid><w:tr>${['Ý KIẾN LÃNH ĐẠO', 'NGƯỜI LẬP PHIẾU'].map((t) => `<w:tc><w:tcPr><w:tcW w:w="4667" w:type="dxa"/></w:tcPr>${doan(t, { dam: true, giua: true })}${doan('\n\n\n', { giua: true })}</w:tc>`).join('')}</w:tr></w:tbl>`,
-    doan('Phiếu do máy lập từ don.json để cán bộ trình; quyết định là của người có thẩm quyền. Mẫu tạm của plugin.', { co: 22, nghieng: true }),
+    doan('Phiếu do máy lập từ don.json để cán bộ trình; quyết định là của người có thẩm quyền. Mẫu tạm của plugin.', { co: 22, nghieng: true, deu: true }),
   ].join('');
   return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
     + than + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="850" w:bottom="1134" w:left="1701" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr></w:body></w:document>';

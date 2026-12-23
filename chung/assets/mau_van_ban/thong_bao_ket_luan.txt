@@ -15,6 +15,6 @@ noi_nhan: - Chủ tịch, các PCT UBND xã;
 ---
 Ngày {{ngay_tiep|ngày tiếp}}, tại {{dia_diem|địa điểm tiếp công dân}}, {{nguoi_chu_tri|chức danh, họ tên người tiếp}} chủ trì buổi tiếp công dân định kỳ. Cùng dự có {{thanh_phan|thành phần dự}}. Buổi tiếp có {{so_luot|số}} lượt với {{so_nguoi|số}} công dân.
 Sau khi nghe công dân trình bày và ý kiến của các đơn vị, {{nguoi_chu_tri|chức danh, họ tên người tiếp}} kết luận như sau:
-{{#ket_luan|từng vụ việc: công dân, nội dung, giao đơn vị nào, thời hạn}}**{{stt}}. {{cong_dan}}** – {{noi_dung}}: {{chi_dao}}[[ Giao {{giao}} thực hiện]][[, hoàn thành trước ngày {{thoi_han}}]].
+{{#ket_luan|từng vụ việc: công dân, nội dung, giao đơn vị nào, thời hạn}}**{{stt}}. {{cong_dan}}** – {{noi_dung}}: {{chi_dao}}.[[ Giao {{giao}} thực hiện]][[, hoàn thành trước ngày {{thoi_han}}]].
 Giao Bộ phận tiếp công dân thuộc Văn phòng HĐND và UBND xã theo dõi, đôn đốc, tổng hợp kết quả thực hiện, báo cáo Chủ tịch UBND xã.
 Thừa lệnh Chủ tịch UBND xã, Văn phòng HĐND và UBND xã thông báo để các đơn vị biết, thực hiện./.

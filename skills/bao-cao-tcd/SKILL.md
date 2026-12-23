@@ -24,7 +24,8 @@ node <plugin>/chung/scripts/bao_cao.js so-lieu --bieu "<biểu theo dõi>" --tu 
 - Đưa cán bộ `_nguon` (số lấy ở đâu) và `_can_bo_dien` (việc phải điền). Ô `null` là máy **không đếm được**: hỏi theo từng biểu,
   gọi tên cột bằng lời ("số đơn kỳ trước chuyển sang"), không hỏi theo chữ cái cột.
 - Không phát sinh thì cán bộ phải nói rõ, lúc đó mới ghi `0`. Không tự đổi `null` thành `0`.
-- Số đếm theo ngày nhận lệch với mục "ĐƠN PHÁT SINH" của sheet: nêu cả hai số để cán bộ chốt.
+- Số đếm theo ngày nhận lệch với mục "ĐƠN PHÁT SINH" của sheet: nêu cả hai số để cán bộ chốt. Sheet tháng ghi theo tháng dương lịch
+  (01–30), kỳ báo cáo là 15–14. Có dòng "Dễ tính hai lần" thì phải hỏi báo cáo trước đếm cách nào trước khi điền; không tự chọn.
 
 ## 3. Điền biểu và kiểm chéo
 
@@ -33,7 +34,8 @@ node <plugin>/chung/scripts/bao_cao.js dien --bieu-mau "<biểu kỳ trước>.x
 node <plugin>/chung/scripts/bao_cao.js kiem --bieu-mau "<biểu kỳ này>.xlsx" --ky "Tháng 1"
 ```
 
-Ghi trên bản sao, không đè ô công thức. `kiem` báo lệch thì đọc nguyên câu cho cán bộ và sửa số rồi điền lại **từ biểu kỳ trước ra
+Ghi trên bản sao, không đè ô công thức. `kiem` trả `cho_nhap` (chưa khớp vì còn ô trống: hỏi
+số, chưa phải sai) và `loi` (sai thật). Có `loi` thì đọc nguyên câu cho cán bộ và sửa số rồi điền lại **từ biểu kỳ trước ra
 file mới**, chưa hết lệch thì chưa soạn lời văn. Kỳ quý, năm: chạy `kiem` cả với kỳ đó ("Quý I", "NĂM") vì công thức tổng trong
 biểu có thể sót tháng; công thức sai thì chỉ chỗ để cán bộ sửa trong Excel.
 
