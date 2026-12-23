@@ -26,7 +26,7 @@ const { spawnSync } = require('child_process');
 const L = require('./docx_lib.js');
 
 const MM = 56.7; // twip / mm
-const RE_KY = /Nơi nhận|TRƯỞNG PHÒNG|CHỦ TỊCH|NGƯỜI LẬP|ĐẠI DIỆN|Đại diện chủ sử dụng đất|CHỮ KÝ|\{\{(truong_phong|nguoi_ky_ubnd|ky_ubnd_dong_\d)\}\}/;
+const RE_KY = /Nơi nhận|[Kk]ý, ghi rõ họ tên|TRƯỞNG PHÒNG|CHỦ TỊCH|NGƯỜI LẬP|ĐẠI DIỆN|Đại diện chủ sử dụng đất|CHỮ KÝ|\{\{(truong_phong|nguoi_ky_ubnd|ky_ubnd_dong_\d)\}\}/;
 
 /** Chèn phần tử con vào <w:pPr>/<w:trPr> đúng chỗ theo thứ tự lược đồ (Word báo hỏng nếu sai thứ tự). */
 function themVaoPPr(p, the) {
@@ -244,7 +244,7 @@ foreach ($f in $ds) {
     $r = $d.Content; $r.Collapse(0)
     $y = $r.Information(6); $ps = $r.PageSetup
     $ky = 0; $truoc = 0; $kyCuoi = 0; $tk = $null
-    foreach ($t in $d.Tables) { if ($t.Range.Text -match 'Nơi nhận|CHỦ TỊCH|TRƯỞNG PHÒNG|NGƯỜI LẬP|Đại diện chủ sử dụng đất|CHỮ KÝ') { $tk = $t } }
+    foreach ($t in $d.Tables) { if ($t.Range.Text -match 'Nơi nhận|ký, ghi rõ họ tên|CHỦ TỊCH|TRƯỞNG PHÒNG|NGƯỜI LẬP|Đại diện chủ sử dụng đất|CHỮ KÝ') { $tk = $t } }
     if ($tk) {
       $ky = $tk.Range.Characters.First.Information(3); $kyCuoi = $tk.Range.Characters.Last.Information(3)
       # đoạn CÓ CHỮ gần nhất trước khối ký (bỏ đoạn trống xen giữa; dòng bảng nội dung cũng tính)

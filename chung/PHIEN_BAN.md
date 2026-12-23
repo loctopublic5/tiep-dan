@@ -14,7 +14,7 @@
 | `dong_goi.js` (gốc repo) | `26cf16a7` | Đóng `dist/<name>-<version>.zip`, bỏ skill còn ghi "Trạng thái: CHƯA LÀM" (chép lại 22/12/2026 từ commit `09c38d4`); dừng nếu có PDF/ảnh, file Office ngoài `chung/assets/mau/`, số căn cước, số điện thoại (cả dạng có dấu chấm, máy bàn 11 số, trong .docx, .xlsx, ô số mất số 0) |
 | `scripts/docx_lib.js` | `4142eff7` | Đọc, ghi zip của .docx/.xlsx |
 | `scripts/dien_mau.js` | `d4419433` | Điền mẫu Word, ô thiếu in «CẦN ĐIỀN», không ghi đè; điền xong tự soát bản in. Chép lại 22/12/2026 từ commit `09c38d4`, cùng `can_trang.js`, `ghep.js` |
-| `scripts/can_trang.js` | `0fea81be` | `dien_mau.js` cần: căn trang, không để khối chữ ký tách trang |
+| `scripts/can_trang.js` | `54a9ecc9` | `dien_mau.js` cần: căn trang, không để khối chữ ký tách trang. Chép lại 23/12/2026: nhận cả bảng ký của biên bản nhiều bên |
 | `scripts/ghep.js` | `ca66ad06` | `dien_mau.js`, `dien_bang.js` cần: trộn `cau_hinh_phong.json` với dữ liệu. Phần ghép ô đất đai để nguyên, không dùng |
 | `scripts/dien_bang.js` | `f166ff49` | Điền mẫu Excel (biểu kèm báo cáo, biểu đôn đốc), nhân dòng |
 | `scripts/tao_mau.js` | `a409a1b9` | Làm mẫu từ văn bản đã ký |
@@ -24,7 +24,7 @@
 | `scripts/kho_luat.js` | `c91613c2` | Kho luật (skill `tra-cuu-luat`). Chép lại 16/12/2026 sau khi sửa ở noi_vu-tu_phap: `--bac`, tách điều văn bản sửa đổi (điều trích không thành điều), phần kèm theo `kt-N`. Lệnh `can-cu` đọc phiếu thẩm định, không dùng ở đây |
 | `scripts/tai_vbpl.js` | `0f1e24af` | Tải toàn văn và tình trạng hiệu lực từ vbpl.vn ra .txt cho `kho_luat.js nap` (skill `tra-cuu-luat`). Chép 21/12/2026 từ noi_vu-tu_phap commit `065b4b6` |
 | `scripts/phieu.js` | `dc12249c` | `kho_luat.js` cần (chỉ hàm `chuDocx`); phần phiếu thẩm định không dùng |
-| `test/ghep.test.js`, `test/loc_trang.test.js`, `test/loc_trang_poppler.test.js`, `test/tai_vbpl.test.js` | — | Bài kiểm tra đi kèm script trên. `loc_trang_poppler.test.js` dòng 33: chữ trang mẫu đổi sang tiêu đề đơn thư cho khớp `tu_khoa_moc.json` |
+| `test/ghep.test.js`, `test/loc_trang.test.js`, `test/loc_trang_poppler.test.js`, `test/tai_vbpl.test.js`, `test/can_trang.test.js` | — | Bài kiểm tra đi kèm script trên. `loc_trang_poppler.test.js` dòng 33: chữ trang mẫu đổi sang tiêu đề đơn thư cho khớp `tu_khoa_moc.json` |
 | `test/dong_goi.test.js` | — | Các bài `đóng gói:` của `noi_vu-tu_phap/test/khung.test.js` (trừ bài kiểm tra cả repo), thêm phần đầu file |
 
 Không chép `test/kho_luat.test.js`, `test/phieu.test.js` vì gắn với danh mục luật đất đai và phiếu thẩm định của
