@@ -1,0 +1,22 @@
+nhom: Tiếp công dân (tiep-cong-dan)
+ten: Biên bản ghi nội dung công dân trình bày trực tiếp
+khi_dung: Công dân không có đơn, không viết được đơn, hoặc nhiều người cử người đại diện (Điều 14 NĐ 154/2026).
+loai: bien_ban
+tieu_de: Ghi nội dung trình bày của công dân
+gui_nguoi_to_cao: co
+can_cu: nd_154_2026
+luu_y: Phải đọc lại cho công dân nghe rồi mới ký hoặc điểm chỉ. Công dân có đủ khả năng viết đơn thì hướng dẫn viết đơn.
+ky_hai_ben: NGƯỜI TRÌNH BÀY;(Ký, ghi rõ họ tên hoặc điểm chỉ);{{ho_ten|họ tên công dân}} | NGƯỜI GHI BIÊN BẢN;(Ký, ghi rõ họ tên);{{nguoi_ghi|họ tên cán bộ ghi}}
+---
+Vào {{gio|giờ, phút}} ngày {{ngay_tiep|ngày tiếp}}, tại {{dia_diem|địa điểm tiếp công dân}}.
+# I. Thành phần
+1. Người tiếp công dân: {{nguoi_tiep|họ tên, chức vụ người tiếp}}.
+2. Người ghi biên bản: {{nguoi_ghi|họ tên cán bộ ghi}}[[, chức vụ: {{chuc_vu_nguoi_ghi}}]].
+3. Công dân trình bày: ông (bà) {{ho_ten|họ tên công dân}}, số căn cước/giấy tờ tùy thân: {{cccd|số giấy tờ}}, địa chỉ: {{dia_chi|địa chỉ}}[[, điện thoại: {{so_dien_thoai}}]][[; là người đại diện cho {{so_nguoi_dai_dien}} người cùng nội dung]].
+# II. Nội dung trình bày
+{{noi_dung_trinh_bay|ghi đầy đủ, trung thực lời công dân: việc gì, ở đâu, khi nào, ai liên quan}}
+# III. Yêu cầu, đề nghị của công dân
+{{yeu_cau|đề nghị cụ thể}}
+# IV. Tài liệu kèm theo
+{{#tai_lieu|không có thì ghi "Không"}}- {{.}}
+Buổi làm việc kết thúc vào {{gio_ket_thuc|giờ, phút}} cùng ngày. Biên bản đã được đọc lại cho công dân nghe, công dân nhất trí với nội dung và ký tên (điểm chỉ) xác nhận dưới đây. Biên bản được lập thành {{so_ban|số bản}} bản./.

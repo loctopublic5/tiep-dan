@@ -1,0 +1,17 @@
+nhom: Báo cáo (bao-cao-tcd, bao-cao-pctn)
+ten: Công văn đề nghị các đơn vị cung cấp số liệu làm báo cáo
+khi_dung: Trước kỳ báo cáo PCTN hoặc tiếp công dân, để kịp hạn gửi Thành phố ngày 17.
+loai: cong_van
+so: /UBND-VP
+vv: V/v cung cấp số liệu báo cáo {{ten_bao_cao|công tác gì, kỳ nào}}
+kinh_gui: {{kinh_gui|các phòng, ban, đơn vị}}
+ky: TL_CVP
+can_cu: tt_06_2025_ttcp
+noi_nhan: - Như trên;
+{{@noi_nhan_giao}}
+- Lưu: VT.
+---
+Thực hiện chế độ báo cáo theo {{@tt_bc}}[[ và {{van_ban_yeu_cau}}]], UBND xã Quốc Oai đề nghị các đơn vị cung cấp số liệu {{ten_bao_cao|công tác gì, kỳ nào}}, thời kỳ lấy số liệu từ ngày {{tu_ngay|ngày đầu kỳ}} đến ngày {{den_ngay|ngày cuối kỳ}}, cụ thể:
+{{#noi_dung|đơn vị và nội dung cần cung cấp}}{{stt}}. {{.}}
+Báo cáo gửi về UBND xã (qua Bộ phận tiếp công dân thuộc Văn phòng HĐND và UBND xã) **trước ngày {{han_gui|hạn gửi}}** để tổng hợp. Nội dung không phát sinh đề nghị ghi rõ “không phát sinh”. Thủ trưởng đơn vị chịu trách nhiệm về tính chính xác của số liệu cung cấp.
+Đề nghị các đơn vị quan tâm, thực hiện đúng thời hạn./.

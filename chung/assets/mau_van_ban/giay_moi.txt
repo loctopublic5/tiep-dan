@@ -1,0 +1,19 @@
+nhom: Tiếp công dân (tiep-cong-dan)
+ten: Giấy mời dự buổi tiếp công dân, làm việc, đối thoại
+khi_dung: Mời phòng ban, công dân dự buổi tiếp định kỳ hoặc buổi làm việc.
+loai: giay_moi
+so: /GM-UBND
+tieu_de: {{ve_viec|về việc gì}}
+kinh_gui: {{khach_moi|người, đơn vị được mời}}
+ky: TL_CVP
+noi_nhan: - Như trên;
+- Chủ tịch UBND xã (để b/c);
+- Lưu: VT, Bộ phận tiếp công dân.
+---
+UBND xã Quốc Oai trân trọng kính mời {{khach_moi|người, đơn vị được mời}} dự {{buoi|tên buổi làm việc}}:
+**1. Thời gian:** {{thoi_gian|giờ, thứ, ngày}}.
+**2. Địa điểm:** {{dia_diem|địa điểm}}.
+**3. Chủ trì:** {{chu_tri|người chủ trì}}.
+**4. Nội dung:** {{noi_dung|nội dung làm việc}}.
+[[**5. Chuẩn bị:** {{chuan_bi}}.]]
+Đề nghị các thành phần được mời dự đúng thành phần và thời gian[[; cần trao đổi liên hệ {{lien_he}}]]./.

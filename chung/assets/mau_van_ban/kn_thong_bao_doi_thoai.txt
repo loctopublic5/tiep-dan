@@ -1,0 +1,24 @@
+nhom: Khiếu nại (kntc-thu-tuc)
+ten: Thông báo tổ chức đối thoại với người khiếu nại
+khi_dung: Báo trước cho các bên về thời gian, địa điểm, nội dung đối thoại (Điều 28 NĐ 124/2020 đã sửa).
+loai_don: khieu_nai
+loai: thong_bao
+so: /TB-UBND
+tieu_de: Về việc tổ chức đối thoại giải quyết khiếu nại
+kinh_gui: Ông (bà) {{ho_ten|họ tên người khiếu nại}} // {{nguoi_bi_khieu_nai|người bị khiếu nại}} // {{nguoi_lien_quan|người có quyền, nghĩa vụ liên quan; cơ quan liên quan}}
+ky: CT
+can_cu: luat_khieu_nai, nd_124_2020, nd_155_2026
+luu_y: Nghị định chỉ quy định phải thông báo, không có mẫu; đây là mẫu của plugin.
+noi_nhan: - Như trên;
+- Lưu: VT, hồ sơ.
+---
+Căn cứ {{@ngan_kn}} và {{@nd_kn}};
+Để giải quyết khiếu nại của ông (bà) {{ho_ten|họ tên người khiếu nại}} về việc: {{tom_tat|tóm tắt nội dung khiếu nại}}
+UBND xã Quốc Oai thông báo tổ chức đối thoại như sau:
+**1. Thời gian:** {{thoi_gian|giờ, ngày}}.
+**2. Địa điểm:** {{dia_diem|địa điểm}}.
+**3. Người chủ trì:** {{chu_tri|họ tên, chức vụ}}.
+**4. Thành phần:** {{thanh_phan|người khiếu nại, người bị khiếu nại, người liên quan, cơ quan liên quan}}.
+**5. Nội dung đối thoại:** {{noi_dung_doi_thoai|những nội dung cần đối thoại}}
+Đề nghị người khiếu nại mang theo giấy tờ tùy thân, tài liệu, chứng cứ liên quan; người đại diện, người được ủy quyền mang theo giấy tờ chứng minh việc đại diện, ủy quyền.
+UBND xã Quốc Oai thông báo để các ông (bà), cơ quan, đơn vị biết, tham dự đầy đủ, đúng thời gian./.

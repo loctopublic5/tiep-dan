@@ -1,0 +1,16 @@
+nhom: Tố cáo (kntc-thu-tuc)
+ten: Thông báo về nội dung tố cáo cho người bị tố cáo (Mẫu 06, NĐ 31/2019)
+khi_dung: Sau quyết định thụ lý. Không được lộ người tố cáo.
+loai_don: to_cao
+loai: thong_bao
+so: /TB-UBND
+tieu_de: Về nội dung tố cáo
+ky: CT
+can_cu: luat_to_cao, nd_31_2019, nd_156_2026
+noi_nhan: - {{nguoi_bi_to_cao|họ tên, chức vụ người bị tố cáo}};
+- Lưu: VT, hồ sơ.
+---
+UBND xã Quốc Oai đã nhận được đơn tố cáo về hành vi vi phạm pháp luật của {{nguoi_bi_to_cao|họ tên, chức vụ người bị tố cáo}}.
+Theo quy định của pháp luật, Chủ tịch UBND xã Quốc Oai đã thụ lý tố cáo[[ tại Quyết định số {{so_qd_thu_ly}}]], nội dung thụ lý: {{noi_dung_thu_ly|từng nội dung được thụ lý}}
+Thời hạn giải quyết tố cáo là {{thoi_han_giai_quyet|số}} ngày, kể từ ngày thụ lý.
+Vậy thông báo để {{nguoi_bi_to_cao|họ tên, chức vụ người bị tố cáo}} biết và thực hiện quyền, nghĩa vụ của người bị tố cáo theo quy định của pháp luật./.

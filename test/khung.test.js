@@ -72,5 +72,5 @@ test('đóng gói: repo hiện tại qua kiểm tra', () => {
 
 test('đóng gói: chỉ có skill đã làm xong', () => {
   const skill = danhSachDongGoi().filter(p => p.endsWith('/SKILL.md')).map(p => p.split('/')[1]);
-  assert.deepStrictEqual(skill, ['tiep-nhan-don', 'tra-cuu-luat']);
+  assert.deepStrictEqual(skill.sort(), [...SKILL].sort());
 });

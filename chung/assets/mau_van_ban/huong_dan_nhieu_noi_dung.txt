@@ -1,0 +1,19 @@
+nhom: Xử lý đơn (giao-don)
+ten: Phiếu hướng dẫn đơn có nhiều nội dung khác nhau (Mẫu 05, TT 05/2021)
+khi_dung: Một đơn có nhiều nội dung thuộc thẩm quyền của nhiều cơ quan, cần công dân viết tách.
+loai: phieu
+so: /HD-{{ky_hieu_don_vi}}
+tieu_de_rieng: co
+tieu_de: PHIẾU HƯỚNG DẪN // (Đơn có nhiều nội dung khác nhau)
+kinh_gui: Ông (bà) {{ho_ten|họ tên người viết đơn}}
+gui_nguoi_to_cao: co
+ky: TL_CVP
+can_cu: tt_05_2021
+noi_nhan: - Như trên;
+- Chủ tịch UBND xã (để b/c);
+- Lưu: VT, Bộ phận tiếp công dân.
+---
+Ngày {{ngay_nhan|ngày nhận đơn}}, UBND xã Quốc Oai nhận được đơn[[ ghi ngày {{ngay_don}}]] của ông (bà) {{ho_ten|họ tên người viết đơn}}, địa chỉ: {{dia_chi|địa chỉ}}.
+Sau khi xem xét nội dung đơn và thông tin, tài liệu kèm theo (nếu có), căn cứ quy định của pháp luật, đơn của ông (bà) thuộc thẩm quyền giải quyết của các cơ quan sau đây:
+{{#cac_noi_dung|từng nội dung và cơ quan có thẩm quyền}}{{stt}}. Nội dung {{noi_dung}} thuộc thẩm quyền giải quyết của {{co_quan}}.
+Vì vậy, đề nghị ông (bà) {{ho_ten|họ tên người viết đơn}} viết tách các nội dung đơn như đã hướng dẫn, gửi đến cơ quan có thẩm quyền để được giải quyết theo quy định của pháp luật./.

@@ -1,0 +1,20 @@
+nhom: Tiếp công dân (tiep-cong-dan)
+ten: Thông báo kết luận việc tiếp công dân của Chủ tịch UBND xã
+khi_dung: Sau mỗi buổi Chủ tịch tiếp công dân (Điều 25 khoản 2 NĐ 154/2026).
+loai: thong_bao
+so: /TB-UBND
+tieu_de: Kết luận của {{nguoi_chu_tri|chức danh, họ tên người tiếp}} tại buổi tiếp công dân ngày {{ngay_tiep|ngày tiếp}}
+gui_nguoi_to_cao: khong
+ky: TL_CVP
+can_cu: luat_tiep_cong_dan, nd_154_2026
+luu_y: Có nội dung tố cáo thì không ghi tên người tố cáo vào thông báo này (gửi cho nhiều đơn vị): ghi "công dân".
+noi_nhan: - Chủ tịch, các PCT UBND xã;
+- {{don_vi_nhan|các đơn vị được giao việc}};
+- Bộ phận tiếp công dân;
+- Lưu: VT.
+---
+Ngày {{ngay_tiep|ngày tiếp}}, tại {{dia_diem|địa điểm tiếp công dân}}, {{nguoi_chu_tri|chức danh, họ tên người tiếp}} chủ trì buổi tiếp công dân định kỳ. Cùng dự có {{thanh_phan|thành phần dự}}. Buổi tiếp có {{so_luot|số}} lượt với {{so_nguoi|số}} công dân.
+Sau khi nghe công dân trình bày và ý kiến của các đơn vị, {{nguoi_chu_tri|chức danh, họ tên người tiếp}} kết luận như sau:
+{{#ket_luan|từng vụ việc: công dân, nội dung, giao đơn vị nào, thời hạn}}**{{stt}}. {{cong_dan}}** – {{noi_dung}}: {{chi_dao}}[[ Giao {{giao}} thực hiện]][[, hoàn thành trước ngày {{thoi_han}}]].
+Giao Bộ phận tiếp công dân thuộc Văn phòng HĐND và UBND xã theo dõi, đôn đốc, tổng hợp kết quả thực hiện, báo cáo Chủ tịch UBND xã.
+Thừa lệnh Chủ tịch UBND xã, Văn phòng HĐND và UBND xã thông báo để các đơn vị biết, thực hiện./.

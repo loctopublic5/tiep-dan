@@ -1,0 +1,69 @@
+nhom: Kế hoạch năm (ke-hoach-nam)
+ten: Kế hoạch công tác tiếp công dân, giải quyết khiếu nại, tố cáo, kiến nghị, phản ánh năm
+khi_dung: Cuối tháng 12 cho năm sau.
+loai: ke_hoach
+so: /KH-UBND
+tieu_de: Công tác tiếp công dân, giải quyết khiếu nại, tố cáo, // kiến nghị, phản ánh năm {{nam|năm kế hoạch}}
+ky: TM_CT
+can_cu: luat_tiep_cong_dan, luat_khieu_nai, luat_to_cao, luat_136_2025, nd_154_2026, nd_124_2020, nd_155_2026, nd_31_2019, nd_156_2026, tt_05_2021, tt_06_2025_ttcp, tt_06_2024_ttcp
+luu_y: Kế hoạch năm 2026 còn viện dẫn NĐ 64/2014, TT 04/2021, TT 02/2025, TT 01/2024 nay hết hiệu lực; mẫu này đã thay. NĐ 141/2025/NĐ-CP chưa xác minh được hiệu lực nên không đưa vào. Chỉ thị, nghị quyết của Đảng, Thành ủy: cán bộ ghi ở ô van_ban_chi_dao sau khi xem còn áp dụng không.
+noi_nhan: - UBND thành phố Hà Nội (để b/c);
+- Thường trực Đảng ủy, HĐND xã (để b/c);
+- Ủy ban MTTQ Việt Nam xã;
+- Chủ tịch, các PCT UBND xã;
+- Các phòng, ban, đơn vị thuộc UBND xã;
+- Công an xã;
+- Trung tâm Dịch vụ tổng hợp;
+- Bộ phận tiếp công dân;
+- Lưu: VT.
+---
+Căn cứ {{@luat_tcd}};
+Căn cứ {{@ngan_kn}}, {{@ngan_tc}};
+Căn cứ {{@nd_tcd}}; {{@nd_kn}}; {{@nd_tc}};
+Căn cứ {{@tt_xld}}; {{@tt_bc}}; Thông tư số 06/2024/TT-TTCP của Thanh tra Chính phủ quy định việc lập, quản lý hồ sơ thanh tra, hồ sơ giải quyết khiếu nại, hồ sơ giải quyết tố cáo;
+[[Thực hiện {{van_ban_chi_dao}};]]
+Để công tác tiếp công dân, giải quyết khiếu nại, tố cáo, kiến nghị, phản ánh trên địa bàn xã đảm bảo đúng quy định của pháp luật, hạn chế khiếu kiện đông người, phức tạp, tồn đọng kéo dài, UBND xã Quốc Oai xây dựng kế hoạch như sau:
+# I. MỤC ĐÍCH, YÊU CẦU
+# 1. Mục đích
+- Nâng cao nhận thức, trách nhiệm của cán bộ, công chức trong công tác tiếp công dân và giải quyết khiếu nại, tố cáo, kiến nghị, phản ánh, đảm bảo đúng trình tự, thời hạn theo quy định của pháp luật.
+- Giải quyết kịp thời, dứt điểm các vụ việc thuộc thẩm quyền ngay từ cơ sở; hạn chế khiếu kiện kéo dài, đông người, vượt cấp, góp phần giữ ổn định an ninh chính trị, trật tự an toàn xã hội trên địa bàn.
+# 2. Yêu cầu
+- Xác định tiếp công dân, giải quyết khiếu nại, tố cáo, kiến nghị, phản ánh là nhiệm vụ quan trọng, thường xuyên; gắn trách nhiệm của người đứng đầu các đơn vị.
+- Xác định rõ nội dung công việc, phân công cụ thể, đảm bảo hoàn thành đúng tiến độ, đúng thẩm quyền.
+[[- Kết quả năm trước và chỉ tiêu: {{chi_tieu}}]]
+# II. NỘI DUNG THỰC HIỆN
+# 1. Tuyên truyền, phổ biến pháp luật
+- Tuyên truyền các quy định của pháp luật về tiếp công dân, khiếu nại, tố cáo, trọng tâm là các nội dung mới được sửa đổi, bổ sung theo Luật ngày 10 tháng 12 năm 2025 và các Nghị định số 154/2026/NĐ-CP, 155/2026/NĐ-CP, 156/2026/NĐ-CP.
+- Lồng ghép tại các hội nghị, trên hệ thống truyền thanh và Trang thông tin điện tử của xã.[[ {{ke_hoach_tuyen_truyen}}]]
+# 2. Công tác tiếp công dân
+- Chủ tịch UBND xã tiếp công dân định kỳ vào {{lich_dinh_ky|ngày tiếp định kỳ hằng tháng (ít nhất 02 ngày trong 01 tháng)}} và tiếp đột xuất theo quy định; lịch tiếp được thông báo, niêm yết công khai.
+- Bộ phận tiếp công dân thực hiện tiếp công dân thường xuyên vào các ngày làm việc tại {{dia_diem|địa điểm tiếp công dân}}; ghi chép đầy đủ sổ tiếp công dân.
+- Mời các phòng, ban, đơn vị liên quan cùng tham gia các buổi tiếp công dân định kỳ, đột xuất của Chủ tịch UBND xã.
+- Trường hợp nhiều người cùng khiếu nại, tố cáo, kiến nghị, phản ánh về một nội dung: lãnh đạo UBND xã trực tiếp tiếp, đối thoại, tập trung xử lý ngay từ đầu, không để phát sinh điểm nóng.
+# 3. Tiếp nhận, xử lý đơn
+- Tiếp nhận, vào sổ, phân loại, xử lý đơn từ các nguồn đúng quy trình, đúng thời hạn; đơn không thuộc thẩm quyền thì hướng dẫn hoặc chuyển đến cơ quan có thẩm quyền theo quy định.
+- Giữ bí mật họ tên, địa chỉ, thông tin của người tố cáo.
+# 4. Giải quyết khiếu nại, tố cáo, kiến nghị, phản ánh thuộc thẩm quyền
+- Tập trung xác minh, giải quyết đúng thẩm quyền, trình tự, thời hạn; tăng cường đối thoại với công dân.
+[[- Tập trung giải quyết {{ton_dong}} còn tồn đọng, quá hạn từ năm trước chuyển sang.]]
+- Tổ chức thực hiện dứt điểm các quyết định giải quyết khiếu nại, kết luận nội dung tố cáo đã có hiệu lực pháp luật.
+# 5. Chế độ báo cáo, hồ sơ
+- Báo cáo định kỳ theo Thông tư số 06/2025/TT-TTCP và yêu cầu của Thành phố; gửi UBND Thành phố chậm nhất ngày 17 của tháng cuối kỳ báo cáo.
+- Lập, quản lý, nộp lưu hồ sơ giải quyết khiếu nại, tố cáo theo Thông tư số 06/2024/TT-TTCP.
+# III. TỔ CHỨC THỰC HIỆN
+# 1. Văn phòng HĐND và UBND xã
+- Tham mưu UBND xã tổ chức tiếp công dân thường xuyên, định kỳ, đột xuất; tiếp nhận, phân loại, xử lý đơn; theo dõi, đôn đốc các đơn vị giải quyết đơn được giao.
+- Hằng tháng tổng hợp số đơn chưa có kết quả, quá hạn của từng đơn vị, báo cáo Chủ tịch UBND xã và tham mưu văn bản đôn đốc.
+- Tổng hợp, tham mưu báo cáo định kỳ, đột xuất theo quy định.
+# 2. Công an xã
+- Cử cán bộ tham gia tiếp công dân định kỳ, đột xuất; đảm bảo an ninh, trật tự tại nơi tiếp công dân.
+- Nắm tình hình các vụ việc đông người, phức tạp; xử lý theo pháp luật các trường hợp lợi dụng quyền khiếu nại, tố cáo gây rối trật tự công cộng.
+# 3. {{cac_phong|Phòng Hạ tầng - Nông nghiệp và Môi trường, Phòng Kinh tế, Phòng Văn hóa - Xã hội, Phòng Nội vụ - Tư pháp, Ban Quản lý dự án Đầu tư - Hạ tầng (cán bộ soát tên)}}
+- Kiểm tra, xác minh, tham mưu giải quyết các vụ việc được giao đúng thời hạn trong văn bản giao; không để tồn đọng, kéo dài.
+- Chuẩn bị tài liệu, căn cứ pháp lý và cử người tham gia tiếp công dân, đối thoại khi có vụ việc thuộc lĩnh vực phụ trách.
+- Báo cáo kết quả giải quyết về Bộ phận tiếp công dân để cập nhật, trả lời công dân.
+# 4. Trung tâm Dịch vụ tổng hợp
+- Tuyên truyền trên hệ thống truyền thanh và Trang thông tin điện tử của xã; đăng lịch tiếp công dân.
+# 5. Đề nghị Ủy ban Mặt trận Tổ quốc Việt Nam xã
+- Phối hợp tuyên truyền, vận động người khiếu nại, tố cáo, kiến nghị, phản ánh chấp hành pháp luật và các quyết định, kết luận của cấp có thẩm quyền; giám sát việc thực hiện.
+Trên đây là Kế hoạch công tác tiếp công dân, giải quyết khiếu nại, tố cáo, kiến nghị, phản ánh năm {{nam|năm kế hoạch}}. UBND xã Quốc Oai yêu cầu các đơn vị nghiêm túc triển khai thực hiện; có khó khăn, vướng mắc kịp thời báo cáo UBND xã (qua Văn phòng HĐND và UBND xã) để xem xét, chỉ đạo./.

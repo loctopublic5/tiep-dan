@@ -1,0 +1,37 @@
+nhom: Khiếu nại (kntc-thu-tuc)
+ten: Quyết định giải quyết khiếu nại lần đầu (Mẫu 15, NĐ 124/2020)
+khi_dung: Kết thúc giải quyết. Máy chỉ dựng khung; kết luận, Điều 1, Điều 2 do người giải quyết quyết định.
+loai_don: khieu_nai
+loai: quyet_dinh
+so: /QĐ-UBND
+tieu_de: Về việc giải quyết khiếu nại của ông (bà) {{ho_ten|họ tên người khiếu nại}} // (lần đầu)
+ky: CT
+can_cu: luat_khieu_nai, nd_124_2020, nd_155_2026
+luu_y: Quyết định giải quyết khiếu nại phải gửi và công khai theo thời hạn ở thoi_han.json (chạy han_kntc.js).
+noi_nhan: - Như Điều 4;
+- Chủ tịch UBND Thành phố (để b/c);
+- Thanh tra Thành phố;
+- {{noi_nhan_khac|người có quyền, nghĩa vụ liên quan; cơ quan, cá nhân có liên quan}};
+- Lưu: VT, hồ sơ.
+---
+^ CHỦ TỊCH ỦY BAN NHÂN DÂN XÃ QUỐC OAI
+Căn cứ {{@luat_cqdp}};
+Căn cứ {{@luat_kn}};
+Căn cứ {{@nd_kn}};
+[[Căn cứ {{can_cu_khac}};]]
+Xét đơn khiếu nại[[ ngày {{ngay_don}}]] của ông (bà) {{ho_ten|họ tên người khiếu nại}}, địa chỉ: {{dia_chi|địa chỉ}};
+Theo báo cáo của {{don_vi_bao_cao|Tổ xác minh hoặc đơn vị tham mưu}} tại Văn bản số {{so_bao_cao|số, ngày}} về việc giải quyết khiếu nại của ông (bà) {{ho_ten|họ tên người khiếu nại}} với các nội dung sau đây:
+# I. Nội dung khiếu nại
+{{tom_tat|từng nội dung khiếu nại}}
+# II. Kết quả xác minh nội dung khiếu nại
+{{ket_qua_xac_minh|từng nội dung đã xác minh}}
+# III. Kết quả đối thoại (nếu có)
+{{ket_qua_doi_thoai|kết quả đối thoại; không tổ chức thì ghi rõ}}
+# IV. Kết luận
+{{ket_luan|người giải quyết kết luận từng nội dung đúng, đúng một phần hay sai, dẫn điều khoản pháp luật}}
+Từ những nhận định và căn cứ trên,
+^ QUYẾT ĐỊNH:
+**Điều 1.** {{dieu_1|giữ nguyên, sửa đổi, bổ sung, hủy bỏ quyết định hành chính; tiếp tục hoặc chấm dứt hành vi hành chính bị khiếu nại}}
+**Điều 2.** {{dieu_2|giải quyết các vấn đề liên quan đến nội dung khiếu nại}}
+**Điều 3.** Trong thời hạn {{thoi_han_khieu_nai_lan_hai|30 ngày theo Điều 33 Luật Khiếu nại (đối chiếu lại)}}, kể từ ngày nhận được Quyết định này, nếu ông (bà) {{ho_ten|họ tên người khiếu nại}} không đồng ý với việc giải quyết khiếu nại của Chủ tịch UBND xã Quốc Oai thì có quyền khiếu nại đến Chủ tịch UBND thành phố Hà Nội hoặc khởi kiện tại Tòa án theo quy định của pháp luật về tố tụng hành chính.
+**Điều 4.** Chánh Văn phòng HĐND và UBND xã; {{nguoi_thi_hanh|người chịu trách nhiệm thi hành}} và ông (bà) {{ho_ten|họ tên người khiếu nại}} chịu trách nhiệm thi hành Quyết định này./.

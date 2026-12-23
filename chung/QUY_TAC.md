@@ -19,6 +19,8 @@ biểu theo dõi (sheet, dòng) hoặc lời cán bộ.
 <biểu theo dõi đơn>.xlsx             file cán bộ đang dùng — chỉ ghi qua so_don.js (có bản sao trước khi ghi)
 <gốc>/Tiếp dân/Đơn/<năm>/<ngày nhận> <số thứ tự>/   đơn scan, don.json, văn bản đã soạn cho đơn đó
 <gốc>/Tiếp dân/Báo cáo/<năm>/         báo cáo tháng, PCTN, kế hoạch
+<gốc>/Tiếp dân/so_tiep_dan.json       sổ tiếp công dân (tiep_dan.js)
+<gốc>/Tiếp dân/cau_hinh.json          đường dẫn biểu, tên người ký
 <gốc>/Kho luật/                       kho của tra-cuu-luat
 ```
 
@@ -60,14 +62,21 @@ node <plugin>/chung/scripts/dien_mau.js --mau "<mẫu>.docx" --du-lieu "<dữ li
 node <plugin>/chung/scripts/dien_bang.js --mau "<mẫu>.xlsx" --du-lieu "<dữ liệu>.json" --ra "<ra>.xlsx"
 node <plugin>/chung/scripts/xem_mau.js "<mẫu>.docx"
 node <plugin>/chung/scripts/kho_luat.js khoi-tao|nap|tim|xem|luu-dieu|ghi|soat …  # kho luật (skill tra-cuu-luat)
+node <plugin>/chung/scripts/van_ban.js ds [--mau <mẫu>] | soan --mau <mẫu> --ra "<file>.docx" [--don don.json] [--du-lieu x.json] [--goc "<gốc>"]
 node <plugin>/chung/scripts/tai_vbpl.js "<link vbpl.vn | ItemID>" --ra "<file>.txt"   # tải toàn văn + tình trạng hiệu lực từ vbpl.vn để nạp kho
 ```
 
 - `loc_trang.js` cần poppler; không có thì bảo cán bộ `winget install oschwartz10612.Poppler`.
   Từ khoá mỏ neo (`assets/tu_khoa_moc.json`) là của đơn thư: lá đơn, phiếu chuyển đơn, biên bản ghi lời trình bày, giấy ủy quyền, văn bản đã giải quyết trước.
 - `dien_mau.js`, `dien_bang.js` không ghi đè file đã có: hỏi rồi mới thêm `--ghi-de`.
-- `so_don.js doc|loc|dem|trung|them --bieu <xlsx>`: đọc, lọc theo hạn, đếm kỳ 15→14, tìm đơn trùng, thêm dòng (xem đầu file). Chỉ `them` ghi: cần `da_chot`, từ chối khi Excel đang mở, sao lưu trước, tự đọc lại. Lần đầu: chạy `doc` trên bản sao biểu, cán bộ xác nhận số đếm rồi mới cho `them`.
+- `so_don.js doc|loc|dem|trung|them --bieu <xlsx>`: đọc, lọc theo hạn, đếm kỳ 15→14, tìm đơn trùng, thêm dòng (xem đầu file). Chỉ `them`, `cap-nhat` ghi. `them` cần `da_chot`, từ chối khi Excel đang mở, sao lưu trước, tự đọc lại. Lần đầu: chạy `doc` trên bản sao biểu, cán bộ xác nhận số đếm rồi mới cho `them`.
 - `so_don.js cau-hinh --goc <gốc> [--bieu <xlsx> [--xac-nhan]]`: nhớ đường dẫn biểu và lần cán bộ xác nhận số đếm, ở `<gốc>/Tiếp dân/cau_hinh.json`, để phiên sau không hỏi lại.
+- `so_don.js soat`: lỗi ghi biểu (ngày sai, thiếu loại, đơn vị, văn bản giao, dòng lặp). `so_don.js cap-nhat`: ghi văn bản giao, hạn, kết quả vào dòng đã có; phải đúng tên ở dòng đó, chữ cũ giữ lại, sao lưu trước.
+- `van_ban.js`: mọi văn bản của plugin soạn từ mẫu chữ ở `assets/mau_van_ban/*.txt` (xã đổi lời thì sửa file .txt). Ô thiếu in «CẦN ĐIỀN»; đơn tố cáo tự giấu tên, địa chỉ.
+- `tiep_dan.js them|dem|in|lich --goc <gốc>`: sổ tiếp công dân, số liệu Biểu 01/TCD, lịch tiếp của Chủ tịch.
+- `han_kntc.js --loai khieu_nai|to_cao|tiep_dan --moc <json>`: hạn từng bước theo `thoi_han.json`.
+- `don_doc.js thang|vu`: công văn đôn đốc và biểu kèm. `sang_thang.js`: mở sheet tháng mới, ra file mới. `bao_cao.js so-lieu|dien|kiem|loi-van`: 6 biểu báo cáo và biểu PCTN. `sang_thang.js` và `bao_cao.js dien` cần Excel trên máy.
+- Tên người ký: `<gốc>/Tiếp dân/cau_hinh.json`, mục `"gia_tri"`: `chanh_van_phong`, `pho_chanh_van_phong`, `chu_tich`, `pho_chu_tich_phu_trach`. Chưa có thì hỏi cán bộ một lần rồi ghi vào đó (giữ nguyên các mục khác của file). Không ghi vào file của plugin: cập nhật plugin là mất.
 - `phieu_don.js --don <don.json> [--ghi-de]`: phiếu đề xuất xử lý đơn ra Word, cạnh don.json.
 
 ## Tự soát văn bản Word trước khi giao

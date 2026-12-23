@@ -1,0 +1,21 @@
+nhom: Xử lý đơn (giao-don)
+ten: Công văn giao đơn cho phòng, ban tham mưu giải quyết
+khi_dung: Đơn thuộc thẩm quyền của xã, cán bộ đã chốt đơn vị giải quyết.
+loai: cong_van
+so: /{{ky_hieu_don_vi}}
+vv: V/v giao tham mưu giải quyết đơn[[ {{loai_don}}]] của công dân
+kinh_gui: {{don_vi|đơn vị được giao}}
+ky: TL_CVP
+can_cu: tt_05_2021
+noi_nhan: - Như trên;
+{{@noi_nhan_giao}}
+- [[Ông (bà) {{ho_ten}} (để báo tin);]]
+- Lưu: VT.
+---
+Ngày {{ngay_nhan|ngày nhận đơn}}, UBND xã nhận được đơn {{loai_don|loại đơn}} của [[ông (bà) {{ho_ten}}]][[ và {{so_nguoi_khac}} người khác]][[, địa chỉ: {{dia_chi}}]][[, số điện thoại: {{so_dien_thoai}}]][[ ({{ghi_chu_nguoi_gui}})]] [[(nguồn đơn: {{nguon}})]].
+Đơn có nội dung tóm tắt: {{tom_tat|tóm tắt nội dung đơn}}[[ Công dân đề nghị: {{yeu_cau}}]]
+~ (Nội dung chi tiết trong đơn và tài liệu gửi kèm theo)
+Sau khi xem xét nội dung đơn, căn cứ {{@tt_xld}}, UBND xã chỉ đạo như sau:
+Giao {{don_vi|đơn vị được giao}} chủ trì, phối hợp với các đơn vị liên quan kiểm tra, tham mưu UBND xã xem xét, giải quyết và trả lời đơn của công dân theo quy định; báo cáo kết quả về UBND xã (qua Bộ phận tiếp công dân thuộc Văn phòng HĐND và UBND xã) **trước ngày {{han|hạn báo cáo kết quả}}** để tổng hợp, theo dõi.
+[[{{chi_dao_them}}]]
+Yêu cầu {{don_vi|đơn vị được giao}} nghiêm túc thực hiện./.

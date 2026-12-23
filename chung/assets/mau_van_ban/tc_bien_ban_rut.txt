@@ -1,0 +1,20 @@
+nhom: Tố cáo (kntc-thu-tuc)
+ten: Biên bản ghi nhận việc rút tố cáo (Mẫu 03, NĐ 156/2026)
+khi_dung: Người tố cáo đến rút tố cáo mà không nộp đơn rút.
+loai_don: to_cao
+loai: bien_ban
+co_ngay: co
+tieu_de: Ghi nhận việc rút tố cáo
+gui_nguoi_to_cao: co
+can_cu: luat_to_cao, nd_156_2026
+luu_y: Rút tố cáo mà có dấu hiệu vi phạm hoặc bị đe dọa, mua chuộc thì vẫn phải giải quyết (khoản 3 Điều 33 Luật Tố cáo).
+ky_hai_ben: NGƯỜI TỐ CÁO RÚT TỐ CÁO;(Chữ ký hoặc điểm chỉ);{{ho_ten|họ tên người rút tố cáo}} | NGƯỜI LẬP BIÊN BẢN;(Chữ ký);{{nguoi_lap|họ tên người lập}}
+---
+Vào hồi {{gio|giờ, phút}} ngày {{ngay_lam_viec|ngày làm việc}}, tại {{dia_diem|địa điểm}}.
+# I. Thành phần làm việc
+1. Người lập biên bản: {{nguoi_lap|họ tên người lập}}, chức vụ: {{chuc_vu|chức vụ}}.
+2. Người tố cáo rút tố cáo: ông (bà) {{ho_ten|họ tên người rút tố cáo}}, địa chỉ: {{dia_chi|địa chỉ}}.
+# II. Nội dung tố cáo đề nghị rút
+{{noi_dung_rut|từng nội dung được rút, hoặc rút toàn bộ nội dung tố cáo trong đơn tố cáo ngày nào}}
+Buổi làm việc kết thúc hồi {{gio_ket_thuc|giờ, phút, ngày}}; đã được đọc cho mọi người cùng nghe và xác nhận dưới đây.
+Biên bản được lập thành {{so_ban|số bản}} bản có giá trị pháp lý như nhau và giao cho ông (bà) {{ho_ten|họ tên người rút tố cáo}} 01 bản./.

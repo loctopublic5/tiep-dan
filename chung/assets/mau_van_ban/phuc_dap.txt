@@ -1,0 +1,18 @@
+nhom: Xử lý đơn (giao-don)
+ten: Công văn phúc đáp cơ quan đã chuyển đơn
+khi_dung: Đơn do cấp trên, cơ quan khác chuyển về; trả lời sau khi xử lý hoặc có kết quả.
+loai: cong_van
+so: /UBND-VP
+vv: V/v thông báo kết quả xử lý đơn do {{noi_chuyen|cơ quan đã chuyển đơn}} chuyển đến
+kinh_gui: {{noi_chuyen|cơ quan đã chuyển đơn}}
+ky: TM_PCT
+can_cu: luat_tiep_cong_dan, tt_05_2021
+noi_nhan: - Như trên;
+- Chủ tịch UBND xã (để b/c);
+- [[{{don_vi}};]]
+- Lưu: VT, Bộ phận tiếp công dân.
+---
+UBND xã Quốc Oai nhận được {{van_ban_chuyen|số, ngày phiếu chuyển (văn bản chuyển đơn)}} của {{noi_chuyen|cơ quan đã chuyển đơn}} chuyển đơn[[ của ông (bà) {{ho_ten}}]][[, địa chỉ: {{dia_chi}}]], nội dung: {{tom_tat|tóm tắt nội dung đơn}}
+Sau khi xem xét, UBND xã Quốc Oai thông báo kết quả xử lý như sau:
+{{ket_qua_xu_ly|kết quả xử lý, số và ngày văn bản đã giao, đã trả lời}}
+UBND xã Quốc Oai trân trọng thông báo để {{noi_chuyen|cơ quan đã chuyển đơn}} biết, theo dõi./.

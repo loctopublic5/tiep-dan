@@ -1,0 +1,21 @@
+nhom: Khiếu nại (kntc-thu-tuc)
+ten: Phiếu đề xuất thụ lý đơn khiếu nại, tố cáo (Mẫu 01, TT 05/2021)
+khi_dung: Đơn khiếu nại, tố cáo thuộc thẩm quyền và đủ điều kiện thụ lý, trình Chủ tịch UBND xã phê duyệt.
+loai_don: khieu_nai, to_cao
+loai: phieu
+co_ngay: co
+so: /ĐX-UBND
+tieu_de_rieng: co
+tieu_de: PHIẾU ĐỀ XUẤT // Thụ lý đơn {{loai_don|khiếu nại hay tố cáo}}
+kinh_gui: Chủ tịch UBND xã Quốc Oai
+gui_nguoi_to_cao: co
+can_cu: luat_khieu_nai, luat_to_cao, tt_05_2021
+luu_y: Phiếu nội bộ trình Chủ tịch. Đơn tố cáo: phiếu có tên người tố cáo, chỉ người có trách nhiệm được xem, không sao gửi đơn vị bị tố cáo.
+ky_hai_ben: PHÊ DUYỆT CỦA CHỦ TỊCH;(Ngày … tháng … năm …, ký, ghi rõ họ tên);{{chu_tich|họ tên Chủ tịch}} | LÃNH ĐẠO ĐƠN VỊ ĐỀ XUẤT;(Ký, ghi rõ họ tên);{{lanh_dao_de_xuat|họ tên lãnh đạo đơn vị đề xuất}}
+---
+Ngày {{ngay_nhan|ngày nhận đơn}}, UBND xã Quốc Oai nhận được đơn {{loai_don|khiếu nại hay tố cáo}} của ông (bà) {{ho_ten|họ tên người gửi đơn}}.
+Địa chỉ: {{dia_chi|địa chỉ}}.
+Nội dung đơn: {{tom_tat|tóm tắt nội dung đơn}}
+[[Vụ việc đã được {{co_quan_da_giai_quyet}} giải quyết ngày {{ngay_da_giai_quyet}}.]]
+Kiểm tra điều kiện thụ lý: {{dieu_kien|từng điều kiện thụ lý, đối chiếu giấy tờ nào}}
+Sau khi xem xét nội dung đơn và căn cứ quy định của pháp luật, {{ten_don_vi|đơn vị đề xuất}} đề xuất Chủ tịch UBND xã thụ lý để giải quyết đơn của ông (bà) {{ho_ten|họ tên người gửi đơn}}./.

@@ -1,0 +1,18 @@
+nhom: Tiếp công dân (tiep-cong-dan)
+ten: Thông báo từ chối tiếp công dân (Mẫu 01/TCD, NĐ 154/2026)
+khi_dung: Chỉ dùng cho khoản 3 Điều 9 Luật Tiếp công dân (vụ việc đã giải quyết hết thẩm quyền, công dân vẫn kéo dài); ra trong 03 ngày làm việc.
+loai: thong_bao
+so: /TB-UBND
+tieu_de: Về việc từ chối tiếp công dân
+kinh_gui: Ông (bà) {{ho_ten|họ tên công dân}}
+gui_nguoi_to_cao: co
+ky: CT
+can_cu: luat_tiep_cong_dan, nd_154_2026
+luu_y: Mẫu 01/TCD in "điểm g, khoản 1 Điều 4", nhưng khoản 3 Điều 4 NĐ 154/2026 lại dẫn điểm h khoản 1. Văn bản này để theo điểm h, cán bộ đối chiếu trước khi trình ký.
+noi_nhan: - Như trên;
+- [[{{co_quan_lien_quan}} (để p/h);]]
+- Lưu: VT, hồ sơ.
+---
+Ngày {{ngay_tiep|ngày công dân đến}}, ông (bà) {{ho_ten|họ tên công dân}}, số căn cước/giấy tờ tùy thân: {{cccd|số giấy tờ}}[[, ngày cấp: {{ngay_cap}}]][[, nơi cấp: {{noi_cap}}]], địa chỉ: {{dia_chi|địa chỉ}}, đến Trụ sở tiếp công dân của UBND xã Quốc Oai để {{loai_viec|khiếu nại, tố cáo hay kiến nghị, phản ánh}} về việc: {{tom_tat|tóm tắt nội dung}}
+Lý do từ chối: {{ly_do|lý do; ghi rõ văn bản đã giải quyết hết thẩm quyền, văn bản đã kiểm tra, rà soát, thông báo}}
+Căn cứ khoản 3 Điều 9 {{@ngan_tcd}} và điểm h khoản 1 Điều 4 {{@nd_tcd}}, UBND xã Quốc Oai từ chối tiếp nhận nội dung {{loai_viec|khiếu nại, tố cáo hay kiến nghị, phản ánh}} của ông (bà) {{ho_ten|họ tên công dân}} và thông báo để ông (bà) được biết./.

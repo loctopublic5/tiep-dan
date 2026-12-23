@@ -1,0 +1,19 @@
+nhom: Xử lý đơn (giao-don)
+ten: Phiếu chuyển đơn kiến nghị, phản ánh (Mẫu 04, TT 05/2021)
+khi_dung: Kiến nghị, phản ánh không thuộc thẩm quyền của xã.
+loai_don: kien_nghi_phan_anh
+loai: phieu
+so: /{{ky_hieu_don_vi}}
+tieu_de_rieng: co
+tieu_de: PHIẾU CHUYỂN ĐƠN KIẾN NGHỊ, PHẢN ÁNH
+kinh_gui: {{noi_den|cơ quan có thẩm quyền giải quyết}}
+ky: TL_CVP
+can_cu: tt_05_2021
+noi_nhan: - Như trên;
+- Ông (bà) {{ho_ten|họ tên người gửi}} (để biết);
+- Chủ tịch UBND xã (để b/c);
+- Lưu: VT, Bộ phận tiếp công dân.
+---
+Ngày {{ngay_nhan|ngày nhận đơn}}, UBND xã Quốc Oai nhận được đơn[[ ghi ngày {{ngay_don}}]] của ông (bà) {{ho_ten|họ tên người gửi}}, địa chỉ: {{dia_chi|địa chỉ}}.
+Đơn có nội dung: {{tom_tat|tóm tắt nội dung kiến nghị, phản ánh}}
+Sau khi xem xét nội dung đơn, căn cứ {{@tt_xld}} và quy định của pháp luật, UBND xã Quốc Oai chuyển đơn của ông (bà) {{ho_ten|họ tên người gửi}} đến {{noi_den|cơ quan có thẩm quyền giải quyết}} để được xem xét, giải quyết theo quy định của pháp luật và thông báo kết quả giải quyết đến UBND xã Quốc Oai./.

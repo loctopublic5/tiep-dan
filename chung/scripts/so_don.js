@@ -1,12 +1,17 @@
 #!/usr/bin/env node
 /**
  * so_don.js — đọc, lọc, đếm và thêm dòng vào BIỂU THEO DÕI TIẾP NHẬN, PHÂN LOẠI, XỬ LÝ ĐƠN THƯ (file .xlsx cán
- * bộ đang dùng, mỗi tháng một sheet, thêm sheet KNTC). Chỉ lệnh `them` ghi file; các lệnh khác chỉ đọc.
+ * bộ đang dùng, mỗi tháng một sheet, thêm sheet KNTC). Chỉ `them`, `cap-nhat` ghi file; các lệnh khác chỉ đọc.
  *
  *   node so_don.js doc   --bieu <xlsx> [--ra <don.json>]
  *        Tóm tắt từng sheet (số đơn, theo loại, chưa xong) — không in tên. --ra ghi toàn bộ đơn ra JSON.
- *   node so_don.js loc   --bieu <xlsx> [--sheet "Tháng 12"] [--hom-nay YYYY-MM-DD] [--sap 7] [--don-vi "<chữ>"]
+ *   node so_don.js loc   --bieu <xlsx> [--sheet "Tháng 12"] [--hom-nay YYYY-MM-DD] [--sap 7] [--uoc 30] [--don-vi "<chữ>"]
  *        Đơn chưa xong ở sheet tháng mới nhất, chia theo đơn vị: quá hạn, sắp hạn (≤ --sap ngày), còn hạn, không rõ hạn.
+ *        Ô "Thời gian hoàn thành" trống thì ước = ngày nhận + --uoc ngày (cách tính nội bộ khi đôn đốc, KHÔNG phải
+ *        thời hạn luật), đánh dấu "uoc": true. --uoc 0: không ước.
+ *   node so_don.js soat  --bieu <xlsx> [--sheet "Tháng 12"] [--hom-nay YYYY-MM-DD]
+ *        Lỗi ghi biểu của một sheet tháng: ngày gõ sai, ngày ngược thứ tự, thiếu loại, đơn vị, văn bản giao, đã/chưa
+ *        giải quyết mâu thuẫn, dòng lặp, khiếu nại/tố cáo chưa có ở sheet KNTC. Chỉ nêu, cán bộ sửa trong Excel.
  *   node so_don.js dem   --bieu <xlsx> --tu YYYY-MM-DD --den YYYY-MM-DD
  *        Đơn có ngày nhận trong kỳ (gộp các sheet tháng, bỏ trùng vì đơn chưa xong được chép sang tháng sau).
  *   node so_don.js trung --bieu <xlsx> (--ten "<họ tên>" [--dia-chi "<địa chỉ>"] | --don <don.json>)
@@ -15,6 +20,10 @@
  *        Thêm đơn đã chốt (da_chot) vào dòng trống đầu tiên của phần "đơn phát sinh" ở sheet tháng.
  *        Trước khi ghi: từ chối nếu Excel đang mở file, chép bản sao "<tên> (sao lưu <giờ>).xlsx" cạnh file.
  *        Không chèn dòng: hết dòng trống đã định dạng thì dừng, bảo cán bộ chèn thêm trong Excel.
+ *   node so_don.js cap-nhat --bieu <xlsx> --dong <số> --ten "<họ tên ở dòng đó>" [--sheet "Tháng 12"]
+ *        [--vb-giao "<số>/UBND-VP"] [--ngay-vb dd/mm/yyyy] [--han dd/mm/yyyy] [--ket-qua "<chữ>"] [--xong]
+ *        Ghi văn bản giao, hạn, kết quả vào dòng đã có. Ô có sẵn chữ thì viết THÊM một dòng (giao lại, gia hạn), không
+ *        xoá chữ cũ. --xong: đã giải quyết = 1, chưa = 0 (cần có kết quả). Sai tên so với dòng thì từ chối. Sao lưu như `them`.
  *   node so_don.js cau-hinh --goc <gốc> [--bieu <xlsx> [--xac-nhan]]
  *        Nhớ giữa các phiên, trong "<gốc>/Tiếp dân/cau_hinh.json": đường dẫn biểu, và (--xac-nhan, chỉ chạy sau
  *        khi cán bộ nói số đếm đúng) số đơn từng sheet lúc xác nhận. Không --bieu: chỉ đọc. Đổi biểu thì xoá xác nhận cũ.
@@ -55,6 +64,7 @@ function cacNgay(v) {
   }
   return ra;
 }
+const congNgay = (a, n) => iso(new Date(Date.parse(a) + n * 86400000));
 const ddmmyyyy = (s) => { const [y, m, d] = s.split('-'); return `${d}/${m}/${y}`; };
 const cachNgay = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
 const homNay = () => iso(new Date(Date.now() - new Date().getTimezoneOffset() * 60000));
@@ -177,7 +187,7 @@ function cacDon(sheet, ss) {
       sheet: sheet.ten, dong: rn, stt: g('stt') ?? null, ten: sach(g('ten') ?? ''), dia_chi: sach(g('dia_chi') ?? ''),
       noi_dung: noiDung, loai: loai !== undefined ? chuanLoai(loai) : nhom, linh_vuc: sach(g('linh_vuc') ?? ''),
       nguon: sach(g('nguon') ?? ''), don_vi: sach(g('don_vi') ?? ''), vb_giao: sach(g('vb_giao') ?? ''),
-      ngay_vb_giao: cacNgay(g('ngay_vb_giao'))[0] || null, ngay_nhan: ngayNhan[0] || null, ngay_nhan_goc: sach(g('ngay_nhan') ?? ''),
+      ngay_vb_giao: cacNgay(g('ngay_vb_giao'))[0] || null, ngay_vb_giao_goc: sach(g('ngay_vb_giao') ?? ''), ngay_nhan: ngayNhan[0] || null, ngay_nhan_goc: sach(g('ngay_nhan') ?? ''),
       han: han[han.length - 1] || null, han_goc: sach(g('han') ?? ''), ket_qua: sach(g('ket_qua') ?? g('ket_luan') ?? ''),
       da_xong: chua >= 1 ? false : xong >= 1 ? true : chua === 0 && xong !== 0 ? true : null,
       phat_sinh: phatSinh,
@@ -233,34 +243,87 @@ function doc(file) {
   }));
 }
 
-function loc(file, { sheet, homNay: hn = homNay(), sap = 7, donVi } = {}) {
+function loc(file, { sheet, homNay: hn = homNay(), sap = 7, uoc = 30, donVi } = {}) {
   const s = sheetThang(docBieu(file).sheets, sheet);
   const ra = { sheet: s.sheet.ten, hom_nay: hn, sap_han_trong: sap, theo_don_vi: {} };
   const nhomDV = {};
   for (const d of s.don) {
     if (d.da_xong === true) continue;
     if (donVi && !khoaDonVi(d.don_vi).includes(khoaDonVi(donVi))) continue;
-    const con = d.han ? cachNgay(hn, d.han) : null;
+    const laUoc = !d.han && !!d.ngay_nhan && uoc > 0;
+    const han = laUoc ? congNgay(d.ngay_nhan, uoc) : d.han;
+    const con = han ? cachNgay(hn, han) : null;
     const nhom = con === null ? 'khong_ro_han' : con < 0 ? 'qua_han' : con <= sap ? 'sap_han' : 'con_han';
     const k = khoaDonVi(d.don_vi) || '(chưa giao)';
     const dv = (nhomDV[k] ||= (ra.theo_don_vi[d.don_vi || '(chưa giao)'] = { qua_han: [], sap_han: [], con_han: [], khong_ro_han: [] }));
-    dv[nhom].push({ dong: d.dong, ten: d.ten, loai: d.loai, vb_giao: d.vb_giao, han: d.han, con_ngay: con, ngay_nhan: d.ngay_nhan });
+    dv[nhom].push({ dong: d.dong, ten: d.ten, loai: d.loai, vb_giao: d.vb_giao, han, uoc: laUoc, con_ngay: con, ngay_nhan: d.ngay_nhan });
   }
+  for (const v of Object.values(ra.theo_don_vi)) for (const k of ['qua_han', 'sap_han', 'con_han']) v[k].sort((a, b) => a.con_ngay - b.con_ngay);
   ra.tong = Object.fromEntries(['qua_han', 'sap_han', 'con_han', 'khong_ro_han'].map((k) =>
     [k, Object.values(ra.theo_don_vi).reduce((n, v) => n + v[k].length, 0)]));
+  ra.tong.qua_han_theo_uoc = Object.values(ra.theo_don_vi).reduce((n, v) => n + v.qua_han.filter((d) => d.uoc).length, 0);
+  if (uoc > 0) ra.ghi_chu = `"uoc": true = ô hạn trống, tạm tính ngày nhận + ${uoc} ngày để đôn đốc; không phải thời hạn theo luật.`;
   return ra;
+}
+
+/** Lỗi ghi biểu ở một sheet tháng: [{ dong, stt, ten, loi: [...] }]. */
+function soat(file, { sheet, homNay: hn = homNay() } = {}) {
+  const { sheets } = docBieu(file);
+  const s = sheetThang(sheets, sheet);
+  const nam = +hn.slice(0, 4);
+  const kntc = sheets.filter((x) => x.kntc).flatMap((x) => x.don.map((d) => chuThuong(d.ten)));
+  const daGap = new Map(), ra = [];
+  const xetNgay = (nhan, goc, loi) => {
+    if (!goc) return;
+    const doc = cacNgay(goc);
+    // Mảnh giống ngày ("12/12026", "2/026") mà không đọc thành ngày được.
+    const manh = goc.replace(/(?<!\d)\d{1,2}\s*\/\s*\d{1,2}\s*\/\s*\d{4}(?!\d)/g, ' ').match(/\d+\s*\/\s*\d+(\s*\/\s*\d+)?/g) || [];
+    if (manh.length) loi.push(`${nhan}: "${manh.join('", "')}" không đọc được thành ngày`);
+    for (const n of doc) if (+n.slice(0, 4) < nam - 2 || +n.slice(0, 4) > nam + 1) loi.push(`${nhan}: năm ${n.slice(0, 4)} bất thường`);
+  };
+  for (const d of s.don) {
+    const loi = [];
+    xetNgay('ngày nhận', d.ngay_nhan_goc, loi);
+    xetNgay('ngày văn bản giao', d.ngay_vb_giao_goc, loi);
+    xetNgay('hạn', d.han_goc, loi);
+    if (!d.ngay_nhan_goc) loi.push('thiếu ngày nhận');
+    if (d.ngay_nhan && d.ngay_nhan > hn) loi.push(`ngày nhận ${ddmmyyyy(d.ngay_nhan)} sau hôm nay`);
+    if (d.ngay_nhan && d.ngay_vb_giao && d.ngay_vb_giao < d.ngay_nhan) loi.push('ngày văn bản giao trước ngày nhận đơn');
+    if (d.ngay_vb_giao && d.han && d.han < d.ngay_vb_giao) loi.push('hạn trước ngày văn bản giao');
+    if (!d.loai) loi.push('thiếu loại đơn');
+    else if (!['KN', 'TC', 'KNPA'].includes(d.loai)) loi.push(`loại đơn "${d.loai}" không phải KN, TC, KNPA`);
+    if (/buu dien|truc tiep/.test(boDau(d.linh_vuc))) loi.push(`lĩnh vực ghi "${d.linh_vuc}" (là nguồn đơn)`);
+    if (d.da_xong === null) loi.push('cột đã/chưa giải quyết để trống hoặc mâu thuẫn');
+    if (d.da_xong === true && !d.ket_qua) loi.push('đã giải quyết nhưng chưa ghi kết quả');
+    if (d.da_xong === false) {
+      if (!d.don_vi) loi.push('chưa ghi đơn vị được giao');
+      const tuoi = d.ngay_nhan ? cachNgay(d.ngay_nhan, hn) : null;
+      if (!d.vb_giao && (tuoi === null || tuoi > 7)) loi.push(`chưa có văn bản giao${tuoi === null ? '' : ` sau ${tuoi} ngày`}`);
+    }
+    if (['KN', 'TC'].includes(d.loai) && kntc.length && !kntc.includes(chuThuong(d.ten))) loi.push(`đơn ${d.loai} chưa thấy ở sheet KNTC`);
+    const k = khoaDon(d);
+    if (daGap.has(k)) loi.push(`lặp dòng ${daGap.get(k)}`); else daGap.set(k, d.dong);
+    if (loi.length) ra.push({ dong: d.dong, stt: d.stt, ten: d.ten, loi });
+  }
+  return { sheet: s.sheet.ten, so_don: s.don.length, so_dong_co_loi: ra.length, loi: ra };
 }
 
 function dem(file, { tu, den }) {
   if (!/^\d{4}-\d\d-\d\d$/.test(tu || '') || !/^\d{4}-\d\d-\d\d$/.test(den || '')) dung('Cần --tu và --den dạng YYYY-MM-DD');
-  const tat = gopDon(docBieu(file).sheets);
+  const { sheets } = docBieu(file);
+  const tat = gopDon(sheets);
+  // Cán bộ thường lấy số "đơn phát sinh" của sheet tháng để báo cáo; lệch với đếm theo ngày nhận thì nêu ra.
+  const sThang = sheets.find((s) => laSheetThang(s) && s.thang === +den.slice(5, 7));
+  const ps = sThang && sThang.don.filter((d) => d.phat_sinh).length;
   const trong = tat.filter((d) => d.ngay_nhan && d.ngay_nhan >= tu && d.ngay_nhan <= den);
   return {
-    ky: { tu, den }, tong_don_nhan: trong.length, theo_loai: dem1(trong, 'loai'), theo_linh_vuc: dem1(trong, 'linh_vuc'),
+    ky: { tu, den }, tong_don_nhan: trong.length,
+    phat_sinh_o_sheet: sThang ? { sheet: sThang.sheet.ten, so_don: ps, lech: trong.length - ps } : null,
+    theo_loai: dem1(trong, 'loai'), theo_linh_vuc: dem1(trong, 'linh_vuc'),
     theo_nguon: dem1(trong, 'nguon'), theo_don_vi: demDonVi(trong),
     khong_thuoc_tham_quyen_uoc: trong.filter((d) => /khong thuoc tham quyen|chuyen don/.test(boDau(`${d.ket_qua} ${d.don_vi}`))).length,
     khong_ro_ngay_nhan: tat.filter((d) => !d.ngay_nhan).length,
-    // shortcut: lượt tiếp, số người được tiếp nằm ở sheet "Tổng hợp đơn" — đọc khi làm bao-cao-tcd.
+    // Lượt tiếp, số người được tiếp: sổ tiếp dân (tiep_dan.js dem) hoặc sheet "Tổng hợp đơn".
     chua_dem: ['lượt tiếp, số người được tiếp', 'đủ / không đủ điều kiện xử lý', 'thuộc thẩm quyền (cột ước chỉ dò chữ "không thuộc thẩm quyền", "chuyển đơn")'],
   };
 }
@@ -310,6 +373,81 @@ function dangMo(file) {
   try { fs.closeSync(fs.openSync(file, 'r+')); return false; } catch (e) { if (['EBUSY', 'EPERM', 'EACCES'].includes(e.code)) return true; throw e; }
 }
 
+/** Ghi sheet đã sửa: sao lưu, ghi file tạm, đọc lại (kiem + số đơn mọi sheet), rồi mới thay file. Trả về đường dẫn bản sao. */
+function ghiLai(file, b, sheets, s, { xmlMoi, wbMoi = b.wb, bayGio, them: soThem = 0, kiem }) {
+  const mocGio = iso(bayGio).replace(/-/g, '') + '-' + bayGio.toTimeString().slice(0, 8).replace(/:/g, '');
+  const saoLuu = path.join(path.dirname(file), `${path.basename(file, '.xlsx')} (sao lưu ${mocGio}).xlsx`);
+  if (!fs.existsSync(saoLuu)) fs.copyFileSync(file, saoLuu); // hai lần ghi trong một giây: giữ bản sao trước cùng
+  const tam = `${file}.dang-ghi`;
+  try {
+    L.ghiZip(tam, b.cacMuc, { [s.sheet.muc]: xmlMoi, 'xl/workbook.xml': wbMoi });
+    const lai = docBieu(tam).sheets;
+    const sMoi = lai.find((x) => x.sheet.ten === s.sheet.ten);
+    if (!sMoi || sMoi.don.length !== s.don.length + soThem || !kiem(sMoi)) throw new Error('đọc lại không thấy nội dung vừa ghi');
+    for (const x of sheets) if (x !== s && lai.find((y) => y.sheet.ten === x.sheet.ten)?.don.length !== x.don.length) throw new Error(`sheet "${x.sheet.ten}" bị đổi`);
+    fs.renameSync(tam, file);
+  } catch (e) {
+    if (fs.existsSync(tam)) fs.unlinkSync(tam);
+    dung(`Không ghi được (${e.message}). Biểu giữ nguyên; bản sao: ${saoLuu}`);
+  }
+  return saoLuu;
+}
+const tinhLai = (wb) => wb.replace(/<calcPr\b(?![^>]*fullCalcOnLoad)([^>]*?)\/>/, '<calcPr$1 fullCalcOnLoad="1"/>');
+
+/** Ghi văn bản giao, hạn, kết quả, đã xong vào một dòng có sẵn. */
+function capNhat(file, { sheet: tenSheet, dong: r, ten, vbGiao, ngayVb, han, ketQua, xong = false, bayGio = new Date() } = {}) {
+  if (!r || !sach(ten)) dung('Cần --dong và --ten (họ tên ở dòng đó, để chắc đúng dòng).');
+  if (dangMo(file)) dung('Excel đang mở biểu theo dõi — đóng file rồi chạy lại.');
+  const { b, sheets } = docBieu(file);
+  const s = sheetThang(sheets, tenSheet);
+  const d = s.don.find((x) => x.dong === r) || dung(`Sheet "${s.sheet.ten}" dòng ${r} không phải dòng đơn.`);
+  if (chuThuong(d.ten) !== chuThuong(ten)) dung(`Dòng ${r} là "${d.ten}", không phải "${sach(ten)}". Tìm lại dòng bằng lệnh trung.`);
+  if (xong && !sach(ketQua) && !d.ket_qua) dung('--xong cần kết quả giải quyết (--ket-qua), ví dụ số văn bản trả lời công dân.');
+  const ngay = (v, nhan) => { const n = cacNgay(v); if (n.length !== 1) dung(`${nhan} "${v}" không đọc được, dùng dd/mm/yyyy.`); return ddmmyyyy(n[0]); };
+  const moi = {};
+  if (sach(vbGiao)) moi.vb_giao = sach(vbGiao);
+  if (ngayVb) moi.ngay_vb_giao = ngay(ngayVb, 'Ngày văn bản');
+  if (han) moi.han = ngay(han, 'Hạn');
+  if (sach(ketQua)) moi.ket_qua = sach(ketQua);
+  if (!Object.keys(moi).length && !xong) dung('Chưa có gì để ghi: --vb-giao, --ngay-vb, --han, --ket-qua hoặc --xong.');
+  if (xong) Object.assign(moi, { da_xong: 1, chua_xong: 0 });
+  const cotKq = s.cot.ket_qua ?? s.cot.ket_luan;
+  const o = docO(s.sheet, b.ss).get(r);
+  let dongXml = (s.sheet.xml.match(new RegExp(`<row\\b[^>]*?\\br="${r}"[^>]*?>[\\s\\S]*?</row>`)) || [])[0];
+  const dongCu = dongXml, bo = [];
+  for (const [ma, v] of Object.entries(moi)) {
+    const c = ma === 'ket_qua' ? cotKq : s.cot[ma];
+    if (c === undefined) { bo.push(ma); continue; }
+    const ref = `${chuCot(c)}${r}`;
+    for (const m of s.sheet.xml.matchAll(/<mergeCell\b[^>]*?ref="([A-Z]+)(\d+):([A-Z]+)(\d+)"/g)) {
+      if (soCot(m[1]) <= c && c <= soCot(m[3]) && +m[2] <= r && r <= +m[4] && +m[4] > +m[2]) dung(`Ô ${ref} gộp chung nhiều dòng (${m[1]}${m[2]}:${m[3]}${m[4]}) — ghi ô này trong Excel, hoặc bỏ gộp rồi chạy lại.`);
+    }
+    let gt = v;
+    if (typeof v === 'string') {
+      const cu = o.get(c);
+      // Ngày kiểu số của Excel: đổi ra chữ trước khi viết thêm.
+      const chuCu = typeof cu === 'number' && ma !== 'vb_giao' && cacNgay(cu).length ? ddmmyyyy(cacNgay(cu)[0]) : String(cu ?? '').trim();
+      if (chuCu.split('\n').some((x) => sach(x) === v)) continue;
+      gt = chuCu ? `${chuCu}\n${v}` : v;
+    }
+    const re = new RegExp(`<c\\b([^>]*?)\\br="${ref}"([^>]*?)(?:/>|>([\\s\\S]*?)</c>)`);
+    const cu = dongXml.match(re);
+    if (cu && /<f[\s>]/.test(cu[3] || '')) dung(`Ô ${ref} đang là công thức — ghi trong Excel.`);
+    const kieu = cu && ((cu[1] + cu[2]).match(/\bs="(\d+)"/) || [])[1];
+    if (cu) dongXml = dongXml.replace(re, () => oMoi(ref, kieu, gt));
+    else {
+      const sau = [...dongXml.matchAll(/<c\b[^>]*?\br="([A-Z]+)\d+"/g)].find((m) => soCot(m[1]) > c);
+      const cho = sau ? sau.index : dongXml.lastIndexOf('</row>');
+      dongXml = dongXml.slice(0, cho) + oMoi(ref, undefined, gt) + dongXml.slice(cho);
+    }
+  }
+  if (dongXml === dongCu) return { sheet: s.sheet.ten, dong: r, khong_doi: true, khong_co_cot: bo };
+  const khop = (x) => (!moi.vb_giao || x.vb_giao.includes(moi.vb_giao)) && (!moi.han || bo.includes('han') || x.han === cacNgay(moi.han)[0]) && (!xong || x.da_xong === true);
+  const saoLuu = ghiLai(file, b, sheets, s, { xmlMoi: s.sheet.xml.replace(dongCu, () => dongXml), wbMoi: tinhLai(b.wb), bayGio,
+    kiem: (sMoi) => { const x = sMoi.don.find((y) => y.dong === r); return x && x.ten === d.ten && khop(x); } });
+  return { sheet: s.sheet.ten, dong: r, da_ghi: Object.fromEntries(Object.entries(moi).filter(([k]) => !bo.includes(k))), khong_co_cot: bo, sao_luu: saoLuu };
+}
+
 function them(file, { don: fileDon, sheet: tenSheet, vanThem = false, bayGio = new Date(), nhanLinhVuc } = {}) {
   const don = JSON.parse(fs.readFileSync(fileDon, 'utf8'));
   if (!don.da_chot) dung('don.json chưa có da_chot (cán bộ chốt phân loại) — không ghi vào biểu.');
@@ -351,29 +489,12 @@ function them(file, { don: fileDon, sheet: tenSheet, vanThem = false, bayGio = n
   let xmlMoi = xml.replace(reDong, dongMoi);
   // Bộ lọc và vùng _FilterDatabase phải phủ dòng mới.
   xmlMoi = xmlMoi.replace(/(<autoFilter\b[^>]*?ref="[A-Z]+\d+:[A-Z]+)(\d+)"/, (m, a, n) => (+n < r ? `${a}${r}"` : m));
-  const wbMoi = b.wb
+  // Tổng cộng (SUM) là công thức: bảo Excel tính lại khi mở.
+  const wbMoi = tinhLai(b.wb)
     .replace(new RegExp(`(<definedName\\b[^>]*?name="_xlnm\\._FilterDatabase"[^>]*?localSheetId="${s.sheet.chiSo}"[^>]*>[^<]*?\\$?)(\\d+)(</definedName>)`),
-      (m, a, n, c) => (+n < r ? `${a}${r}${c}` : m))
-    // Tổng cộng (SUM) là công thức: bảo Excel tính lại khi mở.
-    .replace(/<calcPr\b(?![^>]*fullCalcOnLoad)([^>]*?)\/>/, '<calcPr$1 fullCalcOnLoad="1"/>');
+      (m, a, n, c) => (+n < r ? `${a}${r}${c}` : m));
 
-  const mocGio = iso(bayGio).replace(/-/g, '') + '-' + bayGio.toTimeString().slice(0, 8).replace(/:/g, '');
-  const saoLuu = path.join(path.dirname(file), `${path.basename(file, '.xlsx')} (sao lưu ${mocGio}).xlsx`);
-  fs.copyFileSync(file, saoLuu, fs.constants.COPYFILE_EXCL);
-  const tam = `${file}.dang-ghi`;
-  try {
-    L.ghiZip(tam, b.cacMuc, { [s.sheet.muc]: xmlMoi, 'xl/workbook.xml': wbMoi });
-    // Tự soát: đọc lại, dòng mới phải đúng đơn này, số đơn các sheet khác không đổi.
-    const kiem = docBieu(tam).sheets;
-    const sMoi = kiem.find((x) => x.sheet.ten === s.sheet.ten);
-    const dMoi = sMoi && sMoi.don.find((d) => d.dong === r);
-    if (!dMoi || dMoi.ten !== gt.ten || sMoi.don.length !== s.don.length + 1) throw new Error('đọc lại không thấy dòng vừa ghi');
-    for (const x of sheets) if (x !== s && kiem.find((y) => y.sheet.ten === x.sheet.ten)?.don.length !== x.don.length) throw new Error(`sheet "${x.sheet.ten}" bị đổi`);
-    fs.renameSync(tam, file);
-  } catch (e) {
-    if (fs.existsSync(tam)) fs.unlinkSync(tam);
-    dung(`Không ghi được (${e.message}). Biểu giữ nguyên; bản sao: ${saoLuu}`);
-  }
+  const saoLuu = ghiLai(file, b, sheets, s, { xmlMoi, wbMoi, bayGio, them: 1, kiem: (sMoi) => sMoi.don.find((d) => d.dong === r)?.ten === gt.ten });
   return { sheet: s.sheet.ten, dong: r, stt, sao_luu: saoLuu, canh_bao: canhBaoTong(xmlMoi, s, r) };
 }
 
@@ -419,7 +540,9 @@ if (require.main === module) {
         fs.writeFileSync(t.ra, JSON.stringify(tat, null, 2) + '\n');
       }
       in_(doc(t.bieu));
-    } else if (lenh === 'loc') in_(loc(t.bieu, { sheet: t.sheet, homNay: t.hom_nay, sap: t.sap ? +t.sap : 7, donVi: t.don_vi }));
+    } else if (lenh === 'loc') in_(loc(t.bieu, { sheet: t.sheet, homNay: t.hom_nay, sap: t.sap ? +t.sap : 7, uoc: t.uoc === undefined ? 30 : +t.uoc, donVi: t.don_vi }));
+    else if (lenh === 'soat') in_(soat(t.bieu, { sheet: t.sheet, homNay: t.hom_nay }));
+    else if (lenh === 'cap-nhat') in_(capNhat(t.bieu, { sheet: t.sheet, dong: +t.dong, ten: t.ten, vbGiao: t.vb_giao, ngayVb: t.ngay_vb, han: t.han, ketQua: t.ket_qua, xong: !!t.xong }));
     else if (lenh === 'dem') in_(dem(t.bieu, { tu: t.tu, den: t.den }));
     else if (lenh === 'trung') {
       const d = t.don ? JSON.parse(fs.readFileSync(t.don, 'utf8')) : null;
@@ -427,7 +550,7 @@ if (require.main === module) {
     } else if (lenh === 'them') {
       if (!t.don) dung('Cần --don "<don.json>"');
       in_(them(t.bieu, { don: t.don, sheet: t.sheet, vanThem: !!t.van_them }));
-    } else dung('Lệnh: doc | loc | dem | trung | them | cau-hinh (xem đầu file)');
+    } else dung('Lệnh: doc | loc | soat | dem | trung | them | cap-nhat | cau-hinh (xem đầu file)');
   } catch (e) {
     if (e instanceof LoiDung) { console.error(e.message); process.exit(2); }
     throw e;
@@ -451,4 +574,4 @@ function cauHinh(goc, { bieu, xacNhan = false } = {}) {
   return { file: f, ...ch, bieu_con: !!ch.bieu && fs.existsSync(ch.bieu) };
 }
 
-module.exports = { cauHinh, cacNgay, docBieu, doc, loc, dem, trung, them, giaTriDong, dangMo };
+module.exports = { cauHinh, cacNgay, docBieu, doc, loc, soat, dem, trung, them, capNhat, giaTriDong, dangMo, sheetThang, laSheetThang, khoaDonVi, gopDon, congNgay, cachNgay, ddmmyyyy, homNay, moBieu, docO, soCot, chuCot, oMoi, boDau, thamSo, LoiDung };

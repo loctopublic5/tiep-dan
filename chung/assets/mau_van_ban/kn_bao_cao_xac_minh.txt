@@ -1,0 +1,24 @@
+nhom: Khiếu nại (kntc-thu-tuc)
+ten: Báo cáo kết quả xác minh nội dung khiếu nại (Mẫu 13, NĐ 124/2020)
+khi_dung: Tổ xác minh báo cáo Chủ tịch UBND xã. Máy chỉ dựng khung, phần kết luận do Tổ viết.
+loai_don: khieu_nai
+don_vi_lap: TỔ XÁC MINH
+loai: bao_cao
+co_ngay: co
+tieu_de: Kết quả xác minh nội dung khiếu nại
+kinh_gui: Chủ tịch UBND xã Quốc Oai
+can_cu: luat_khieu_nai, nd_124_2020
+ky_hai_ben: NGƯỜI LẬP BÁO CÁO;(Ký, ghi rõ họ tên) | TỔ TRƯỞNG TỔ XÁC MINH;(Ký, ghi rõ họ tên);{{to_truong|họ tên Tổ trưởng}}
+---
+Thực hiện Quyết định số {{so_qd_xac_minh|số}} ngày {{ngay_qd_xac_minh|ngày}} của Chủ tịch UBND xã Quốc Oai về việc xác minh nội dung khiếu nại;
+Từ ngày {{tu_ngay|ngày bắt đầu}} đến ngày {{den_ngay|ngày kết thúc}}, Tổ xác minh đã tiến hành xác minh nội dung khiếu nại của ông (bà) {{ho_ten|họ tên người khiếu nại}} đối với {{doi_tuong_khieu_nai|quyết định hành chính, hành vi hành chính bị khiếu nại}}.
+Căn cứ vào thông tin, tài liệu, bằng chứng thu thập được trong quá trình xác minh, kết quả làm việc với các cơ quan, tổ chức, đơn vị, cá nhân có liên quan, Tổ xác minh báo cáo kết quả như sau:
+# 1. Yêu cầu của người khiếu nại, căn cứ để khiếu nại và kết quả giải quyết khiếu nại trước đó (nếu có)
+{{yeu_cau|yêu cầu và căn cứ khiếu nại}}
+# 2. Tóm tắt nội dung được giao xác minh và kết quả xác minh đối với từng nội dung
+{{#ket_qua_tung_noi_dung|từng nội dung: kết quả xác minh, tài liệu chứng minh}}2.{{stt}}. {{.}}
+# 3. Kết luận nội dung khiếu nại được giao xác minh là đúng toàn bộ, sai toàn bộ hoặc đúng một phần
+{{ket_luan|Tổ xác minh kết luận, dẫn căn cứ pháp luật}}
+# 4. Kiến nghị về việc giải quyết khiếu nại
+{{kien_nghi|Tổ xác minh kiến nghị}}
+Trên đây là báo cáo kết quả xác minh nội dung khiếu nại, kính trình Chủ tịch UBND xã xem xét, cho ý kiến chỉ đạo./.

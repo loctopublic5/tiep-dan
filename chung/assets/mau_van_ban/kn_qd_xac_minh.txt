@@ -1,0 +1,26 @@
+nhom: Khiếu nại (kntc-thu-tuc)
+ten: Quyết định xác minh nội dung khiếu nại (Mẫu 05, NĐ 124/2020)
+khi_dung: Sau khi thụ lý, giao Tổ xác minh.
+loai_don: khieu_nai
+loai: quyet_dinh
+so: /QĐ-UBND
+tieu_de: Về việc xác minh nội dung khiếu nại
+ky: CT
+can_cu: luat_khieu_nai, nd_124_2020, nd_155_2026
+noi_nhan: - Như Điều 3;
+- Lưu: VT, hồ sơ.
+---
+^ CHỦ TỊCH ỦY BAN NHÂN DÂN XÃ QUỐC OAI
+Căn cứ {{@luat_cqdp}};
+Căn cứ {{@luat_kn}};
+Căn cứ {{@nd_kn}};
+[[Căn cứ {{can_cu_khac}};]]
+Theo đề nghị của {{nguoi_de_nghi|đơn vị đề nghị}}.
+^ QUYẾT ĐỊNH:
+**Điều 1.** Tiến hành xác minh nội dung khiếu nại của ông (bà) {{ho_ten|họ tên người khiếu nại}}, địa chỉ: {{dia_chi|địa chỉ}}, về việc: {{tom_tat|nội dung được giao xác minh}}
+Thời gian xác minh là {{so_ngay|số}} ngày, kể từ ngày ký Quyết định này.
+**Điều 2.** Thành lập Tổ xác minh gồm:
+{{#thanh_vien|họ tên, chức vụ, vai trò từng thành viên}}{{stt}}. Ông (bà) {{ho_ten_tv}}, chức vụ: {{chuc_vu}} - {{vai_tro}}.
+Tổ xác minh có nhiệm vụ xác minh làm rõ nội dung khiếu nại được nêu tại Điều 1 Quyết định này.
+Tổ trưởng, thành viên Tổ xác minh thực hiện quyền, nghĩa vụ của người có trách nhiệm xác minh theo quy định của Luật Khiếu nại và quy định pháp luật có liên quan.
+**Điều 3.** Chánh Văn phòng HĐND và UBND xã[[; {{don_vi_thi_hanh}}]]; những người có tên tại Điều 2 và cơ quan, tổ chức, đơn vị, cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./.

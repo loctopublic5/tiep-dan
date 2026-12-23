@@ -1,0 +1,26 @@
+nhom: Tố cáo (kntc-thu-tuc)
+ten: Kết luận nội dung tố cáo (Mẫu 12, NĐ 31/2019)
+khi_dung: Kết thúc giải quyết. Máy chỉ dựng khung; mọi nhận định, kết luận do Chủ tịch UBND xã quyết định.
+loai_don: to_cao
+loai: ket_luan
+so: /KL-UBND
+tieu_de_rieng: co
+tieu_de: KẾT LUẬN NỘI DUNG TỐ CÁO // Đối với {{nguoi_bi_to_cao|họ tên, chức vụ, chức danh người bị tố cáo}}
+ky: CT
+can_cu: luat_to_cao, nd_31_2019, nd_156_2026
+luu_y: Gửi và công khai kết luận theo thời hạn ở thoi_han.json (han_kntc.js). Bản gửi người bị tố cáo phải lược bỏ thông tin có hại cho người tố cáo.
+noi_nhan: - Chủ tịch UBND Thành phố (để b/c);
+- Thanh tra Thành phố;
+- {{noi_nhan_khac|người bị tố cáo; đơn vị quản lý người bị tố cáo; cơ quan liên quan}};
+- Lưu: VT, hồ sơ.
+---
+Ngày {{ngay_thu_ly|ngày thụ lý}}, Chủ tịch UBND xã Quốc Oai đã ban hành Quyết định số {{so_qd_thu_ly|số}} thụ lý tố cáo đối với {{nguoi_bi_to_cao|họ tên, chức vụ, chức danh người bị tố cáo}}.
+Căn cứ nội dung tố cáo, giải trình của người bị tố cáo, kết quả xác minh nội dung tố cáo, các tài liệu, chứng cứ có liên quan và đối chiếu với các quy định của pháp luật, Chủ tịch UBND xã Quốc Oai kết luận nội dung tố cáo như sau:
+# 1. Kết quả xác minh nội dung tố cáo
+{{#ket_qua_tung_noi_dung|từng nội dung tố cáo: giải trình, kết quả xác minh}}1.{{stt}}. {{.}}
+# 2. Căn cứ pháp luật để xác định có hay không có hành vi vi phạm pháp luật
+{{can_cu_phap_luat|điều khoản áp dụng}}
+# 3. Kết luận
+{{ket_luan|người giải quyết tố cáo kết luận từng nội dung}}
+# 4. Các biện pháp xử lý theo thẩm quyền cần thực hiện và kiến nghị
+{{bien_phap|biện pháp xử lý, kiến nghị}}

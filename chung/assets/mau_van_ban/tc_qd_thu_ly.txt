@@ -1,0 +1,23 @@
+nhom: Tố cáo (kntc-thu-tuc)
+ten: Quyết định thụ lý tố cáo (Mẫu 04, NĐ 31/2019)
+khi_dung: Đủ điều kiện thụ lý theo Điều 29 Luật Tố cáo. Không ghi tên người tố cáo.
+loai_don: to_cao
+loai: quyet_dinh
+so: /QĐ-UBND
+tieu_de: Thụ lý tố cáo
+ky: CT
+can_cu: luat_to_cao, nd_31_2019, nd_156_2026
+noi_nhan: - Như Điều 2;
+- Lưu: VT, hồ sơ.
+---
+^ CHỦ TỊCH ỦY BAN NHÂN DÂN XÃ QUỐC OAI
+Căn cứ {{@luat_cqdp}};
+Căn cứ Điều 29 {{@luat_tc}};
+Căn cứ Điều 9 {{@nd_tc}};
+[[Căn cứ {{can_cu_khac}};]]
+Xét đề nghị của {{nguoi_de_nghi|người đề nghị thụ lý}}.
+^ QUYẾT ĐỊNH:
+**Điều 1.** Thụ lý tố cáo đối với: {{nguoi_bi_to_cao|họ tên, chức vụ, chức danh, địa chỉ người bị tố cáo}}[[, theo đơn tố cáo ngày {{ngay_don}}]].
+Nội dung tố cáo được thụ lý: {{noi_dung_thu_ly|từng nội dung được thụ lý}}
+Thời hạn giải quyết tố cáo là {{thoi_han_giai_quyet|số}} ngày, kể từ ngày thụ lý tố cáo.
+**Điều 2.** Chánh Văn phòng HĐND và UBND xã; {{nguoi_thi_hanh|người bị tố cáo, đơn vị}} và cơ quan, tổ chức, đơn vị, cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./.

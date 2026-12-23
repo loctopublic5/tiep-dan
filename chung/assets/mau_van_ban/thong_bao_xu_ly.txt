@@ -1,0 +1,19 @@
+nhom: Xử lý đơn (giao-don)
+ten: Thông báo kết quả xử lý đơn cho công dân (Điều 28 Luật Tiếp công dân)
+khi_dung: Trong 10 ngày làm việc kể từ ngày tiếp nhận nội dung; gồm cả báo cho người tố cáo biết đơn đã được chuyển.
+loai: thong_bao
+so: /TB-UBND
+tieu_de: Kết quả xử lý đơn của công dân
+kinh_gui: Ông (bà) {{ho_ten|họ tên công dân}}
+gui_nguoi_to_cao: co
+ky: TL_CVP
+can_cu: luat_tiep_cong_dan
+luu_y: Đơn tố cáo thì gửi riêng cho người tố cáo, không gửi bản này cho đơn vị hay người khác.
+noi_nhan: - Như trên;
+- Lưu: VT, Bộ phận tiếp công dân.
+---
+Ngày {{ngay_nhan|ngày nhận đơn}}, UBND xã Quốc Oai nhận được đơn {{loai_don|loại đơn}} của ông (bà) {{ho_ten|họ tên công dân}}, địa chỉ: {{dia_chi|địa chỉ}}, về việc: {{tom_tat|tóm tắt nội dung}}
+Căn cứ Điều 28 {{@ngan_tcd}}, UBND xã Quốc Oai thông báo kết quả xử lý đơn như sau:
+{{ket_qua_xu_ly|một trong bốn kết quả ở khoản 1 Điều 28: đã thụ lý; cần kéo dài để xác minh thêm; từ chối thụ lý và lý do; đã chuyển đến cơ quan nào}}
+[[Ông (bà) liên hệ {{lien_he}} để biết thêm thông tin.]]
+Vậy thông báo để ông (bà) {{ho_ten|họ tên công dân}} được biết./.

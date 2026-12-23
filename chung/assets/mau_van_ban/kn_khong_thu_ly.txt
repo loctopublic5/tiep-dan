@@ -1,0 +1,20 @@
+nhom: Khiếu nại (kntc-thu-tuc)
+ten: Thông báo không thụ lý giải quyết khiếu nại (Mẫu 04, NĐ 155/2026)
+khi_dung: Khiếu nại thuộc một trường hợp ở Điều 11 Luật Khiếu nại.
+loai_don: khieu_nai
+loai: thong_bao
+so: /TB-UBND
+tieu_de: Về việc không thụ lý giải quyết khiếu nại
+kinh_gui: Ông (bà) {{ho_ten|họ tên người khiếu nại}}
+ky: CT
+can_cu: luat_khieu_nai, nd_124_2020, nd_155_2026
+noi_nhan: - Như trên;
+- {{noi_nhan_khac|cơ quan, cá nhân theo khoản 2 Điều 16 NĐ 124/2020 (đã sửa)}};
+- Lưu: VT, hồ sơ.
+---
+Ngày {{ngay_nhan|ngày nhận đơn}}, UBND xã Quốc Oai đã nhận được đơn khiếu nại của ông (bà) {{ho_ten|họ tên người khiếu nại}}.
+Địa chỉ: {{dia_chi|địa chỉ}}.
+Số căn cước/giấy tờ tùy thân: {{cccd|số giấy tờ}}[[, ngày cấp: {{ngay_cap}}]][[, nơi cấp: {{noi_cap}}]].
+Khiếu nại về việc: {{tom_tat|tóm tắt nội dung khiếu nại}}
+Sau khi xem xét nội dung đơn khiếu nại, căn cứ {{khoan_dieu_11|khoản nào}} Điều 11 của {{@ngan_kn}}, UBND xã Quốc Oai nhận thấy đơn khiếu nại của ông (bà) {{ho_ten|họ tên người khiếu nại}} không đủ điều kiện để thụ lý giải quyết vì: {{ly_do|lý do cụ thể}}
+Vậy thông báo để ông (bà) {{ho_ten|họ tên người khiếu nại}} được biết./.

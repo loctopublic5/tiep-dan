@@ -1,0 +1,64 @@
+nhom: Báo cáo (bao-cao-tcd, bao-cao-pctn)
+ten: Báo cáo công tác tiếp công dân, xử lý đơn, giải quyết khiếu nại, tố cáo (Mẫu số 02, TT 06/2025/TT-TTCP)
+khi_dung: Báo cáo tháng theo yêu cầu của Thành phố; quý I, 6 tháng, 9 tháng, năm theo Thông tư. Số liệu lấy bằng bao_cao.js loi-van.
+loai: bao_cao
+so: /BC-UBND
+tieu_de: Kết quả công tác tiếp công dân, xử lý đơn, // giải quyết khiếu nại, tố cáo {{ten_ky|kỳ báo cáo}}
+ky: TM_PCT
+can_cu: tt_06_2025_ttcp
+luu_y: Quý II, III, IV chỉ gửi biểu, không cần lời văn (TT 06/2025, Điều 4). Xã gửi UBND Thành phố chậm nhất ngày 17 của tháng cuối kỳ (Điều 7).
+noi_nhan: {{@noi_nhan_bc}}
+---
+[[Thực hiện {{van_ban_yeu_cau}}, ]]UBND xã Quốc Oai báo cáo kết quả công tác tiếp công dân, xử lý đơn, giải quyết khiếu nại, tố cáo {{ten_ky|kỳ báo cáo}} (từ ngày {{tu_ngay}} đến ngày {{den_ngay}}) như sau:
+# I. TÌNH HÌNH KHIẾU NẠI, TỐ CÁO
+# 1. Tình hình khiếu nại, tố cáo
+a) Khiếu nại: Số đơn khiếu nại thuộc thẩm quyền tiếp nhận trong kỳ là {{kn_don}} đơn[[, {{ss_kn}}]]. {{noi_dung_kn|nội dung khiếu nại chủ yếu, tính chất, mức độ}}
+b) Tố cáo: Số đơn tố cáo thuộc thẩm quyền tiếp nhận trong kỳ là {{tc_don}} đơn[[, {{ss_tc}}]]. {{noi_dung_tc|nội dung tố cáo chủ yếu, tính chất, mức độ (không nêu tên người tố cáo)}}
+# 2. Nguyên nhân
+- Nguyên nhân khách quan: {{nguyen_nhan_kq|nguyên nhân khách quan}}
+- Nguyên nhân chủ quan: {{nguyen_nhan_cq|nguyên nhân chủ quan}}
+# II. KẾT QUẢ CÔNG TÁC TIẾP CÔNG DÂN, XỬ LÝ ĐƠN, GIẢI QUYẾT KHIẾU NẠI, TỐ CÁO
+# 1. Kết quả tiếp công dân
+Tổng số lượt tiếp công dân là {{luot}} lượt[[, {{ss_luot}}]]; số người được tiếp: {{nguoi}} công dân; số vụ việc: {{vu}} vụ; đoàn đông người: {{doan}} đoàn. Trong đó:
+- Tiếp công dân thường xuyên: {{tx_luot}} lượt, {{tx_nguoi}} công dân, {{tx_vu}} vụ việc.
+- Chủ tịch UBND xã trực tiếp tiếp công dân: {{ct_ngay}} ngày với {{ct_luot}} lượt, {{ct_nguoi}} công dân, {{ct_vu}} vụ việc.
+- Ủy quyền tiếp công dân: {{uq_ngay}} ngày với {{uq_luot}} lượt, {{uq_nguoi}} công dân, {{uq_vu}} vụ việc.
+(Chi tiết theo Biểu số 01/TCD)
+# 2. Kết quả tiếp nhận, phân loại, xử lý đơn
+a) Tổng số đơn phải xử lý: {{don_tong}} đơn (kỳ trước chuyển sang {{don_truoc}} đơn, tiếp nhận trong kỳ {{don_moi}} đơn[[, {{ss_don}}]]). Số đơn đã xử lý: {{don_da_xl}} đơn; số đơn đủ điều kiện xử lý: {{don_du_dk}} đơn.
+b) Đơn thuộc thẩm quyền: {{don_tq}} đơn, {{vu_tq}} vụ việc, gồm:
+- Khiếu nại: {{kn_don}} đơn (lần đầu {{kn_lan1}} đơn, lần hai {{kn_lan2}} đơn). Theo lĩnh vực: đất đai {{kn_dat}} đơn, chế độ, chính sách {{kn_cs}} đơn, lĩnh vực khác {{kn_khac}} đơn.
+- Tố cáo: {{tc_don}} đơn (lần đầu {{tc_lan1}} đơn, tố cáo tiếp {{tc_tiep}} đơn).
+- Kiến nghị, phản ánh: {{pa_don}} đơn. Theo lĩnh vực: chế độ, chính sách {{pa_cs}} đơn, đất đai {{pa_dat}} đơn, lĩnh vực khác {{pa_khac}} đơn. Số kiến nghị, phản ánh phải giải quyết trong kỳ: {{pa_phai}}; đã giải quyết {{pa_da}}; đang giải quyết {{pa_dang}}.
+c) Đơn không thuộc thẩm quyền: {{ngoai_tq}} đơn; đã hướng dẫn {{huong_dan}} đơn, chuyển cơ quan có thẩm quyền {{chuyen}} đơn.
+(Chi tiết theo Biểu số 02/XLD)
+# 3. Kết quả giải quyết khiếu nại, tố cáo thuộc thẩm quyền
+a) Giải quyết khiếu nại: Tổng số đơn phải giải quyết: {{gkn_phai}} đơn (kỳ trước chuyển sang {{gkn_truoc}}, phát sinh trong kỳ {{gkn_moi}}), {{gkn_vu}} vụ việc. Đang xem xét điều kiện thụ lý: {{gkn_xem}} vụ; đã thụ lý: {{gkn_tl}} vụ; không thụ lý: {{gkn_ktl}} vụ; rút đơn, đình chỉ: {{gkn_rut}} vụ. Số quyết định giải quyết ban hành trong kỳ: {{gkn_qd}}.
+(Chi tiết theo Biểu số 03/GQKN)
+b) Giải quyết tố cáo: Tổng số đơn phải giải quyết: {{gtc_phai}} đơn (kỳ trước chuyển sang {{gtc_truoc}}, phát sinh trong kỳ {{gtc_moi}}), {{gtc_vu}} vụ việc. Đang xem xét điều kiện thụ lý: {{gtc_xem}} vụ; đã thụ lý: {{gtc_tl}} vụ; không thụ lý: {{gtc_ktl}} vụ; rút đơn, đình chỉ: {{gtc_rut}} vụ. Số kết luận nội dung tố cáo ban hành trong kỳ: {{gtc_kl}}.
+(Chi tiết theo Biểu số 04/GQTC)
+# 4. Kết quả thi hành quyết định giải quyết khiếu nại, kết luận nội dung tố cáo
+- Quyết định giải quyết khiếu nại phải thi hành: {{qd_phai}}; đã thi hành xong {{qd_xong}}; đang thực hiện {{qd_con}}.
+- Kết luận nội dung tố cáo phải thực hiện: {{kl_phai}}; đã thực hiện xong {{kl_xong}}; đang thực hiện {{kl_con}}.
+(Chi tiết theo Biểu số 05/KQTH)
+# 5. Kết quả bảo vệ người tố cáo
+{{bao_ve_nguoi_to_cao|việc giữ bí mật danh tính, yêu cầu bảo vệ (nếu có)}}
+# 6. Kết quả quản lý nhà nước về tiếp công dân, xử lý đơn, giải quyết khiếu nại, tố cáo
+a) Công tác lãnh đạo, chỉ đạo: {{chi_dao|văn bản chỉ đạo đã ban hành: số, ngày, nội dung}}
+b) Ban hành văn bản, tuyên truyền, tập huấn: ban hành mới {{vb_moi}} văn bản; tổ chức {{lop}} lớp với {{nguoi_hoc}} người tham gia.[[ {{tuyen_truyen}}]]
+c) Thanh tra, kiểm tra trách nhiệm: {{thanh_tra_trach_nhiem|số cuộc, đơn vị; không có thì ghi rõ không phát sinh}}
+(Chi tiết theo Biểu số 06/QLKNTC)
+# III. NHẬN XÉT, ĐÁNH GIÁ
+# 1. Ưu điểm
+{{#uu_diem|ưu điểm}}- {{.}}
+# 2. Tồn tại, hạn chế
+{{#ton_tai|tồn tại, hạn chế (đơn quá hạn: lấy số từ so_don.js loc)}}- {{.}}
+# 3. Nguyên nhân
+{{#nguyen_nhan_ton_tai|nguyên nhân của tồn tại, hạn chế}}- {{.}}
+# IV. DỰ BÁO TÌNH HÌNH KHIẾU NẠI, TỐ CÁO
+{{du_bao|dự báo số lượng, lĩnh vực, địa bàn dễ phát sinh khiếu nại, tố cáo trong kỳ tới}}
+# V. PHƯƠNG HƯỚNG, NHIỆM VỤ KỲ TIẾP THEO
+{{#nhiem_vu|nhiệm vụ trọng tâm}}- {{.}}
+# VI. KIẾN NGHỊ, ĐỀ XUẤT
+{{kien_nghi|kiến nghị, đề xuất; không có thì ghi không}}
+Trên đây là báo cáo của UBND xã Quốc Oai về kết quả công tác tiếp công dân, xử lý đơn, giải quyết khiếu nại, tố cáo {{ten_ky|kỳ báo cáo}}. UBND xã Quốc Oai trân trọng báo cáo./.

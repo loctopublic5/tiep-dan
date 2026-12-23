@@ -1,0 +1,21 @@
+nhom: Tố cáo (kntc-thu-tuc)
+ten: Báo cáo kết quả xác minh nội dung tố cáo (Mẫu 10, NĐ 31/2019)
+khi_dung: Tổ xác minh báo cáo Chủ tịch UBND xã. Máy chỉ dựng khung.
+loai_don: to_cao
+don_vi_lap: TỔ XÁC MINH NỘI DUNG TỐ CÁO
+loai: bao_cao
+tieu_de: Kết quả xác minh nội dung tố cáo
+kinh_gui: Chủ tịch UBND xã Quốc Oai
+can_cu: luat_to_cao, nd_31_2019
+ky_hai_ben: NGƯỜI LẬP BÁO CÁO;(Ký, ghi rõ họ tên) | TỔ TRƯỞNG TỔ XÁC MINH;(Ký, ghi rõ họ tên, ký từng trang);{{to_truong|họ tên Tổ trưởng}}
+---
+Thực hiện Quyết định số {{so_qd_to_xac_minh|số, ngày}} của Chủ tịch UBND xã Quốc Oai về việc thành lập Tổ xác minh nội dung tố cáo;
+Từ ngày {{tu_ngay|ngày bắt đầu}} đến ngày {{den_ngay|ngày kết thúc}}, Tổ xác minh đã tiến hành xác minh nội dung tố cáo đối với: {{nguoi_bi_to_cao|họ tên, chức vụ, chức danh, địa chỉ người bị tố cáo}}. Nội dung tố cáo: {{noi_dung_thu_ly|tóm tắt nội dung được thụ lý}}
+Tổ xác minh báo cáo kết quả xác minh nội dung tố cáo như sau:
+# 1. Kết quả xác minh
+{{#ket_qua_tung_noi_dung|từng nội dung tố cáo: giải trình của người bị tố cáo, kết quả xác minh, tài liệu}}1.{{stt}}. {{.}}
+# 2. Nhận xét, đánh giá
+{{nhan_xet|Tổ xác minh nhận xét từng nội dung: căn cứ pháp luật, đúng, đúng một phần hay sai}}
+# 3. Kiến nghị
+{{kien_nghi|Tổ xác minh kiến nghị xử lý}}
+Trên đây là báo cáo kết quả xác minh nội dung tố cáo, đề nghị Chủ tịch UBND xã xem xét, chỉ đạo./.

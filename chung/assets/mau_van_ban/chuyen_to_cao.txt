@@ -1,0 +1,18 @@
+nhom: Xử lý đơn (giao-don)
+ten: Phiếu chuyển đơn tố cáo (Mẫu 03, TT 05/2021)
+khi_dung: Tố cáo không thuộc thẩm quyền của Chủ tịch UBND xã; hạn 05 ngày làm việc (Điều 24 khoản 2 Luật Tố cáo).
+loai_don: to_cao
+loai: phieu
+so: /{{ky_hieu_don_vi}}
+tieu_de_rieng: co
+tieu_de: PHIẾU CHUYỂN ĐƠN TỐ CÁO
+kinh_gui: {{noi_den|chức danh người đứng đầu cơ quan có thẩm quyền giải quyết tố cáo}}
+ky: PCT
+can_cu: luat_to_cao, nd_31_2019, nd_156_2026, tt_05_2021
+luu_y: Phải đồng thời thông báo cho người tố cáo (mẫu thong_bao_xu_ly), gửi riêng, không ghi vào nơi nhận của phiếu này.
+noi_nhan: - Như trên;
+- Chủ tịch UBND xã (để b/c);
+- Lưu: VT, Bộ phận tiếp công dân.
+---
+Ngày {{ngay_nhan|ngày nhận đơn}}, UBND xã Quốc Oai nhận được đơn tố cáo[[ ghi ngày {{ngay_don}}]] của công dân về việc: {{tom_tat|tóm tắt nội dung tố cáo}}
+Căn cứ quy định của {{@ngan_tc}}, {{@nd_tc}}, {{@tt_xld}}, UBND xã Quốc Oai chuyển đơn của công dân đến {{noi_den|chức danh người đứng đầu cơ quan có thẩm quyền giải quyết tố cáo}} để xem xét, giải quyết theo quy định của pháp luật và thông báo kết quả đến UBND xã Quốc Oai./.

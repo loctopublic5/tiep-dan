@@ -1,0 +1,20 @@
+nhom: Khiếu nại (kntc-thu-tuc)
+ten: Biên bản làm việc xác minh nội dung khiếu nại (Mẫu 06, NĐ 124/2020)
+khi_dung: Tổ xác minh làm việc với người khiếu nại, người bị khiếu nại, cơ quan liên quan.
+loai_don: khieu_nai
+loai: bien_ban
+tieu_de_rieng: co
+tieu_de: BIÊN BẢN LÀM VIỆC // Về xác minh nội dung khiếu nại
+can_cu: luat_khieu_nai, nd_124_2020
+ky_hai_ben: NGƯỜI LÀM VIỆC VỚI NGƯỜI XÁC MINH;(Ký, ghi rõ họ tên hoặc điểm chỉ) | NGƯỜI XÁC MINH;(Ký, ghi rõ họ tên)
+---
+Vào hồi {{gio|giờ, phút}} ngày {{ngay_lam_viec|ngày làm việc}}, tại {{dia_diem|địa điểm}}.
+Chúng tôi gồm:
+1. Người được giao nhiệm vụ xác minh: {{nguoi_xac_minh|họ tên, chức danh}}.
+2. Người làm việc với người được giao nhiệm vụ xác minh: {{nguoi_lam_viec|họ tên, địa chỉ, tư cách}}.
+3. Nội dung làm việc: {{noi_dung|các nội dung cụ thể}}
+4. Kết quả làm việc: {{ket_qua|nội dung đã thống nhất, còn khác nhau, đề xuất của các bên}}
+5. Những nội dung khác có liên quan: {{noi_dung_khac|không có thì ghi "Không"}}
+Buổi làm việc kết thúc vào hồi {{gio_ket_thuc|giờ, phút, ngày}}.
+Biên bản này đã được đọc cho những người làm việc cùng nghe, mọi người nhất trí với nội dung biên bản và xác nhận dưới đây.
+Biên bản được lập thành {{so_ban|số bản}} bản, mỗi bên giữ 01 bản./.

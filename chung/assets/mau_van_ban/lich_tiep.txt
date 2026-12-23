@@ -1,0 +1,23 @@
+nhom: Tiếp công dân (tiep-cong-dan)
+ten: Thông báo lịch tiếp công dân định kỳ của Chủ tịch UBND xã
+khi_dung: Đầu tháng, quý hoặc năm; niêm yết tại trụ sở. Bảng ngày lấy từ tiep_dan.js lich.
+loai: thong_bao
+so: /TB-UBND
+tieu_de: Lịch tiếp công dân định kỳ của Chủ tịch UBND xã {{ky_lich|tháng, quý hoặc năm}}
+ky: TL_CVP
+can_cu: luat_tiep_cong_dan, nd_154_2026
+noi_nhan: - Thường trực Đảng ủy, HĐND xã (để b/c);
+- Chủ tịch, các PCT UBND xã;
+- Các phòng, ban, đơn vị thuộc UBND xã;
+- Trung tâm Dịch vụ tổng hợp (để thông tin);
+- Niêm yết tại Trụ sở tiếp công dân;
+- Lưu: VT.
+---
+Căn cứ {{@luat_tcd}}; {{@nd_tcd}};
+[[Căn cứ {{quy_che}};]]
+UBND xã Quốc Oai thông báo lịch tiếp công dân định kỳ của Chủ tịch UBND xã {{ky_lich|tháng, quý hoặc năm}} như sau:
+{{bang:lich|bảng lịch: ngày, thứ, người tiếp}}
+**Thời gian:** {{gio_tiep|giờ buổi sáng, buổi chiều}}.
+**Địa điểm:** {{dia_diem|địa điểm tiếp công dân}}.
+Việc tiếp công dân thường xuyên do Tổ tiếp công dân thực hiện vào các ngày làm việc trong tuần tại địa điểm nêu trên. Trường hợp Chủ tịch UBND xã có công việc đột xuất, UBND xã sẽ thông báo thay đổi lịch.
+UBND xã Quốc Oai thông báo để các cơ quan, đơn vị và công dân biết, thực hiện./.

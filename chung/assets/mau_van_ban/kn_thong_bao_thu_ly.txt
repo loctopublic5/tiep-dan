@@ -1,0 +1,20 @@
+nhom: Khiếu nại (kntc-thu-tuc)
+ten: Thông báo thụ lý giải quyết khiếu nại (Mẫu 03, NĐ 155/2026)
+khi_dung: Trong thời hạn thụ lý, sau khi Chủ tịch duyệt thụ lý.
+loai_don: khieu_nai
+loai: thong_bao
+so: /TB-UBND
+tieu_de: Về việc thụ lý giải quyết khiếu nại lần đầu
+kinh_gui: Ông (bà) {{ho_ten|họ tên người khiếu nại}}
+ky: CT
+can_cu: luat_khieu_nai, nd_124_2020, nd_155_2026
+noi_nhan: - Như trên;
+- {{noi_nhan_khac|cơ quan, cá nhân theo khoản 2 Điều 16 NĐ 124/2020 (đã sửa)}};
+- Lưu: VT, hồ sơ.
+---
+Ngày {{ngay_nhan|ngày nhận đơn}}, UBND xã Quốc Oai đã nhận được đơn khiếu nại của ông (bà) {{ho_ten|họ tên người khiếu nại}}.
+Địa chỉ: {{dia_chi|địa chỉ}}.
+Số căn cước/giấy tờ tùy thân: {{cccd|số giấy tờ}}[[, ngày cấp: {{ngay_cap}}]][[, nơi cấp: {{noi_cap}}]].
+Khiếu nại về việc: {{tom_tat|tóm tắt nội dung khiếu nại}}
+Sau khi xem xét nội dung đơn khiếu nại của ông (bà) {{ho_ten|họ tên người khiếu nại}}, căn cứ quy định của pháp luật về khiếu nại, UBND xã Quốc Oai nhận thấy đơn khiếu nại của ông (bà) {{ho_ten|họ tên người khiếu nại}} đủ điều kiện thụ lý.
+Vậy thông báo để ông (bà) {{ho_ten|họ tên người khiếu nại}} được biết./.

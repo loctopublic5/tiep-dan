@@ -1,0 +1,34 @@
+nhom: Kế hoạch năm (ke-hoach-nam)
+ten: Kế hoạch thực hiện các kết luận, quyết định đã có hiệu lực pháp luật
+khi_dung: Cuối tháng 12 cho năm sau; kèm biểu từng kết luận, quyết định còn phải thực hiện.
+loai: ke_hoach
+so: /KH-UBND
+tieu_de: Thực hiện các kết luận, kiến nghị của cấp có thẩm quyền // có hiệu lực pháp luật trên địa bàn xã Quốc Oai năm {{nam|năm kế hoạch}}
+ky: TM_CT
+can_cu: luat_khieu_nai, luat_to_cao, nd_124_2020, nd_31_2019
+noi_nhan: - Thường trực Đảng ủy, HĐND xã (để b/c);
+- Chủ tịch, các PCT UBND xã;
+- Các phòng, ban, đơn vị thuộc UBND xã;
+- Bộ phận tiếp công dân;
+- Lưu: VT.
+---
+[[Thực hiện {{van_ban_chi_dao}};]]
+Để tăng cường kỷ luật, kỷ cương, nâng cao hiệu lực, hiệu quả quản lý nhà nước, hạn chế khiếu nại đông người, vượt cấp, kéo dài, UBND xã Quốc Oai xây dựng kế hoạch thực hiện các kết luận, kiến nghị sau thanh tra, thông báo kết luận kiểm tra, giám sát, quyết định giải quyết khiếu nại, kết luận nội dung tố cáo đã có hiệu lực pháp luật trên địa bàn xã năm {{nam|năm kế hoạch}} như sau:
+# I. MỤC ĐÍCH, YÊU CẦU
+- Thực hiện nghiêm các kết luận, kiến nghị sau thanh tra, kiểm tra, giám sát, quyết định giải quyết khiếu nại, kết luận nội dung tố cáo đã có hiệu lực pháp luật, đúng trình tự, quy định.
+- Các đơn vị, cá nhân được giao nhiệm vụ tổ chức thực hiện đúng nội dung, đúng thời gian; xác định rõ người chịu trách nhiệm và thời hạn hoàn thành từng nội dung.
+# II. NỘI DUNG THỰC HIỆN
+Tổng số kết luận, quyết định phải tổ chức thực hiện năm {{nam|năm kế hoạch}}: {{tong_ket_luan|số kết luận}} kết luận, {{tong_quyet_dinh|số quyết định}} quyết định, cụ thể:
+{{#theo_loai|từng loại: số lượng, cấp ban hành (kết luận thanh tra, quyết định giải quyết khiếu nại, kết luận tố cáo)}}- {{.}}
+Nội dung còn phải thực hiện, đơn vị chịu trách nhiệm và thời gian hoàn thành:
+{{bang:bang_ket_luan|bảng: STT, tên kết luận, nội dung còn phải thực hiện, đơn vị tham mưu, thời gian hoàn thành}}
+# III. TỔ CHỨC THỰC HIỆN
+# 1. Các phòng, ban, đơn vị thuộc UBND xã
+- Phân công cụ thể lãnh đạo, công chức, viên chức thực hiện từng nội dung được giao; rà soát, xử lý dứt điểm nội dung còn tồn đọng; vượt thẩm quyền thì báo cáo UBND xã.
+- Trước ngày {{ngay_bao_cao|ngày báo cáo hằng tháng}} hằng tháng báo cáo tiến độ về UBND xã (qua Bộ phận tiếp công dân thuộc Văn phòng HĐND và UBND xã).
+# 2. Văn phòng HĐND và UBND xã
+- Theo dõi, đôn đốc, hằng tháng tổng hợp, báo cáo UBND xã, Chủ tịch UBND xã tiến độ thực hiện Kế hoạch.
+- Đề xuất UBND xã kiểm điểm, phê bình đơn vị chậm trễ hoặc không chấp hành.
+# 3. {{phong_danh_gia|đơn vị tham mưu đánh giá, xếp loại (năm 2026 giao Phòng Văn hóa - Xã hội)}}
+- Phối hợp với Văn phòng HĐND và UBND xã đưa kết quả thực hiện kết luận, quyết định vào đánh giá mức độ hoàn thành nhiệm vụ hằng tháng của đơn vị; tham mưu UBND xã xử lý trách nhiệm theo quy định.
+Trên đây là Kế hoạch thực hiện các kết luận, quyết định đã có hiệu lực pháp luật trên địa bàn xã Quốc Oai năm {{nam|năm kế hoạch}}. Trong quá trình thực hiện, có khó khăn, vướng mắc, các đơn vị kịp thời báo cáo bằng văn bản để UBND xã xem xét, chỉ đạo./.

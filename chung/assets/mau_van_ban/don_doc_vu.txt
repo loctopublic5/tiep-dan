@@ -1,0 +1,16 @@
+nhom: Đôn đốc (don-doc)
+ten: Công văn đôn đốc giải quyết một vụ việc
+khi_dung: Một đơn đã giao, đến hoặc quá hạn chưa có kết quả.
+loai: cong_van
+so: /{{ky_hieu_don_vi}}
+vv: V/v đôn đốc tham mưu giải quyết đơn của công dân
+kinh_gui: {{don_vi|đơn vị được giao}}
+ky: TL_CVP
+noi_nhan: - Như trên;
+{{@noi_nhan_giao}}
+- Lưu: VT.
+---
+Ngày {{ngay_nhan|ngày nhận đơn}}, UBND xã nhận được đơn {{loai_don|loại đơn}}[[ của ông (bà) {{ho_ten}}]][[, địa chỉ: {{dia_chi}}]][[ (nguồn đơn: {{nguon}})]]. Đơn có nội dung: {{tom_tat|tóm tắt nội dung đơn}}
+UBND xã đã có văn bản số {{vb_giao|số văn bản giao}} ngày {{ngay_vb_giao|ngày văn bản giao}} giao {{don_vi|đơn vị được giao}} kiểm tra, tham mưu UBND xã giải quyết[[, thời gian hoàn thành {{han}}]]. Tuy nhiên đến nay, UBND xã chưa nhận được báo cáo kết quả xác minh, giải quyết đơn của {{don_vi|đơn vị được giao}}.
+Để có kết quả trả lời công dân theo quy định, UBND xã yêu cầu {{don_vi|đơn vị được giao}} khẩn trương kiểm tra, xác minh, tham mưu UBND xã giải quyết, trả lời công dân; báo cáo kết quả về UBND xã (qua Bộ phận tiếp công dân thuộc Văn phòng HĐND và UBND xã) **trước ngày {{han_moi|hạn mới}}**. Trường hợp khó khăn, vướng mắc phải báo cáo rõ lý do, đề xuất thời gian hoàn thành.
+Yêu cầu {{don_vi|đơn vị được giao}} nghiêm túc thực hiện./.

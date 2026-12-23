@@ -1,0 +1,20 @@
+nhom: Tố cáo (kntc-thu-tuc)
+ten: Biên bản làm việc của Tổ xác minh tố cáo (Mẫu 08, NĐ 31/2019)
+khi_dung: Tổ xác minh làm việc với người bị tố cáo, cơ quan liên quan, người tố cáo.
+loai_don: to_cao
+don_vi_lap: TỔ XÁC MINH NỘI DUNG TỐ CÁO
+loai: bien_ban
+co_ngay: co
+tieu_de: {{ten_bien_ban|làm việc với ai, về việc gì}}
+can_cu: luat_to_cao, nd_31_2019
+luu_y: Làm việc với người tố cáo thì không giao biên bản đó cho người bị tố cáo hay đơn vị của họ.
+ky_hai_ben: NHỮNG NGƯỜI CÙNG LÀM VIỆC;(Ký, ghi rõ họ tên hoặc điểm chỉ) | ĐẠI DIỆN TỔ XÁC MINH;(Từng thành viên ký, ghi rõ họ tên)
+---
+Vào hồi {{gio|giờ, phút}} ngày {{ngay_lam_viec|ngày làm việc}}, tại {{dia_diem|địa điểm}}.
+Tổ xác minh nội dung tố cáo được thành lập theo Quyết định số {{so_qd_to_xac_minh|số, ngày}} của Chủ tịch UBND xã Quốc Oai, gồm:
+{{#thanh_vien|họ tên, chức vụ từng thành viên có mặt}}{{stt}}. Ông (bà) {{ho_ten_tv}}, chức vụ: {{chuc_vu}}.
+Tiến hành làm việc với: {{nguoi_lam_viec|họ tên, chức danh, địa chỉ}}.
+Nội dung làm việc: {{noi_dung|nội dung làm việc, ý kiến của những người cùng làm việc, của thành viên Tổ xác minh}}
+Buổi làm việc kết thúc hồi {{gio_ket_thuc|giờ, phút}} cùng ngày.
+Biên bản này đã được đọc cho những người cùng làm việc nghe và xác nhận dưới đây[[ ({{khong_ky}})]].
+Biên bản được lập thành {{so_ban|số bản}} bản và giao cho {{giao_cho|ai giữ}}./.

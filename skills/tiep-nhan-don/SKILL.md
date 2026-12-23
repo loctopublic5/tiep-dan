@@ -17,7 +17,8 @@ Kết quả của skill: một `don.json` trong thư mục đơn và một dòng
   `node <plugin>/chung/scripts/so_don.js cau-hinh --goc "<gốc>"`. Có `bieu` và `bieu_con: true` thì dùng, không
   hỏi lại. Không có hoặc `bieu_con: false` (file đã chuyển chỗ) thì hỏi một câu.
 - **Biểu chưa có `xac_nhan`** (lần đầu, hoặc vừa đổi biểu): chạy `so_don.js doc` trên **bản sao** của biểu, đưa
-  cán bộ xem số đơn từng sheet và hỏi có khớp không. Cán bộ nói đúng thì ghi nhớ:
+  cán bộ xem số đơn từng sheet và hỏi có khớp không. Chạy thêm `so_don.js soat` và nêu lỗi ghi biểu có sẵn (ngày gõ
+  sai, dòng lặp, thiếu đơn vị): các lỗi này làm sai số quá hạn và số báo cáo, cán bộ sửa trong Excel. Cán bộ nói đúng thì ghi nhớ:
   `so_don.js cau-hinh --goc "<gốc>" --bieu "<biểu>" --xac-nhan`. Chưa xác nhận thì dừng ở bước 5 (phiếu đề
   xuất), không ghi biểu. Đã có `xac_nhan` thì bỏ qua bước này.
 - Chưa rõ xã cho phép đưa đơn có thông tin cá nhân, đơn tố cáo cho máy đọc hay chưa (câu hỏi 11 ở `THIET_KE.md`)
@@ -105,7 +106,7 @@ node <plugin>/chung/scripts/so_don.js them --bieu "<biểu>" --don "<thư mục 
 
 `so_don.js` tự từ chối và in lý do khi: chưa chốt; loại đơn sai mã; Excel đang mở biểu (bảo cán bộ đóng); đã
 có đơn cùng người cùng ngày nhận (hỏi cán bộ, đúng là đơn khác thì chạy lại với `--van-them`); ngày nhận không
-thuộc tháng của sheet mới nhất (bảo cán bộ tạo sheet tháng mới trong Excel, hoặc chỉ `--sheet`); hết dòng trống
+thuộc tháng của sheet mới nhất (đầu tháng: mở sheet mới bằng `sang_thang.js`, xem skill `don-doc` mục 4; hoặc chỉ `--sheet`); hết dòng trống
 đã định dạng (bảo cán bộ chèn thêm dòng trong Excel). Không tìm cách lách các lần từ chối này.
 
 Chạy xong ghi vào `don.json`: `"bieu": { "sheet": …, "dong": …, "stt": … }`. Có `canh_bao` (dòng mới nằm ngoài
@@ -115,7 +116,7 @@ công thức tổng) thì chuyển nguyên văn cho cán bộ.
 
 Theo QUY_TAC: thư mục đơn; sheet, dòng, số thứ tự đã ghi và file sao lưu; mục còn «Cần xem»; căn cứ chưa
 kiểm tra. Việc tiếp theo: văn bản giao, chuyển đơn, hướng dẫn (skill `giao-don`); khiếu nại, tố cáo đủ điều kiện
-thụ lý (skill `kntc-thu-tuc`). Hai skill đó chưa làm xong thì nói vậy, không tự soạn.
+thụ lý (skill `kntc-thu-tuc`). Có văn bản giao đã ký thì `giao-don` ghi số, ngày, hạn vào biểu bằng `so_don.js cap-nhat`.
 
 ## `don.json` mẫu (dữ liệu giả)
 

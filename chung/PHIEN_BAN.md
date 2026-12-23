@@ -34,7 +34,7 @@ noi_vu-tu_phap; `test/khung.test.js` của repo này có một bài chạy `khoi
 
 | File | Sửa gì, ngày | Đưa ngược về noi_vu-tu_phap? |
 |---|---|---|
-| `scripts/phieu.js` | Xuất thêm `doan`, `ghiWord` cho `phieu_don.js` dùng (16/12/2026). Không đổi hành vi | Không cần |
+| `scripts/phieu.js` | Xuất thêm `doan`, `ghiWord` cho `phieu_don.js` dùng (16/12/2026), `ghiPhan` cho `bang_xlsx.js` (23/12/2026). Không đổi hành vi | Không cần |
 
 ## Viết mới cho plugin này
 
@@ -42,6 +42,9 @@ noi_vu-tu_phap; `test/khung.test.js` của repo này có một bài chạy `khoi
 `ghep.js`, `kiem_tra_mau.js` đọc đúng tên này), `assets/linh_vuc_don_vi.json`, `assets/khung/thoi_han.json`,
 `QUY_TAC.md`, `skills/*`, `test/khung.test.js`, `scripts/so_don.js` + `test/so_don.test.js` (14/12/2026; lệnh `cau-hinh` 16/12/2026),
 `scripts/phieu_don.js` + `test/phieu_don.test.js` (16/12/2026).
+Bản 0.3.0 (23/12/2026): `scripts/van_ban.js` + `assets/mau_van_ban/`, `sang_thang.js`, `bang_xlsx.js`, `tiep_dan.js`, `han_kntc.js`, `don_doc.js`,
+`bao_cao.js`; `so_don.js` thêm `soat`, `cap-nhat`; `thoi_han.json` thêm 10 bước; `can_cu.json` thêm TT 06/2025, TT 06/2024, TT 01/2024 (hết hiệu lực),
+Luật Tổ chức chính quyền địa phương; `test/van_ban.test.js`, `test/cong_cu.test.js`.
 `assets/tu_khoa_moc.json`: cùng cấu trúc với bản của noi_vu-tu_phap (`loc_trang.js` đọc), từ khoá thay bằng của
 đơn thư, giữ nguyên khối `nguong` (14/12/2026, cho skill `tiep-nhan-don`).
 

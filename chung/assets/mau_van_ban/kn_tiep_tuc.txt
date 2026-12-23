@@ -1,0 +1,23 @@
+nhom: Khiếu nại (kntc-thu-tuc)
+ten: Quyết định tiếp tục giải quyết khiếu nại (Mẫu 14b, NĐ 155/2026)
+khi_dung: Căn cứ tạm đình chỉ không còn.
+loai_don: khieu_nai
+loai: quyet_dinh
+so: /QĐ-UBND
+tieu_de: Về việc tiếp tục giải quyết khiếu nại
+ky: CT
+can_cu: luat_khieu_nai, nd_124_2020, nd_155_2026
+noi_nhan: - Như Điều 3;
+- Lưu: VT, hồ sơ.
+---
+^ CHỦ TỊCH ỦY BAN NHÂN DÂN XÃ QUỐC OAI
+Căn cứ {{@luat_cqdp}};
+Căn cứ {{@luat_kn}};
+Căn cứ {{@nd_kn}};
+Căn cứ Quyết định số {{so_qd_tam_dinh_chi|số, ngày}} của Chủ tịch UBND xã Quốc Oai về việc tạm đình chỉ giải quyết khiếu nại;
+Theo đề nghị của {{nguoi_de_nghi|đơn vị đề nghị}}.
+^ QUYẾT ĐỊNH:
+**Điều 1.** Tiếp tục giải quyết khiếu nại của ông (bà) {{ho_ten|họ tên người khiếu nại}}, địa chỉ: {{dia_chi|địa chỉ}}, về việc: {{tom_tat|tóm tắt nội dung khiếu nại}}
+Lý do: {{ly_do|căn cứ tạm đình chỉ đã hết như thế nào}}
+**Điều 2.** Quyết định này có hiệu lực thi hành kể từ ngày ký.
+**Điều 3.** Chánh Văn phòng HĐND và UBND xã; {{nguoi_thi_hanh|đơn vị, cá nhân có liên quan}} và ông (bà) {{ho_ten|họ tên người khiếu nại}} chịu trách nhiệm thi hành Quyết định này./.

@@ -1,6 +1,6 @@
 {
   "_ghi_chu": "Hạt giống kho luật (kho_luat.js khoi-tao chép sang <gốc>/Kho luật/danh_muc.json — kho mới là bản sống). Mã văn bản trùng noi_vu-tu_phap ở các văn bản chung, để hai plugin dùng chung được một kho. kiem_tra: [{ngay, bac A|B|C, bang, noi_dung, link}]. da_kiem_tra: cán bộ xác nhận. Trích căn cứ chỉ khi có kiem_tra bậc A/B trong 30 ngày; không thì in «CẦN XEM: căn cứ chưa kiểm tra».",
-  "_cap_nhat": "2026-12-22",
+  "_cap_nhat": "2026-12-23",
   "_trang_thai": "Khung GĐ0: danh mục văn bản, chưa có quy định cụ thể. Các văn bản pháp luật trong thư mục tiếp dân đều là bản scan không có chữ: tải bản có chữ (vbpl.vn) để nạp kho.",
   "van_ban": [
     {
@@ -649,6 +649,109 @@
           "link": "https://congbao.chinhphu.vn/van-ban/luat-so-134-2025-qh15-468694.htm"
         }
       ]
+    },
+    {
+      "ma": "tt_06_2025_ttcp",
+      "so_hieu": "06/2025/TT-TTCP",
+      "ten": "Thông tư quy định chế độ thông tin, báo cáo công tác thanh tra, tiếp công dân, giải quyết khiếu nại, tố cáo và phòng, chống tham nhũng, tiêu cực (29/9/2025)",
+      "loai": "Thông tư",
+      "co_quan": "Thanh tra Chính phủ",
+      "hieu_luc_tu": "2025-09-30",
+      "het_hieu_luc": "",
+      "dung_cho": [
+        "bao-cao-tcd",
+        "bao-cao-pctn",
+        "ke-hoach-nam",
+        "tra-cuu-luat"
+      ],
+      "quy_dinh": [],
+      "da_kiem_tra": false,
+      "sua_doi_boi": [],
+      "kiem_tra": [
+        {
+          "ngay": "2026-12-23",
+          "bac": "A",
+          "bang": "web",
+          "noi_dung": "vbpl.vn: còn hiệu lực, hiệu lực từ 30/9/2025; toàn văn 11 điều, thay thế TT 01/2024/TT-TTCP và Điều 6 TT 02/2025/TT-TTCP.",
+          "link": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-06-2025-tt-ttcp-quy-dinh-che-do-thong-tin-bao-cao-cong-tac-thanh-tra-tiep-cong-dan-giai-quyet-khieu-nai-to-cao-va-phong-chong-tham-nhung-tieu-cuc--185156"
+        }
+      ],
+      "_ghi_chu": "Mẫu số 02 (báo cáo tiếp công dân), Mẫu số 03 (phòng, chống tham nhũng). Kỳ số liệu và hạn gửi: Điều 7."
+    },
+    {
+      "ma": "tt_06_2024_ttcp",
+      "so_hieu": "06/2024/TT-TTCP",
+      "ten": "Thông tư quy định việc lập, quản lý hồ sơ thanh tra, hồ sơ giải quyết khiếu nại, hồ sơ giải quyết tố cáo (01/7/2024)",
+      "loai": "Thông tư",
+      "co_quan": "Thanh tra Chính phủ",
+      "hieu_luc_tu": "2024-08-15",
+      "het_hieu_luc": "",
+      "dung_cho": [
+        "kntc-thu-tuc",
+        "ke-hoach-nam"
+      ],
+      "quy_dinh": [],
+      "da_kiem_tra": false,
+      "sua_doi_boi": [],
+      "kiem_tra": [
+        {
+          "ngay": "2026-12-23",
+          "bac": "B",
+          "bang": "lawgical",
+          "noi_dung": "Đúng số, cơ quan, loại; còn hiệu lực, hiệu lực từ 15/8/2024.",
+          "link": "https://lawgical.vn/tra-cuu/van-ban/thong-tu-06-2024-tt-ttcp"
+        }
+      ],
+      "_ghi_chu": "Hồ sơ khiếu nại Điều 11, tố cáo Điều 15, nộp lưu Điều 17. Chưa nạp toàn văn vào kho."
+    },
+    {
+      "ma": "tt_01_2024_ttcp",
+      "so_hieu": "01/2024/TT-TTCP",
+      "ten": "Thông tư quy định chế độ báo cáo công tác thanh tra, tiếp công dân, giải quyết khiếu nại, tố cáo và phòng, chống tham nhũng, tiêu cực (20/01/2024)",
+      "loai": "Thông tư",
+      "co_quan": "Thanh tra Chính phủ",
+      "hieu_luc_tu": "2024-03-05",
+      "het_hieu_luc": "2025-09-30",
+      "dung_cho": [],
+      "quy_dinh": [],
+      "da_kiem_tra": false,
+      "sua_doi_boi": [],
+      "kiem_tra": [
+        {
+          "ngay": "2026-12-23",
+          "bac": "A",
+          "bang": "web",
+          "noi_dung": "Hết hiệu lực toàn bộ, bị TT 06/2025/TT-TTCP thay thế từ 30/9/2025 (điều hiệu lực thi hành của TT 06/2025, vbpl.vn).",
+          "link": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-06-2025-tt-ttcp-quy-dinh-che-do-thong-tin-bao-cao-cong-tac-thanh-tra-tiep-cong-dan-giai-quyet-khieu-nai-to-cao-va-phong-chong-tham-nhung-tieu-cuc--185156"
+        }
+      ],
+      "_ghi_chu": "KHÔNG viện dẫn nữa. Kế hoạch tiếp công dân 2026 của xã còn dẫn; từ 2027 dẫn TT 06/2025."
+    },
+    {
+      "ma": "luat_cqdp",
+      "so_hieu": "72/2025/QH15",
+      "ten": "Luật Tổ chức chính quyền địa phương (16/6/2025)",
+      "loai": "Luật",
+      "co_quan": "Quốc hội",
+      "hieu_luc_tu": "2025-06-16",
+      "het_hieu_luc": "",
+      "dung_cho": [
+        "kntc-thu-tuc",
+        "ke-hoach-nam"
+      ],
+      "quy_dinh": [],
+      "da_kiem_tra": false,
+      "sua_doi_boi": [],
+      "kiem_tra": [
+        {
+          "ngay": "2026-12-23",
+          "bac": "B",
+          "bang": "lawgical",
+          "noi_dung": "Đúng số, cơ quan, loại; ghi \"Hết hiệu lực một phần\" (chưa tra phần nào).",
+          "link": "https://lawgical.vn/tra-cuu/van-ban/luat-72-2025-qh15"
+        }
+      ],
+      "_ghi_chu": "Chỉ dùng ở dòng căn cứ của quyết định. Chưa tra phần nào đã hết hiệu lực."
     }
   ]
 }

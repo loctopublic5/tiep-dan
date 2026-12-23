@@ -2,6 +2,10 @@
 
 Bản nháp 14/12/2026 · khung GĐ0 dựng 14/12/2026 (xem README.md) · tách ra từ `noi_vu-tu_phap`
 
+> **Cập nhật 23/12/2026 (bản 0.3.0):** đủ 9 skill. Khác thiết kế ban đầu: văn bản không điền vào mẫu .docx mà dựng từ mẫu chữ
+> `chung/assets/mau_van_ban/*.txt` bằng `van_ban.js` (cán bộ sửa được, không có dữ liệu thật); thêm `sang_thang.js`, `tiep_dan.js`,
+> `han_kntc.js`, `don_doc.js`, `bao_cao.js`. Phần dưới giữ nguyên để tra lý do. Chưa nghiệm thu theo bảng "Đặc tả ngắn" với văn bản đã ký.
+
 ## Tóm tắt
 
 Plugin `tiep-dan` dành riêng cho cán bộ tiếp công dân của xã Quốc Oai. Việc của người này khác hẳn

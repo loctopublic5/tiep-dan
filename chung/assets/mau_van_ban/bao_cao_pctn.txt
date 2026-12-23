@@ -1,0 +1,73 @@
+nhom: Báo cáo (bao-cao-tcd, bao-cao-pctn)
+ten: Báo cáo công tác phòng, chống tham nhũng, lãng phí, tiêu cực (Mẫu số 03, TT 06/2025/TT-TTCP)
+khi_dung: Quý I, 6 tháng, 9 tháng, năm, hoặc khi Thanh tra Thành phố yêu cầu. Số liệu do các phòng cung cấp.
+loai: bao_cao
+so: /BC-UBND
+tieu_de: Kết quả công tác phòng, chống tham nhũng, lãng phí, tiêu cực // {{ten_ky|kỳ báo cáo}}
+ky: TM_PCT
+can_cu: tt_06_2025_ttcp, luat_pctn_2018, luat_132_2025
+luu_y: Báo cáo quý không phải báo cáo mục II (Mẫu số 03): xóa mục II và đánh lại số. Mục 3g, 6 của mẫu (ngành Thanh tra, hợp tác quốc tế) không áp dụng ở xã nên đã bỏ. Mỗi nhận xét phải có số văn bản, số liệu dẫn chứng và so sánh với kỳ trước.
+noi_nhan: {{@noi_nhan_bc}}
+---
+[[Thực hiện {{van_ban_yeu_cau}}, ]]UBND xã Quốc Oai báo cáo kết quả công tác phòng, chống tham nhũng, lãng phí, tiêu cực {{ten_ky|kỳ báo cáo}} (từ ngày {{tu_ngay|ngày đầu kỳ}} đến ngày {{den_ngay|ngày cuối kỳ}}) như sau:
+# I. KẾT QUẢ CÔNG TÁC PHÒNG, CHỐNG THAM NHŨNG, LÃNG PHÍ, TIÊU CỰC
+# 1. Kết quả công tác lãnh đạo, chỉ đạo, triển khai thực hiện các quy định của pháp luật về phòng, chống tham nhũng, tiêu cực
+~ a) Công tác lãnh đạo, chỉ đạo, ban hành văn bản, hướng dẫn triển khai thực hiện
+{{#van_ban_chi_dao|văn bản, kế hoạch đã ban hành trong kỳ: số, ngày, nội dung}}- {{.}}
+~ b) Triển khai, kiểm tra, đôn đốc thực hiện Chiến lược quốc gia và chương trình công tác của Ban Chỉ đạo Trung ương về phòng, chống tham nhũng, lãng phí, tiêu cực
+{{chien_luoc|kết quả triển khai, kiểm tra, đôn đốc}}
+~ c) Quán triệt, tuyên truyền, phổ biến chủ trương, chính sách, pháp luật
+{{tuyen_truyen|số hội nghị, lớp, người dự, tin bài (khớp mã số 4 trở đi của Biểu 01/PCTN)}}
+~ d) Tổng kết, rà soát quy định pháp luật còn thiếu, sơ hở, dễ bị lợi dụng
+{{ra_soat_quy_dinh|kết quả rà soát, kiến nghị sửa đổi}}
+~ đ) Tổ chức, bộ máy, phân công trách nhiệm
+{{to_chuc_bo_may|đơn vị thường trực tham mưu, phân công trách nhiệm}}
+~ e) Thanh tra, kiểm tra trách nhiệm thực hiện pháp luật về phòng, chống tham nhũng, lãng phí, tiêu cực
+{{thanh_tra_trach_nhiem|số cuộc, kết quả phát hiện, xử lý; không có thì ghi rõ không phát sinh}}
+# 2. Kết quả thực hiện các biện pháp phòng ngừa tham nhũng
+~ a) Công khai, minh bạch về tổ chức và hoạt động
+{{#cong_khai|ngân sách, đầu tư, đất đai, tuyển dụng, thủ tục hành chính (Phòng Kinh tế, Phòng Hạ tầng - NN và MT, Phòng VH-XH, Trung tâm PVHCC)}}- {{.}}
+~ b) Xây dựng và thực hiện định mức, tiêu chuẩn, chế độ
+{{dinh_muc|kết quả thực hiện định mức, tiêu chuẩn, chế độ; vi phạm (nếu có)}}
+~ c) Thực hiện quy tắc ứng xử của người có chức vụ, quyền hạn
+{{quy_tac_ung_xu|kết quả, số người vi phạm (nếu có)}}
+~ d) Chuyển đổi vị trí công tác của người có chức vụ, quyền hạn
+{{chuyen_doi|số người đã chuyển đổi, kế hoạch}}
+~ đ) Cải cách hành chính, ứng dụng khoa học công nghệ trong quản lý và thanh toán không dùng tiền mặt
+{{cai_cach|tỷ lệ hồ sơ trực tuyến, đúng hạn, thanh toán không dùng tiền mặt}}
+~ e) Kiểm soát tài sản, thu nhập của người có chức vụ, quyền hạn
+{{tai_san|số người phải kê khai, đã kê khai, công khai, xác minh}}
+# 3. Kết quả phát hiện, xử lý tham nhũng, lãng phí, tiêu cực
+Tổng số vụ việc, đối tượng được phát hiện trong kỳ; tổng số tiền, tài sản: {{tong_vu_viec|số vụ, số người, số tiền; không có thì ghi rõ không phát sinh}}
+~ a) Qua giám sát, kiểm tra và tự kiểm tra nội bộ
+{{tu_kiem_tra|số cuộc, kết quả}}
+~ b) Qua thanh tra, kiểm toán và kết quả thực hiện kiến nghị
+{{thanh_tra_kiem_toan|kết luận, kiến nghị phải thực hiện, đã thực hiện (lấy từ kế hoạch thực hiện kết luận của năm)}}
+~ c) Qua phản ánh, báo cáo và giải quyết khiếu nại, tố cáo
+{{qua_kntc|số đơn tố cáo tham nhũng, lãng phí, tiêu cực; kết quả (khớp Biểu 02/XLD)}}
+~ d) Qua các hoạt động khác (nếu có)
+{{khac|kết quả qua hoạt động khác; không có thì ghi không phát sinh}}
+~ đ) Điều tra, truy tố, xét xử trong phạm vi theo dõi
+{{dieu_tra|số vụ, số bị can (Công an xã cung cấp); không có thì ghi không phát sinh}}
+~ e) Xử lý, thu hồi tài sản tham nhũng, lãng phí, tiêu cực
+{{thu_hoi|số tiền, tài sản phải thu hồi, đã thu hồi}}
+~ f) Xử lý trách nhiệm của người đứng đầu
+{{nguoi_dung_dau|số người bị xử lý, hình thức; không có thì ghi không phát sinh}}
+[[# 4. Kết quả phòng, chống tham nhũng trong doanh nghiệp, tổ chức khu vực ngoài nhà nước: {{ngoai_nha_nuoc}}]]
+# 5. Vai trò, trách nhiệm của xã hội trong phòng, chống tham nhũng, lãng phí, tiêu cực
+{{xa_hoi|hoạt động của MTTQ, các tổ chức thành viên, Ban Thanh tra nhân dân, Ban Giám sát đầu tư của cộng đồng; khen thưởng người tố cáo}}
+# II. ĐÁNH GIÁ TÌNH HÌNH THAM NHŨNG, LÃNG PHÍ, TIÊU CỰC
+1. Đánh giá tình hình: {{danh_gia_tinh_hinh|đánh giá, nguyên nhân, so sánh với kỳ trước hoặc cùng kỳ}}
+2. Dự báo tình hình: {{du_bao|khả năng tăng, giảm; lĩnh vực dễ xảy ra}}
+# III. ĐÁNH GIÁ CÔNG TÁC PHÒNG, CHỐNG THAM NHŨNG, LÃNG PHÍ, TIÊU CỰC
+1. Đánh giá chung: {{danh_gia_chung|hiệu lực, hiệu quả}}
+2. So sánh với kỳ trước hoặc cùng kỳ năm trước: {{so_sanh|so sánh có số liệu}}
+3. Mức độ hoàn thành mục tiêu: {{muc_do|tự đánh giá}}
+4. Khó khăn, vướng mắc, tồn tại, hạn chế và nguyên nhân: {{ton_tai|nêu cụ thể, phân tích nguyên nhân chủ quan, khách quan}}
+# IV. PHƯƠNG HƯỚNG, NHIỆM VỤ, GIẢI PHÁP VÀ KIẾN NGHỊ, ĐỀ XUẤT
+# 1. Phương hướng, nhiệm vụ, giải pháp
+{{#nhiem_vu|nhiệm vụ, giải pháp cụ thể}}- {{.}}
+# 2. Kiến nghị, đề xuất
+{{kien_nghi|kiến nghị, đề xuất; không có thì ghi không}}
+(Kèm theo Biểu số 01/PCTN[[, {{bieu_khac}}]])
+Trên đây là báo cáo kết quả công tác phòng, chống tham nhũng, lãng phí, tiêu cực {{ten_ky|kỳ báo cáo}}. UBND xã Quốc Oai trân trọng báo cáo./.

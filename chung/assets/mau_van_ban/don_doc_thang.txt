@@ -1,0 +1,20 @@
+nhom: Đôn đốc (don-doc)
+ten: Công văn đôn đốc tổng hợp hằng tháng (số liệu do don_doc.js điền)
+khi_dung: Đôn đốc mọi phòng, ban theo số đơn chưa xong trong biểu, kèm biểu chi tiết.
+loai: cong_van
+so: /UBND-VP
+vv: V/v đôn đốc tham mưu giải quyết đơn của công dân
+kinh_gui: {{kinh_gui_don_vi|các đơn vị được giao}}
+ky: TM_PCT
+noi_nhan: - Như trên;
+{{@noi_nhan_giao}}
+- Lưu: VT.
+---
+Tính đến ngày {{tinh_den|ngày chốt số liệu}}, UBND xã Quốc Oai có {{tong|số đơn}} đơn của công dân đã giao các đơn vị tham mưu giải quyết chưa có kết quả, trong đó giao:
+{{#don_vi_so_don|số đơn từng đơn vị}}- {{ten}}: {{so}} đơn[[ (quá hạn {{qua_han}} đơn)]].
+Để có kết quả trả lời công dân đảm bảo thời gian theo quy định, UBND xã yêu cầu Thủ trưởng các đơn vị khẩn trương kiểm tra, xác minh, tham mưu UBND xã giải quyết và trả lời công dân theo quy định. Cụ thể:
+{{#cu_the|yêu cầu với từng đơn vị}}{{.}}
+- Đối với các đơn do các cấp, các cơ quan chuyển về, sau khi có kết quả giải quyết, các đơn vị tham mưu văn bản phúc đáp gửi cơ quan chuyển đơn theo quy định.
+**Bộ phận tiếp công dân thuộc Văn phòng HĐND và UBND xã** thường xuyên tổng hợp, cập nhật kết quả giải quyết các vụ việc; đôn đốc, theo dõi, tổng hợp công tác tiếp nhận, phân loại, xử lý, giải quyết đơn, báo cáo Lãnh đạo UBND xã kịp thời theo quy định.
+~ (Gửi kèm biểu theo dõi đơn chưa có kết quả giải quyết)
+Yêu cầu các đơn vị nghiêm túc thực hiện./.

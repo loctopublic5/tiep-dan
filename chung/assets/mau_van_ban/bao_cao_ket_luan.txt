@@ -1,0 +1,23 @@
+nhom: Kế hoạch năm (ke-hoach-nam)
+ten: Báo cáo tiến độ thực hiện các kết luận, quyết định đã có hiệu lực pháp luật
+khi_dung: Hằng tháng, theo Kế hoạch thực hiện kết luận của năm. Chưa có bản xã đã ký để đối chiếu.
+loai: bao_cao
+so: /BC-UBND
+tieu_de: Tiến độ thực hiện các kết luận, quyết định // đã có hiệu lực pháp luật {{ten_ky|tháng, năm}}
+ky: TM_PCT
+can_cu: luat_khieu_nai, luat_to_cao, nd_124_2020, nd_31_2019
+noi_nhan: - Thường trực Đảng ủy, HĐND xã (để b/c);
+- Chủ tịch, các PCT UBND xã;
+- Các phòng, ban, đơn vị thuộc UBND xã;
+- Lưu: VT.
+---
+Thực hiện {{ke_hoach_so|số, ngày Kế hoạch thực hiện kết luận của năm}}, UBND xã Quốc Oai báo cáo tiến độ thực hiện các kết luận, quyết định đã có hiệu lực pháp luật {{ten_ky|tháng, năm}} như sau:
+# I. KẾT QUẢ THỰC HIỆN
+Tổng số kết luận, quyết định phải thực hiện: {{tong|số}}; đã thực hiện xong {{da_xong|số}}; đang thực hiện {{dang_lam|số}}; chưa thực hiện {{chua_lam|số}}. Cụ thể:
+{{bang:bang_tien_do|bảng: STT, kết luận hoặc quyết định, nội dung phải thực hiện, đơn vị tham mưu, thời hạn, kết quả đến nay}}
+# II. KHÓ KHĂN, VƯỚNG MẮC
+{{#kho_khan|khó khăn, vướng mắc của từng đơn vị; không có thì ghi không}}- {{.}}
+# III. NHIỆM VỤ THÁNG TIẾP THEO
+{{#nhiem_vu|việc phải xong, đơn vị nào, ngày nào}}- {{.}}
+[[**IV. KIẾN NGHỊ, ĐỀ XUẤT:** {{kien_nghi}}]]
+Trên đây là báo cáo tiến độ thực hiện các kết luận, quyết định đã có hiệu lực pháp luật {{ten_ky|tháng, năm}} của UBND xã Quốc Oai./.

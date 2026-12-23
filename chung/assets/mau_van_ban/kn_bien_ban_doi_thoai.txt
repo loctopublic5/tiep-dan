@@ -1,0 +1,28 @@
+nhom: Khiếu nại (kntc-thu-tuc)
+ten: Biên bản đối thoại với người khiếu nại (Mẫu 14, NĐ 155/2026)
+khi_dung: Tại buổi đối thoại.
+loai_don: khieu_nai
+loai: bien_ban
+tieu_de_rieng: co
+tieu_de: BIÊN BẢN ĐỐI THOẠI VỚI NGƯỜI KHIẾU NẠI
+can_cu: luat_khieu_nai, nd_155_2026
+ky_hai_ben: NGƯỜI BỊ KHIẾU NẠI;(Ký, ghi rõ họ tên) | NGƯỜI CHỦ TRÌ ĐỐI THOẠI;(Ký, ghi rõ họ tên, đóng dấu (nếu có)) | NGƯỜI KHIẾU NẠI (HOẶC NGƯỜI ĐẠI DIỆN, NGƯỜI ĐƯỢC ỦY QUYỀN);(Ký, ghi rõ họ tên hoặc điểm chỉ) | ĐẠI DIỆN CƠ QUAN, TỔ CHỨC, CÁ NHÂN CÓ LIÊN QUAN;(Ký, ghi rõ họ tên) | NGƯỜI CÓ QUYỀN VÀ NGHĨA VỤ LIÊN QUAN;(Ký, ghi rõ họ tên hoặc điểm chỉ) | NGƯỜI GHI BIÊN BẢN;(Ký, ghi rõ họ tên)
+---
+Vào hồi {{gio|giờ, phút}} ngày {{ngay_doi_thoai|ngày đối thoại}}, tại {{dia_diem|địa điểm}}.
+# I. THÀNH PHẦN THAM GIA ĐỐI THOẠI
+1. Người giải quyết khiếu nại (người được phân công chủ trì đối thoại): {{chu_tri|họ tên, chức vụ, cơ quan}}.
+2. Người ghi biên bản: {{nguoi_ghi|họ tên, chức vụ, cơ quan}}.
+3. Người khiếu nại (hoặc người đại diện, người được ủy quyền): ông (bà) {{ho_ten|họ tên người khiếu nại}}, số căn cước/giấy tờ tùy thân: {{cccd|số giấy tờ}}, địa chỉ: {{dia_chi|địa chỉ}}.[[ {{vang_mat}}]]
+4. Người bị khiếu nại (hoặc người đại diện, người được ủy quyền): {{nguoi_bi_khieu_nai|họ tên, chức vụ, cơ quan}}.
+5. Người có quyền, nghĩa vụ liên quan (nếu có): {{nguoi_lien_quan|họ tên, giấy tờ, địa chỉ; không có thì ghi "Không"}}.
+6. Đại diện cơ quan, tổ chức, cá nhân có liên quan (nếu có): {{co_quan_lien_quan|họ tên, chức vụ; không có thì ghi "Không"}}.
+# II. NỘI DUNG ĐỐI THOẠI
+1. Người chủ trì nêu mục đích, yêu cầu của việc đối thoại, tóm tắt kết quả xác minh nội dung khiếu nại và những nội dung đối thoại:
+{{noi_dung_neu|ghi tại buổi đối thoại}}
+2. Ý kiến của những người tham gia đối thoại về từng nội dung đối thoại:
+{{y_kien|ghi tại buổi đối thoại}}
+# III. KẾT QUẢ ĐỐI THOẠI
+{{ket_qua_doi_thoai|nội dung đã thống nhất, vấn đề còn ý kiến khác nhau, ý kiến khác}}
+Buổi đối thoại kết thúc hồi {{gio_ket_thuc|giờ, phút, ngày}}.
+Biên bản đối thoại đã được đọc lại cho những người tham gia đối thoại nghe và ký xác nhận[[ ({{khong_ky}})]].
+Biên bản được lập thành {{so_ban|số bản}} bản; người giải quyết khiếu nại, người được giao nhiệm vụ xác minh, người khiếu nại, người bị khiếu nại mỗi người nhận 01 bản./.

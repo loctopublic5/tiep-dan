@@ -1,0 +1,19 @@
+nhom: Xử lý đơn (giao-don)
+ten: Phiếu hướng dẫn gửi đơn khiếu nại (Mẫu 02, TT 05/2021)
+khi_dung: Khiếu nại không thuộc thẩm quyền của Chủ tịch UBND xã.
+loai_don: khieu_nai
+loai: phieu
+so: /{{ky_hieu_don_vi}}
+tieu_de_rieng: co
+tieu_de: PHIẾU HƯỚNG DẪN // Về việc gửi đơn khiếu nại
+kinh_gui: Ông (bà) {{ho_ten|họ tên người khiếu nại}}
+ky: TL_CVP
+can_cu: luat_khieu_nai, nd_124_2020, nd_155_2026, tt_05_2021
+noi_nhan: - Như trên;
+- Chủ tịch UBND xã (để b/c);
+- Lưu: VT, Bộ phận tiếp công dân.
+---
+Địa chỉ: {{dia_chi|địa chỉ}}.
+Ngày {{ngay_nhan|ngày nhận đơn}}, UBND xã Quốc Oai nhận được đơn khiếu nại[[ ghi ngày {{ngay_don}}]] của ông (bà). Đơn có nội dung: {{tom_tat|tóm tắt nội dung khiếu nại}}
+Căn cứ {{@ngan_kn}}, {{@nd_kn}}, {{@tt_xld}}, thì khiếu nại của ông (bà) thuộc thẩm quyền giải quyết của {{noi_den|cơ quan có thẩm quyền giải quyết}}[[ ({{ly_do_tham_quyen}})]].
+Đề nghị ông (bà) gửi đơn khiếu nại đến {{noi_den|cơ quan có thẩm quyền giải quyết}} để được giải quyết theo thẩm quyền./.

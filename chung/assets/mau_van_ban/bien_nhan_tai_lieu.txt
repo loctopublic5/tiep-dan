@@ -1,0 +1,19 @@
+nhom: Tiếp công dân (tiep-cong-dan)
+ten: Giấy biên nhận thông tin, tài liệu (Mẫu 02/TCD, NĐ 154/2026)
+khi_dung: Công dân nộp đơn, tài liệu tại buổi tiếp.
+loai: bien_ban
+co_ngay: co
+tieu_de_rieng: co
+tieu_de: GIẤY BIÊN NHẬN // Thông tin, tài liệu
+gui_nguoi_to_cao: co
+can_cu: nd_154_2026
+ky_hai_ben: NGƯỜI CUNG CẤP THÔNG TIN, TÀI LIỆU;(Ký, ghi rõ họ tên);{{ho_ten|họ tên công dân}} | NGƯỜI NHẬN;(Ký, ghi rõ họ tên);{{nguoi_nhan|họ tên cán bộ nhận}}
+---
+Vào {{gio|giờ, phút}} ngày {{ngay_tiep|ngày nhận}}, tại: {{dia_diem|địa điểm tiếp công dân}}.
+Tôi là: {{nguoi_nhan|họ tên cán bộ nhận}}. Chức vụ: {{chuc_vu|chức vụ}}.
+Đã nhận của ông (bà): {{ho_ten|họ tên công dân}}.
+Số căn cước/giấy tờ tùy thân: {{cccd|số giấy tờ}}[[, ngày cấp: {{ngay_cap}}]][[, nơi cấp: {{noi_cap}}]].
+Địa chỉ: {{dia_chi|địa chỉ}}.
+Các thông tin, tài liệu sau:
+{{#tai_lieu|tên, số trang, tình trạng (bản chính, phô tô, sao công chứng) từng tài liệu}}{{stt}}. {{.}}
+Giấy biên nhận thông tin, tài liệu được lập thành {{so_ban|số bản}} bản, giao cho người cung cấp thông tin, tài liệu 01 bản./.
