@@ -1,0 +1,28 @@
+{
+  "van_ban": {
+    "kiem_tra": [
+      {
+        "ngay": "2026-12-14",
+        "bac": "A",
+        "bang": "web",
+        "noi_dung": "Ban hành 24/08/2026, hiệu lực 01/03/2027; 5 chương 35 điều. Nghị định hướng dẫn dự kiến trình 12/2026 (QĐ 1774/QĐ-TTg).",
+        "link": "https://congbao.chinhphu.vn/van-ban/luat-so-16-2026-qh16-470451.htm"
+      }
+    ],
+    "toan_van": null,
+    "sua_doi_boi": [],
+    "loai": "Luật",
+    "co_quan": "Quốc hội",
+    "hieu_luc_tu": "2027-03-01",
+    "het_hieu_luc": "",
+    "dung_cho": [
+      "hoa-giai"
+    ],
+    "quy_dinh": [],
+    "da_kiem_tra": false,
+    "ma": "hoa_giai_co_so_2026",
+    "so_hieu": "16/2026/QH16",
+    "ten": "Luật Hòa giải ở cơ sở"
+  },
+  "tep": {}
+}

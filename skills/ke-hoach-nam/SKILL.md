@@ -9,7 +9,7 @@ description: "Kế hoạch năm của bộ phận tiếp công dân xã Quốc O
 
 ## 1. Soát căn cứ trước
 
-Chạy `kho_luat.js soat --kho "<gốc>/Kho luật"` (skill `tra-cuu-luat`). **Không chép căn cứ từ kế hoạch năm trước**: kế hoạch 2026 còn dẫn
+Chạy `kho_luat.js soat` (skill `tra-cuu-luat`). **Không chép căn cứ từ kế hoạch năm trước**: kế hoạch 2026 còn dẫn
 NĐ 64/2014, TT 04/2021, TT 01/2024 đã hết hiệu lực. Mẫu dùng cụm căn cứ ở `chung/assets/mau_van_ban/_cum_tu.json`; `soat` báo văn bản nào
 hết hiệu lực hoặc có sửa đổi thì sửa ở đó rồi mới soạn.
 

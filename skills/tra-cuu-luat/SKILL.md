@@ -13,20 +13,21 @@ có nguồn. Không tìm được thì nói không tìm được.
 
 ## 0. Kho luật = bộ nhớ của skill
 
-Kho ở `<gốc>/Kho luật/` (hỏi `<gốc>` như QUY_TAC), dùng lại giữa các phiên:
+Plugin mang sẵn kho gốc (danh mục và toàn văn), cán bộ không phải chép gì. Kho sống nằm ngoài plugin, dùng lại
+giữa các phiên, `<kho>` là đường dẫn `khoi-tao` in ra: `Kho luật/` trong thư mục làm việc (hoặc thư mục cha) nếu
+đã có, không thì `Kho luật Quốc Oai/` trong thư mục người dùng. Không hỏi cán bộ kho ở đâu.
 `danh_muc.json` (văn bản, số hiệu, cơ quan, hiệu lực, sửa đổi bởi, các lần kiểm), `dieu/<mã>/dieu-N.txt`
 (toàn văn từng điều), `nhat_ky.jsonl` (các lượt tra trước).
 
 Đầu mỗi phiên tra cứu:
 ```bash
-node <plugin>/chung/scripts/kho_luat.js khoi-tao --kho "<kho>"   # lần đầu tạo; về sau chỉ thêm văn bản mới của plugin
+node <plugin>/chung/scripts/kho_luat.js khoi-tao               # in "Kho: <kho>"; lần đầu tạo, về sau chỉ bổ sung từ plugin
 node <plugin>/chung/scripts/kho_luat.js soat --kho "<kho>"
 ```
 Gọi `get_account_status` của Lawgical (không tốn lượt) để biết còn bao nhiêu lượt. Báo cán bộ ngắn gọn
 các mục `soat` liên quan câu hỏi (vd văn bản quá hạn kiểm, sắp hết hiệu lực).
 
-Cùng máy với plugin noi-vu-tu-phap thì dùng chung một thư mục `Kho luật/` được: mã văn bản chung trùng nhau,
-`khoi-tao` chỉ thêm văn bản còn thiếu, không đè.
+Cùng máy với plugin noi-vu-tu-phap thì hai plugin dùng chung kho này: `khoi-tao` chỉ thêm phần còn thiếu, không đè.
 
 Điền thời hạn vào `assets/khung/thoi_han.json` (số ngày, loại ngày, điều, mã căn cứ) chỉ từ điều luật đã lấy
 được nguyên văn trong kho; cán bộ đổi `da_kiem_tra` thành true.

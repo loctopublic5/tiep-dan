@@ -1,0 +1,30 @@
+{
+  "van_ban": {
+    "kiem_tra": [
+      {
+        "ngay": "2026-12-23",
+        "bac": "B",
+        "bang": "lawgical",
+        "noi_dung": "Đúng số, cơ quan, loại; còn hiệu lực, hiệu lực từ 15/8/2024.",
+        "link": "https://lawgical.vn/tra-cuu/van-ban/thong-tu-06-2024-tt-ttcp"
+      }
+    ],
+    "toan_van": null,
+    "sua_doi_boi": [],
+    "ma": "tt_06_2024_ttcp",
+    "so_hieu": "06/2024/TT-TTCP",
+    "ten": "Thông tư quy định việc lập, quản lý hồ sơ thanh tra, hồ sơ giải quyết khiếu nại, hồ sơ giải quyết tố cáo (01/7/2024)",
+    "loai": "Thông tư",
+    "co_quan": "Thanh tra Chính phủ",
+    "hieu_luc_tu": "2024-08-15",
+    "het_hieu_luc": "",
+    "dung_cho": [
+      "kntc-thu-tuc",
+      "ke-hoach-nam"
+    ],
+    "quy_dinh": [],
+    "da_kiem_tra": false,
+    "_ghi_chu": "Hồ sơ khiếu nại Điều 11, tố cáo Điều 15, nộp lưu Điều 17. Chưa nạp toàn văn vào kho."
+  },
+  "tep": {}
+}

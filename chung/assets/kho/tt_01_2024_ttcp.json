@@ -1,0 +1,27 @@
+{
+  "van_ban": {
+    "kiem_tra": [
+      {
+        "ngay": "2026-12-23",
+        "bac": "A",
+        "bang": "web",
+        "noi_dung": "Hết hiệu lực toàn bộ, bị TT 06/2025/TT-TTCP thay thế từ 30/9/2025 (điều hiệu lực thi hành của TT 06/2025, vbpl.vn).",
+        "link": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-06-2025-tt-ttcp-quy-dinh-che-do-thong-tin-bao-cao-cong-tac-thanh-tra-tiep-cong-dan-giai-quyet-khieu-nai-to-cao-va-phong-chong-tham-nhung-tieu-cuc--185156"
+      }
+    ],
+    "toan_van": null,
+    "sua_doi_boi": [],
+    "ma": "tt_01_2024_ttcp",
+    "so_hieu": "01/2024/TT-TTCP",
+    "ten": "Thông tư quy định chế độ báo cáo công tác thanh tra, tiếp công dân, giải quyết khiếu nại, tố cáo và phòng, chống tham nhũng, tiêu cực (20/01/2024)",
+    "loai": "Thông tư",
+    "co_quan": "Thanh tra Chính phủ",
+    "hieu_luc_tu": "2024-03-05",
+    "het_hieu_luc": "2025-09-30",
+    "dung_cho": [],
+    "quy_dinh": [],
+    "da_kiem_tra": false,
+    "_ghi_chu": "KHÔNG viện dẫn nữa. Kế hoạch tiếp công dân 2026 của xã còn dẫn; từ 2027 dẫn TT 06/2025."
+  },
+  "tep": {}
+}

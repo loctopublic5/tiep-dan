@@ -21,7 +21,8 @@
 | `scripts/kiem_tra_mau.js` | `50d2915b` | Soát mẫu không còn dữ liệu thật |
 | `scripts/xem_mau.js` | `bc40948c` | In các ô trong mẫu |
 | `scripts/loc_trang.js` | `1698280c` | Rút chữ, ảnh từ đơn scan; `kho_luat.js` cần |
-| `scripts/kho_luat.js` | `c91613c2` | Kho luật (skill `tra-cuu-luat`). Chép lại 16/12/2026 sau khi sửa ở noi_vu-tu_phap: `--bac`, tách điều văn bản sửa đổi (điều trích không thành điều), phần kèm theo `kt-N`. Lệnh `can-cu` đọc phiếu thẩm định, không dùng ở đây |
+| `scripts/kho_luat.js` | `fb20a9d4` | Kho luật (skill `tra-cuu-luat`). Chép lại 28/12/2026: kho gốc đi theo plugin, bỏ `--kho` thì tự tìm hoặc tự tạo kho; tìm không để phụ lục lấn điều đúng. Chép lại 16/12/2026 sau khi sửa ở noi_vu-tu_phap: `--bac`, tách điều văn bản sửa đổi (điều trích không thành điều), phần kèm theo `kt-N`. Lệnh `can-cu` đọc phiếu thẩm định, không dùng ở đây |
+| `assets/kho/`, `test/kho_goc.test.js` | — | Kho gốc 64 văn bản, giống hệt noi_vu-tu_phap: tạo bằng `kho_luat.js xuat-goc` ở đó rồi chép cả thư mục sang (28/12/2026). Không sửa tay |
 | `scripts/tai_vbpl.js` | `0f1e24af` | Tải toàn văn và tình trạng hiệu lực từ vbpl.vn ra .txt cho `kho_luat.js nap` (skill `tra-cuu-luat`). Chép 21/12/2026 từ noi_vu-tu_phap commit `065b4b6` |
 | `scripts/phieu.js` | `dc12249c` | `kho_luat.js` cần (chỉ hàm `chuDocx`); phần phiếu thẩm định không dùng |
 | `test/ghep.test.js`, `test/loc_trang.test.js`, `test/loc_trang_poppler.test.js`, `test/tai_vbpl.test.js`, `test/can_trang.test.js` | — | Bài kiểm tra đi kèm script trên. `loc_trang_poppler.test.js` dòng 33: chữ trang mẫu đổi sang tiêu đề đơn thư cho khớp `tu_khoa_moc.json` |
@@ -42,6 +43,8 @@ noi_vu-tu_phap; `test/khung.test.js` của repo này có một bài chạy `khoi
 `ghep.js`, `kiem_tra_mau.js` đọc đúng tên này), `assets/linh_vuc_don_vi.json`, `assets/khung/thoi_han.json`,
 `QUY_TAC.md`, `skills/*`, `test/khung.test.js`, `scripts/so_don.js` + `test/so_don.test.js` (14/12/2026; lệnh `cau-hinh` 16/12/2026),
 `scripts/phieu_don.js` + `test/phieu_don.test.js` (16/12/2026).
+Bản 0.4.0 (28/12/2026): mang sẵn kho luật trong plugin (`assets/kho/`); máy mới không phải chép thư mục `Kho luật`.
+
 Bản 0.3.1 (23/12/2026): sửa sau khi đóng vai cán bộ chạy thử gói đã cài: câu ghép trong văn bản, văn bản giao đơn tố cáo, phông phiếu đề xuất, cảnh báo Tết theo âm lịch, đơn dễ báo cáo hai lần, tổng cộng dở trong lời văn, ô chờ nhập tách khỏi ô sai.
 
 Bản 0.3.0 (23/12/2026): `scripts/van_ban.js` + `assets/mau_van_ban/`, `sang_thang.js`, `bang_xlsx.js`, `tiep_dan.js`, `han_kntc.js`, `don_doc.js`,

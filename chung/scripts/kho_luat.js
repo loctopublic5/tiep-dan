@@ -1,10 +1,17 @@
 #!/usr/bin/env node
 /**
  * kho_luat.js — "bộ nhớ" tra cứu luật của phòng: danh mục văn bản + toàn văn từng điều + nhật ký tra cứu,
- * nằm trong thư mục làm việc của cán bộ (không nằm trong plugin), dùng lại giữa các phiên.
+ * dùng lại giữa các phiên. Plugin mang sẵn kho gốc (assets/kho, chỉ đọc); kho sống nằm ngoài plugin để cập nhật
+ * plugin không mất phần cán bộ tra thêm.
  *
- *   node kho_luat.js khoi-tao --kho "<gốc>/Kho luật"
- *        Lần đầu: tạo kho từ assets/can_cu.json. Kho đã có: chỉ THÊM văn bản mới của plugin, không đè.
+ * Bỏ --kho: dùng `Kho luật/` ở thư mục đang đứng hoặc thư mục cha nếu có, không thì `Kho luật Quốc Oai/` trong
+ * thư mục người dùng (hai plugin dùng chung); lệnh nào cũng tự tạo, tự bổ sung từ kho gốc trước khi chạy.
+ *
+ *   node kho_luat.js khoi-tao [--kho "<kho>"]
+ *        Tạo kho hoặc bổ sung từ assets/can_cu.json và kho gốc, in đường dẫn kho. Không đè ô đã có; toàn văn chỉ
+ *        thay khi bản của plugin nạp sau bản trong kho.
+ *   node kho_luat.js xuat-goc --kho <kho>
+ *        Người làm plugin: chép danh mục và toàn văn của kho vào assets/kho. Không chép nhật ký tra cứu.
  *   node kho_luat.js nap --kho <kho> --ma <mã> --file <văn bản .docx|.pdf có chữ|.txt> [--hop-nhat] [--nguon "<mô tả/link>"]
  *        [--bac A|B --hieu-luc "<tình trạng hiệu lực đọc ở trang nguồn>"]
  *        Tách toàn văn thành từng điều: dieu/<mã>/dieu-173.txt, muc_luc.txt. 0 token. --hop-nhat khi file là
@@ -33,8 +40,10 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 
 const ASSETS = path.join(__dirname, '../assets');
+const KHO_GOC = path.join(ASSETS, 'kho'); // <mã>.json = { van_ban, tep: { 'dieu-1.txt': chữ } }: ít file hơn một file mỗi điều
 const HAN_KIEM_TRA = 30;   // ngày: quá hạn thì kiểm lại hiệu lực trước khi trích
 const SAP_MOC = 60;        // ngày: mốc hiệu lực trong khoảng này thì báo
+const DEM_TU = 6000;       // ký tự đầu mỗi điều được tính điểm khi tìm
 const BAC = ['A', 'B', 'C'];
 const docJson = p => JSON.parse(fs.readFileSync(p, 'utf8'));
 const ghiJson = (p, o) => fs.writeFileSync(p, JSON.stringify(o, null, 2) + '\n');
@@ -43,6 +52,8 @@ const dung = m => { throw new LoiDung(m); };
 
 const boDau = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
 const p = kho => ({ dm: path.join(kho, 'danh_muc.json'), nk: path.join(kho, 'nhat_ky.jsonl'), dieu: path.join(kho, 'dieu') });
+const khoMacDinh = (dang = process.cwd()) => [dang, path.dirname(dang)].map(d => path.join(d, 'Kho luật')).find(k => fs.existsSync(p(k).dm))
+  || path.join(require('os').homedir(), 'Kho luật Quốc Oai');
 const ngayNay = () => new Date().toISOString().slice(0, 10);
 const cachNgay = (a, b) => Math.round((new Date(b) - new Date(a)) / 86400000);
 
@@ -52,23 +63,64 @@ function moKho(kho) {
 }
 function timVb(dm, ma) { return dm.van_ban.find(v => v.ma === ma) || dung(`Không có văn bản mã '${ma}' trong danh mục. Thêm vào danh_muc.json trước (ma, so_hieu, co_quan, ten).`); }
 
-function khoiTao(kho) {
-  const hat = docJson(path.join(ASSETS, 'can_cu.json')).van_ban;
+/** Văn bản đã có: không đè gì của kho, chỉ điền ô còn trống và thêm lần kiểm / văn bản sửa đổi mới của bản plugin. */
+function gop(v, h) {
+  for (const [k, gt] of Object.entries(h)) if (typeof gt === 'string' && gt && !v[k]) v[k] = gt;
+  const daCo = new Set((v.kiem_tra || []).map(x => x.ngay + x.bac + x.noi_dung));
+  v.kiem_tra = [...(v.kiem_tra || []), ...(h.kiem_tra || []).filter(x => !daCo.has(x.ngay + x.bac + x.noi_dung))];
+  v.sua_doi_boi = [...new Set([...(v.sua_doi_boi || []), ...(h.sua_doi_boi || [])])];
+}
+
+/** Gộp danh sách văn bản vào danh mục kho, trả về mã vừa thêm. Chỉ ghi khi có đổi: nhiều lệnh có thể chạy cùng lúc. */
+function gopDanhMuc(kho, hat, sauGop = () => {}) {
   fs.mkdirSync(p(kho).dieu, { recursive: true });
-  const dm = fs.existsSync(p(kho).dm) ? docJson(p(kho).dm) : { _ghi_chu: 'Kho luật của phòng. Sửa tay được; soát bằng kho_luat.js soat.', van_ban: [] };
+  const cu = fs.existsSync(p(kho).dm) ? fs.readFileSync(p(kho).dm, 'utf8') : '';
+  const dm = cu ? JSON.parse(cu) : { _ghi_chu: 'Kho luật của phòng. Sửa tay được; soát bằng kho_luat.js soat.', van_ban: [] };
+  const truoc = JSON.stringify(dm);
   const co = new Map(dm.van_ban.map(v => [v.ma, v]));
-  const moi = hat.filter(v => !co.has(v.ma)).map(v => ({ kiem_tra: [], toan_van: null, sua_doi_boi: [], ...v }));
-  // Văn bản đã có: không đè gì của kho, chỉ điền ô còn trống và thêm lần kiểm / văn bản sửa đổi mới của bản plugin.
-  for (const h of hat.filter(v => co.has(v.ma))) {
-    const v = co.get(h.ma);
-    for (const [k, gt] of Object.entries(h)) if (typeof gt === 'string' && gt && !v[k]) v[k] = gt;
-    const daCo = new Set((v.kiem_tra || []).map(x => x.ngay + x.bac + x.noi_dung));
-    v.kiem_tra = [...(v.kiem_tra || []), ...(h.kiem_tra || []).filter(x => !daCo.has(x.ngay + x.bac + x.noi_dung))];
-    v.sua_doi_boi = [...new Set([...(v.sua_doi_boi || []), ...(h.sua_doi_boi || [])])];
+  const moi = [];
+  for (const h of hat) {
+    if (co.has(h.ma)) gop(co.get(h.ma), h);
+    else { const v = { kiem_tra: [], sua_doi_boi: [], ...h, toan_van: null }; dm.van_ban.push(v); co.set(h.ma, v); moi.push(h.ma); }
   }
-  dm.van_ban.push(...moi);
-  ghiJson(p(kho).dm, dm);
-  return moi.map(v => v.ma);
+  sauGop(co);
+  if (!cu || JSON.stringify(dm) !== truoc) ghiJson(p(kho).dm, dm);
+  return moi;
+}
+
+const khoiTao = kho => gopDanhMuc(kho, docJson(path.join(ASSETS, 'can_cu.json')).van_ban);
+
+/** Bổ sung từ kho gốc của plugin. Toàn văn chỉ chép khi kho chưa có hoặc bản trong kho nạp trước bản của plugin. */
+function napGoc(kho, goc = KHO_GOC) {
+  const cac = fs.readdirSync(goc).filter(f => f.endsWith('.json')).map(f => docJson(path.join(goc, f)));
+  const toanVan = [];
+  const them = gopDanhMuc(kho, cac.map(g => g.van_ban), co => {
+    for (const { van_ban: h, tep } of cac) {
+      const v = co.get(h.ma);
+      if (!h.toan_van || (v.toan_van && v.toan_van.nap_ngay >= h.toan_van.nap_ngay)) continue;
+      const thuMuc = path.join(p(kho).dieu, h.ma);
+      if (v.toan_van) fs.rmSync(thuMuc, { recursive: true, force: true });
+      fs.mkdirSync(thuMuc, { recursive: true });
+      for (const [ten, chu] of Object.entries(tep)) fs.writeFileSync(path.join(thuMuc, ten), chu);
+      v.toan_van = h.toan_van;
+      toanVan.push(h.ma);
+    }
+  });
+  return { them, toan_van: toanVan };
+}
+
+function xuatGoc(kho, goc = KHO_GOC) {
+  const dm = moKho(kho);
+  fs.rmSync(goc, { recursive: true, force: true });
+  fs.mkdirSync(goc, { recursive: true });
+  for (const v of dm.van_ban) {
+    const thuMuc = path.join(p(kho).dieu, v.ma);
+    const tep = v.toan_van ? Object.fromEntries(fs.readdirSync(thuMuc).sort().map(f => [f, fs.readFileSync(path.join(thuMuc, f), 'utf8')])) : {};
+    // chỉ giữ tên file: đường dẫn trên máy người làm không có nghĩa ở máy khác
+    const van_ban = v.toan_van ? { ...v, toan_van: { ...v.toan_van, file: path.basename(v.toan_van.file || '') } } : v;
+    ghiJson(path.join(goc, `${v.ma}.json`), { van_ban, tep });
+  }
+  return dm.van_ban.length;
 }
 
 /* ------------------------------------------------------------ nạp toàn văn ---- */
@@ -157,7 +209,9 @@ function tim(kho, tuKhoa, ma) {
       const dong = chu.split('\n').find(l => /^\s*Điều/i.test(l)) || '';
       // Tiêu đề điều nói đúng chủ đề hơn thân điều; chia căn độ dài để điều dài không lấn át.
       const trongTieuDe = tu.filter(w => boDau(dong).includes(w)).length;
-      const diem = Math.round(100 * (trongTieuDe * 3 + tu.reduce((s, w) => s + thuong.split(w).length - 1, 0) / Math.sqrt(thuong.length / 500 + 1))) / 100;
+      // Điều cuối văn bản ôm cả phụ lục phía sau: chỉ đếm từ trong phần đầu để nó không lấn điều đúng.
+      const dau = thuong.slice(0, DEM_TU);
+      const diem = Math.round(100 * (trongTieuDe * 3 + tu.reduce((s, w) => s + dau.split(w).length - 1, 0) / Math.sqrt(dau.length / 500 + 1))) / 100;
       const i = Math.max(0, thuong.indexOf(tu.find(w => !boDau(dong).includes(w)) || tu[0], dong.length));
       kq.push({ ma: m, dieu: f.replace(/^dieu-|\.txt$/g, ''), tieu_de: dong.trim().slice(0, 120), doan: chu.slice(Math.max(0, i - 60), i + 160).replace(/\s+/g, ' '), diem });
     }
@@ -273,13 +327,21 @@ function thamSo(argv) {
   return t;
 }
 
+const LENH = ['khoi-tao', 'nap', 'tim', 'xem', 'luu-dieu', 'ghi', 'can-cu', 'soat', 'xuat-goc'];
+
 if (require.main === module) {
   const [lenh, ...con] = process.argv.slice(2);
   const t = thamSo(con);
   const in_ = o => console.log(typeof o === 'string' ? o : JSON.stringify(o, null, 2));
   try {
-    if (!t.kho) dung('Cần --kho "<thư mục kho luật>". Xem đầu file kho_luat.js.');
-    if (lenh === 'khoi-tao') { const m = khoiTao(t.kho); in_(m.length ? `Thêm ${m.length} văn bản: ${m.join(', ')}` : 'Kho đã đủ văn bản của plugin, không thêm gì.'); }
+    if (!LENH.includes(lenh)) dung(`Lệnh: ${LENH.join(' | ')}`);
+    if (lenh === 'xuat-goc' && !t.kho) dung('xuat-goc cần --kho "<kho>".');
+    if (lenh === 'khoi-tao' || !t.kho) {
+      t.kho = t.kho || khoMacDinh();
+      const m = khoiTao(t.kho), g = napGoc(t.kho), them = [...m, ...g.them];
+      if (lenh === 'khoi-tao') in_(`Kho: ${t.kho}\n` + (them.length || g.toan_van.length ? `Thêm ${them.length} văn bản, chép toàn văn ${g.toan_van.length} văn bản.` : 'Kho đã đủ văn bản của plugin, không thêm gì.'));
+    }
+    if (lenh === 'xuat-goc') in_(`Đã ghi ${xuatGoc(t.kho)} văn bản vào ${KHO_GOC}`);
     else if (lenh === 'nap') in_(nap(t.kho, t.ma, t.file, { hopNhat: t.hop_nhat, nguon: t.nguon, bac: t.bac, hieuLuc: t.hieu_luc }));
     else if (lenh === 'tim') in_(tim(t.kho, t._.join(' '), t.ma));
     else if (lenh === 'xem') in_(xem(t.kho, t.ma, t.dieu));
@@ -287,7 +349,6 @@ if (require.main === module) {
     else if (lenh === 'ghi') in_(`Đã ghi (mức: ${ghi(t.kho, t.file)}).`);
     else if (lenh === 'can-cu') { if (!t.phieu) dung('Cần --phieu "<tham_dinh.json>"'); const c = canCu(t.kho, t.phieu, t.hom_nay); in_(c); process.exit(c.loi.length ? 1 : 0); }
     else if (lenh === 'soat') { const b = soat(t.kho, t.hom_nay); in_(b); process.exit(b.loi.length ? 1 : 0); }
-    else dung('Lệnh: khoi-tao | nap | tim | xem | luu-dieu | ghi | can-cu | soat');
   } catch (e) {
     if (!(e instanceof LoiDung)) throw e;
     console.error(e.message);
@@ -295,4 +356,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { khoiTao, tachDieu, nap, tim, xem, luuDieu, ghi, canCu, soat };
+module.exports = { khoiTao, napGoc, xuatGoc, khoMacDinh, tachDieu, nap, tim, xem, luuDieu, ghi, canCu, soat };

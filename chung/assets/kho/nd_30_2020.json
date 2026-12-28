@@ -1,0 +1,41 @@
+{
+  "van_ban": {
+    "kiem_tra": [
+      {
+        "ngay": "2026-12-14",
+        "bac": "C",
+        "bang": "web",
+        "noi_dung": "vbpl.vn ghi \"Còn hiệu lực\" nhưng không rõ ngày cập nhật; không thấy văn bản sửa đổi/thay thế 2025–2026. Cần kiểm Lawgical hoặc vbpl.vn mục văn bản liên quan.",
+        "link": "https://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=141142"
+      },
+      {
+        "ngay": "2026-12-14",
+        "bac": "A",
+        "bang": "vanban.chinhphu.vn + Lawgical",
+        "noi_dung": "Cổng văn bản Chính phủ vẫn đăng (ban hành 05/3/2020); tìm trên chinhphu.vn, vbpl.vn, moj.gov.vn không thấy văn bản thay thế hay sửa đổi. Nguyên văn Điều 8 (thể thức) lấy từ Lawgical (bậc B), khớp số, cơ quan, loại.",
+        "link": "https://vanban.chinhphu.vn/default.aspx?pageid=27160&docid=199378"
+      }
+    ],
+    "toan_van": null,
+    "sua_doi_boi": [],
+    "ma": "nd_30_2020",
+    "so_hieu": "30/2020/NĐ-CP",
+    "ten": "Nghị định về công tác văn thư",
+    "hieu_luc_tu": "2020-03-05",
+    "het_hieu_luc": "",
+    "dung_cho": [
+      "giao-don",
+      "don-doc",
+      "bao-cao-tcd",
+      "bao-cao-pctn",
+      "kntc-thu-tuc",
+      "tiep-cong-dan",
+      "ke-hoach-nam"
+    ],
+    "quy_dinh": [],
+    "da_kiem_tra": false,
+    "loai": "Nghị định",
+    "co_quan": "Chính phủ"
+  },
+  "tep": {}
+}

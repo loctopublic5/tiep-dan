@@ -1,0 +1,38 @@
+{
+  "van_ban": {
+    "kiem_tra": [
+      {
+        "ngay": "2026-12-15",
+        "bac": "B",
+        "bang": "Lawgical",
+        "noi_dung": "Đọc toàn văn TT 01/2023 (Điều 1–8; hết hiệu lực một phần) và TT 19/2025 (Điều 1–6, ban hành 31/10/2025, hiệu lực 16/12/2025, còn hiệu lực).",
+        "link": "https://lawgical.vn/tra-cuu/van-ban/thong-tu-19-2025-tt-btp-899180"
+      },
+      {
+        "ngay": "2026-12-15",
+        "bac": "C",
+        "bang": "Sở Tư pháp Đắk Lắk đăng lại phụ lục TT 19/2025",
+        "noi_dung": "Đọc ảnh Biểu mẫu 01 (25 cột, giải thích cột) và Mẫu đề cương báo cáo; mẫu assets/mau/bieu_01_xlvphc-goc.xlsx dựng theo đó.",
+        "link": "https://sotuphap.daklak.gov.vn/CMS/Content/User/35/XLVPHC/Bieu%20mau%2001.pdf"
+      }
+    ],
+    "toan_van": null,
+    "sua_doi_boi": [
+      "19/2025/TT-BTP"
+    ],
+    "loai": "Thông tư",
+    "co_quan": "Bộ Tư pháp",
+    "het_hieu_luc": "",
+    "dung_cho": [
+      "thong-ke-xlvphc"
+    ],
+    "quy_dinh": [],
+    "da_kiem_tra": false,
+    "ma": "tt_01_2023_btp",
+    "so_hieu": "01/2023/TT-BTP",
+    "ten": "Thông tư quy định chế độ báo cáo công tác thi hành pháp luật về xử lý vi phạm hành chính",
+    "hieu_luc_tu": "2025-12-16",
+    "_ghi_chu": "Điều 3 k2: chốt số liệu báo cáo năm từ 15/12 năm trước đến 14/12 kỳ báo cáo. Điều 3 k3 điểm a (sửa bởi TT 19/2025): UBND cấp xã báo cáo theo yêu cầu cấp trên trực tiếp. Điều 2 k3: Chủ tịch UBND không tổng hợp số liệu của tổ chức ngành dọc (Công an…). Điều 4: biểu số liệu đóng dấu giáp lai. Đề cương và Biểu mẫu 01, 02 thay bởi phụ lục TT 19/2025. hieu_luc_tu là ngày TT 19/2025 có hiệu lực. Văn bản hợp nhất: 8376/VBHN-BTP."
+  },
+  "tep": {}
+}

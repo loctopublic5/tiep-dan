@@ -1,0 +1,44 @@
+{
+  "van_ban": {
+    "kiem_tra": [
+      {
+        "ngay": "2026-12-14",
+        "bac": "C",
+        "bang": "web",
+        "noi_dung": "Báo chí: Quốc hội thông qua 21/11/2026, 13 chương 112 điều, hiệu lực 01/7/2027 (Điều 108 từ 01/01/2027; bảng giá đất áp dụng từ 01/01/2028). Số hiệu CHƯA xác nhận: 47/2026/QH16 trên Lawgical là Nghị quyết Kế hoạch phát triển KT-XH 2027.",
+        "link": "https://moj.gov.vn/portal/tin-tuc/chi-tiet/quoc-hoi-thong-qua-luat-at-ai-sua-oi-toy2sz6bde.html"
+      },
+      {
+        "ngay": "2026-12-14",
+        "bac": "A",
+        "bang": "web",
+        "noi_dung": "Cổng TTĐT Chính phủ: \"Luật Đất đai (Luật số 47/2026/QH16)\", hiệu lực 01/7/2027; công bố Lệnh Chủ tịch nước 11/12/2026. Lawgical (14/12/2026) xếp số 47/2026/QH16 vào một Nghị quyết KT-XH — bản ghi Lawgical sai, không dùng.",
+        "link": "https://xaydungchinhsach.chinhphu.vn/cong-bo-lenh-cua-chu-tich-nuoc-ve-10-luat-linh-vuc-kinh-te-tai-chinh-dau-tu-119261212055150687.htm"
+      },
+      {
+        "ngay": "2026-12-21",
+        "bac": "A",
+        "bang": "van_ban_ky",
+        "noi_dung": "Bản đã ký (PDF scan, chữ ký số VPCP 16/12/2026) ghi \"Luật số: 47/2026/QH16\", Luật Đất đai, Quốc hội khóa XVI kỳ họp thứ 2 thông qua 21/11/2026, Chủ tịch Quốc hội Trần Thanh Mẫn ký. Điều 109: hiệu lực 01/7/2027; khoản 4: bảng giá đất, hệ số điều chỉnh theo Luật này áp dụng từ 01/01/2028, quy định giá đất của Luật 31/2024/QH15 và NQ 254/2025/QH15 áp dụng đến hết 31/12/2027; khoản 5: Điều 108 (sửa Điều 3 Luật Công chứng) từ 01/01/2027. Một số báo ghi NQ Kế hoạch KT-XH 2027 cũng số 47/2026/QH16 — theo bản ký thì 47/2026/QH16 là Luật Đất đai.",
+        "link": "https://vanban.chinhphu.vn/?pageid=27160&docid=220660&classid=1&orggroupid=1"
+      }
+    ],
+    "toan_van": null,
+    "sua_doi_boi": [],
+    "ma": "luat_dat_dai_2026",
+    "so_hieu": "47/2026/QH16",
+    "ten": "Luật Đất đai",
+    "hieu_luc_tu": "2027-07-01",
+    "het_hieu_luc": "",
+    "dung_cho": [
+      "td-ho-so-dat-dai",
+      "td-gpmb"
+    ],
+    "quy_dinh": [],
+    "da_kiem_tra": false,
+    "loai": "Luật",
+    "co_quan": "Quốc hội",
+    "_ghi_chu": "Số hiệu chốt 21/12/2026 theo bản ký. Toàn văn mới có bản scan 92 trang không có lớp chữ trên Cổng văn bản Chính phủ; vbpl.vn và Công báo chưa có bản chữ (21/12/2026) — nạp kho khi có. Chuyển tiếp ở Điều 110 (quy hoạch, thu hồi, giao đất, chuyển mục đích), 111 (tài chính, giá đất), 112."
+  },
+  "tep": {}
+}

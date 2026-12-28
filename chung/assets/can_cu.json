@@ -1,5 +1,5 @@
 {
-  "_ghi_chu": "Hạt giống kho luật (kho_luat.js khoi-tao chép sang <gốc>/Kho luật/danh_muc.json — kho mới là bản sống). Mã văn bản trùng noi_vu-tu_phap ở các văn bản chung, để hai plugin dùng chung được một kho. kiem_tra: [{ngay, bac A|B|C, bang, noi_dung, link}]. da_kiem_tra: cán bộ xác nhận. Trích căn cứ chỉ khi có kiem_tra bậc A/B trong 30 ngày; không thì in «CẦN XEM: căn cứ chưa kiểm tra».",
+  "_ghi_chu": "Hạt giống kho luật (kho_luat.js khoi-tao chép sang danh_muc.json của kho, cùng toàn văn ở assets/kho — kho mới là bản sống). Mã văn bản trùng noi_vu-tu_phap ở các văn bản chung, để hai plugin dùng chung được một kho. kiem_tra: [{ngay, bac A|B|C, bang, noi_dung, link}]. da_kiem_tra: cán bộ xác nhận. Trích căn cứ chỉ khi có kiem_tra bậc A/B trong 30 ngày; không thì in «CẦN XEM: căn cứ chưa kiểm tra».",
   "_cap_nhat": "2026-12-23",
   "_trang_thai": "Khung GĐ0: danh mục văn bản, chưa có quy định cụ thể. Các văn bản pháp luật trong thư mục tiếp dân đều là bản scan không có chữ: tải bản có chữ (vbpl.vn) để nạp kho.",
   "van_ban": [

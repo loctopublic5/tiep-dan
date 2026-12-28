@@ -6,7 +6,7 @@ description: "Báo cáo kết quả tiếp công dân, xử lý đơn, giải qu
 # Báo cáo tiếp công dân, xử lý đơn, giải quyết khiếu nại, tố cáo
 
 Đọc `../../chung/QUY_TAC.md` trước (`<plugin>` = thư mục cha của `skills/`). Script: `<plugin>/chung/scripts/bao_cao.js`. Cần Excel.
-Căn cứ: TT 06/2025/TT-TTCP (Mẫu số 02, 6 biểu); kỳ số liệu, hạn gửi xem `kho_luat.js xem --kho "<gốc>/Kho luật" --ma tt_06_2025_ttcp --dieu 7`.
+Căn cứ: TT 06/2025/TT-TTCP (Mẫu số 02, 6 biểu); kỳ số liệu, hạn gửi xem `kho_luat.js xem --ma tt_06_2025_ttcp --dieu 7`.
 
 Thư mục làm: `<gốc>/Tiếp dân/Báo cáo/<năm>/<kỳ>/`. Cần: biểu theo dõi đơn, **biểu báo cáo kỳ trước** (file 6 biểu cán bộ đang dùng).
 

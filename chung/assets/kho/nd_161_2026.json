@@ -1,0 +1,29 @@
+{
+  "van_ban": {
+    "kiem_tra": [
+      {
+        "ngay": "2026-12-14",
+        "bac": "B",
+        "bang": "Lawgical",
+        "noi_dung": "Trích Điều 3 qua tìm kiếm; khớp TT 82/2026/TT-BCA, 74/2026/TT-BQP.",
+        "link": "https://lawgical.vn/tra-cuu/van-ban/nghi-dinh-161-2026-nd-cp"
+      }
+    ],
+    "toan_van": null,
+    "sua_doi_boi": [],
+    "ma": "nd_161_2026",
+    "so_hieu": "161/2026/NĐ-CP",
+    "loai": "Nghị định",
+    "co_quan": "Chính phủ",
+    "ten": "Nghị định quy định mức lương cơ sở và chế độ tiền thưởng đối với cán bộ, công chức, viên chức và lực lượng vũ trang",
+    "hieu_luc_tu": "2026-07-01",
+    "het_hieu_luc": "",
+    "dung_cho": [
+      "nguoi-co-cong"
+    ],
+    "quy_dinh": [],
+    "da_kiem_tra": false,
+    "_ghi_chu": "Điều 3: mức lương cơ sở 2.530.000 đồng/tháng từ 01/7/2026. Dùng tính mai táng phí người có công."
+  },
+  "tep": {}
+}

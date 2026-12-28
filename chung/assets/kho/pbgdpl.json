@@ -1,0 +1,35 @@
+{
+  "van_ban": {
+    "kiem_tra": [
+      {
+        "ngay": "2026-12-14",
+        "bac": "B",
+        "bang": "lawgical",
+        "noi_dung": "14/2012/QH13 còn hiệu lực; luật mới 12/2026/QH16 \"Chưa có hiệu lực\".",
+        "link": "lawgical.vn — Danh mục Luật (get_laws)"
+      },
+      {
+        "ngay": "2026-12-14",
+        "bac": "A",
+        "bang": "web",
+        "noi_dung": "Luật 12/2026/QH16 hiệu lực 01/03/2027.",
+        "link": "https://vanban.chinhphu.vn/?classid=1&docid=219298&orggroupid=1&pageid=27160"
+      }
+    ],
+    "toan_van": null,
+    "sua_doi_boi": [],
+    "ma": "pbgdpl",
+    "so_hieu": "14/2012/QH13",
+    "ten": "Luật Phổ biến, giáo dục pháp luật",
+    "hieu_luc_tu": "",
+    "het_hieu_luc": "2027-03-01",
+    "dung_cho": [
+      "pho-bien-phap-luat"
+    ],
+    "quy_dinh": [],
+    "da_kiem_tra": false,
+    "loai": "Luật",
+    "co_quan": "Quốc hội"
+  },
+  "tep": {}
+}

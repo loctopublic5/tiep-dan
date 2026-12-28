@@ -28,12 +28,12 @@ Lệnh `node` không chạy được: bảo cán bộ cài Node.js (`winget inst
 <gốc>/Tiếp dân/Báo cáo/<năm>/         báo cáo tháng, PCTN, kế hoạch
 <gốc>/Tiếp dân/so_tiep_dan.json       sổ tiếp công dân (tiep_dan.js)
 <gốc>/Tiếp dân/cau_hinh.json          đường dẫn biểu, tên người ký
-<gốc>/Kho luật/                       kho của tra-cuu-luat
+<gốc>/Kho luật/                       kho luật của phòng, chỉ có ở máy đã chép kho riêng (xem tra-cuu-luat)
 ```
 
 Tìm `<gốc>`: thư mục làm việc của phiên (hoặc thư mục cha của nó) có `Tiếp dân/` hoặc `Kho luật/` thì đó là
 gốc, không hỏi. Đường dẫn biểu đã nhớ ở `<gốc>/Tiếp dân/cau_hinh.json` (`so_don.js cau-hinh --goc "<gốc>"`).
-Vẫn chưa biết thì hỏi cán bộ một câu, và gợi ý cán bộ bảo Claude ghi nhớ đường dẫn gốc. Không bao giờ để kết
+Chưa có thư mục nào như vậy (máy mới) thì đề nghị dùng luôn thư mục làm việc của phiên làm gốc, hỏi cán bộ một câu, và gợi ý cán bộ bảo Claude ghi nhớ đường dẫn gốc. Không bao giờ để kết
 quả vào thư mục đơn gốc cán bộ đưa (chỉ đọc).
 
 ## Máy đề xuất, cán bộ quyết
@@ -57,7 +57,7 @@ Rỗng `""` = chưa biết → văn bản in «CẦN ĐIỀN: tên ô». `false`
 ## Căn cứ pháp lý và thời hạn
 
 Số ngày, thời hạn, điều khoản **không viết trong SKILL.md** và không lấy từ trí nhớ: lấy từ kho luật
-(`<gốc>/Kho luật/`, tạo từ `assets/can_cu.json`) qua skill `tra-cuu-luat`, thời hạn từng bước ghi ở
+(plugin mang sẵn; `<kho>` là đường dẫn `kho_luat.js khoi-tao` in ra) qua skill `tra-cuu-luat`, thời hạn từng bước ghi ở
 `assets/khung/thoi_han.json`. Văn bản chưa có lần kiểm bậc A/B trong 30 ngày (`kho_luat.js soat`) thì in kèm
 «CẦN XEM: căn cứ chưa kiểm tra» và nêu khi bàn giao. Thời hạn còn rỗng thì không tính quá hạn.
 

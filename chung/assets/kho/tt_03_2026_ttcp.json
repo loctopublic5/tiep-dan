@@ -1,0 +1,40 @@
+{
+  "van_ban": {
+    "ma": "tt_03_2026_ttcp",
+    "so_hieu": "03/2026/TT-TTCP",
+    "ten": "Thông tư bãi bỏ một số thông tư của Tổng Thanh tra Chính phủ (15/8/2026)",
+    "loai": "Thông tư",
+    "co_quan": "Thanh tra Chính phủ",
+    "hieu_luc_tu": "2026-10-01",
+    "het_hieu_luc": "",
+    "dung_cho": [
+      "tra-cuu-luat"
+    ],
+    "quy_dinh": [],
+    "da_kiem_tra": false,
+    "sua_doi_boi": [],
+    "kiem_tra": [
+      {
+        "ngay": "2026-12-16",
+        "bac": "A",
+        "bang": "web",
+        "noi_dung": "vbpl.vn ghi Còn hiệu lực, hiệu lực 01/10/2026; Cổng TTĐT Chính phủ đăng bản ký.",
+        "link": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-03-2026-tt-ttcp-bai-bo-mot-so-thong-tu-cua-tong-thanh-tra-chinh-phu--52a5f5a0-a1fa-11f1-9e30-d727e74a61bb"
+      }
+    ],
+    "_ghi_chu": "Bãi bỏ 18 thông tư của TTCP, trong đó TT 04/2021 (quy trình tiếp công dân), TT 06/2013 (quy trình giải quyết tố cáo), TT 07/2013 và TT 02/2016 (quy trình giải quyết khiếu nại). Không bãi bỏ TT 05/2021. Chỉ bãi bỏ, không ban hành quy trình thay thế.",
+    "toan_van": {
+      "file": "tt_03_2026_ttcp.txt",
+      "nguon": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-03-2026-tt-ttcp-bai-bo-mot-so-thong-tu-cua-tong-thanh-tra-chinh-phu--52a5f5a0-a1fa-11f1-9e30-d727e74a61bb",
+      "hop_nhat": false,
+      "so_dieu": 2,
+      "nap_ngay": "2026-12-16"
+    }
+  },
+  "tep": {
+    "dau.txt": "# 03/2026/TT-TTCP — Thông tư bãi bỏ một số thông tư của Tổng Thanh tra Chính phủ (15/8/2026)\n# nguồn: https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-03-2026-tt-ttcp-bai-bo-mot-so-thong-tu-cua-tong-thanh-tra-chinh-phu--52a5f5a0-a1fa-11f1-9e30-d727e74a61bb; nạp 2026-12-16\nTHANH TRA CHÍNH PHỦ\nSố: 03/2026/TT-TTCP\nCỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nHà Nội, ngày 15 tháng 8 năm 2026\nTHÔNG TƯ\nBãi bỏ một số thông tư của Tổng Thanh tra Chính phủ\nCăn cứ Luật Ban hành văn bản quy phạm pháp luật số 64/2025/QH15 được sửa đổi, bổ sung bởi Luật số 87/2025/QH15;\nCăn cứ Nghị định số 78/2025/NĐ-CP của Chính phủ quy định chi tiết một số điều và biện pháp để tổ chức, hướng dẫn thi hành Luật Ban hành văn bản quy phạm pháp luật được sửa đổi, bổ sung bởi Nghị định số 187/2025/NĐ-CP;\nCăn cứ Nghị định số 79/2025/NĐ-CP của Chính phủ về kiểm tra, rà soát, hệ thống hóa và xử lý văn bản quy phạm pháp luật được sửa đổi, bổ sung bởi Nghị định số 187/2025/NĐ-CP;\nCăn cứ Nghị định số 109/2025/NĐ-CP của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Thanh tra Chính phủ;\nTheo đề nghị của Vụ trưởng Vụ Pháp chế;\nTổng Thanh tra Chính phủ ban hành Thông tư bãi bỏ một số thông tư của Tổng Thanh tra Chính phủ.\n",
+    "dieu-1.txt": "# 03/2026/TT-TTCP — Thông tư bãi bỏ một số thông tư của Tổng Thanh tra Chính phủ (15/8/2026)\n# nguồn: https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-03-2026-tt-ttcp-bai-bo-mot-so-thong-tu-cua-tong-thanh-tra-chinh-phu--52a5f5a0-a1fa-11f1-9e30-d727e74a61bb; nạp 2026-12-16\nĐiều 1. Bãi bỏ toàn bộ các thông tư của Tổng Thanh tra Chính phủ\n1. Thông tư số 05/2011/TT-TTCP ngày 10 tháng 01 năm 2011 của Tổng Thanh tra Chính phủ quy định về phòng, chống tham nhũng trong ngành Thanh tra.\n2. Thông tư số 08/2011/TT-TTCP ngày 12 tháng 9 năm 2011 của Tổng Thanh tra Chính phủ quy định tiêu chuẩn Chánh Thanh tra Bộ, cơ quan ngang Bộ.\n3. Thông tư số 09/2011/TT-TTCP ngày 12 tháng 9 năm 2011 của Tổng Thanh tra Chính phủ quy định tiêu chuẩn Chánh Thanh tra tỉnh, thành phố trực thuộc Trung ương.\n4. Thông tư số 01/2012/TT-TTCP ngày 09 tháng 4 năm 2012 của Tổng Thanh tra Chính phủ quy định mẫu và việc quản lý, sử dụng Thẻ Thanh tra.\n5. Thông tư số 01/2013/TT-TTCP ngày 12 tháng 3 năm 2013 của Tổng Thanh tra Chính phủ quy định về hoạt động theo dõi, đôn đốc, kiểm tra việc thực hiện kết luận, kiến nghị, quyết định xử lý về thanh tra.\n6. Thông tư số 02/2013/TT-TTCP ngày 02 tháng 4 năm 2013 của Tổng Thanh tra Chính phủ quy định về soạn thảo, thẩm định, ban hành văn bản quy phạm pháp luật thuộc trách nhiệm của Thanh tra Chính phủ.\n7. Thông tư số 06/2013/TT-TTCP ngày 30 tháng 9 năm 2013 của Tổng Thanh tra Chính phủ quy định quy trình giải quyết tố cáo.\n8. Thông tư số 07/2013/TT-TTCP ngày 31 tháng 10 năm 2013 của Tổng Thanh tra Chính phủ quy định quy trình giải quyết khiếu nại hành chính.\n9. Thông tư số 08/2013/TT-TTCP ngày 31 tháng 10 năm 2013 của Tổng Thanh tra Chính phủ hướng dẫn thi hành các quy định về minh bạch tài sản, thu nhập.\n10. Thông tư số 02/2014/TT-TTCP ngày 29 tháng 4 năm 2014 của Tổng Thanh tra Chính phủ quy định chi tiết, hướng dẫn thi hành một số điều của Nghị định số 90/2013/NĐ-CP ngày 08 tháng 8 năm 2013 của Chính phủ quy định trách nhiệm giải trình của cơ quan nhà nước trong việc thực hiện nhiệm vụ, quyền hạn được giao.\n11. Thông tư số 04/2014/TT-TTCP ngày 18 tháng 9 năm 2014 của Tổng Thanh tra Chính phủ quy định về nhận định tình hình tham nhũng và đánh giá công tác phòng, chống tham nhũng.\n12. Thông tư số 09/2014/TT-TTCP ngày 24 tháng 11 năm 2014 của Tổng Thanh tra Chính phủ quy định tiêu chuẩn chức danh Phó Chánh Thanh tra Bộ, cơ quan ngang Bộ, Phó Chánh Thanh tra tỉnh, thành phố trực thuộc Trung ương.\n13. Thông tư số 04/2015/TT-TTCP ngày 09 tháng 7 năm 2015 của Tổng Thanh tra Chính phủ quy định công tác bảo vệ bí mật nhà nước trong ngành Thanh tra.\n14. Thông tư số 06/2015/TT-TTCP ngày 21 tháng 10 năm 2015 của Tổng Thanh tra Chính phủ quy định về rà soát, hệ thống hóa, pháp điển, kiểm tra, xử lý văn bản quy phạm pháp luật; theo dõi tình hình thi hành pháp luật thuộc trách nhiệm của Thanh tra Chính phủ.\n15. Thông tư số 02/2016/TT-TTCP ngày 20 tháng 10 năm 2016 của Tổng Thanh tra Chính phủ sửa đổi, bổ sung một số điều của Thông tư số 07/2013/TT-TTCP ngày 31 tháng 10 năm 2013 của Tổng Thanh tra Chính phủ quy định quy trình giải quyết khiếu nại hành chính.\n16. Thông tư số 04/2021/TT-TTCP ngày 01 tháng 10 năm 2021 của Tổng Thanh tra Chính phủ quy định quy trình tiếp công dân.\n17. Thông tư số 06/2021/TT-TTCP ngày 01 tháng 10 năm 2021 của Tổng Thanh tra Chính phủ quy định về tổ chức, hoạt động của đoàn thanh tra và trình tự, thủ tục tiến hành một cuộc thanh tra.\n18. Thông tư số 02/2025/TT-TTCP ngày 25 tháng 6 năm 2025 của Tổng Thanh tra Chính phủ hướng dẫn thực hiện một số quy định thuộc lĩnh vực quản lý nhà nước của Thanh tra Chính phủ liên quan đến chính quyền địa phương 02 cấp.\n",
+    "dieu-2.txt": "# 03/2026/TT-TTCP — Thông tư bãi bỏ một số thông tư của Tổng Thanh tra Chính phủ (15/8/2026)\n# nguồn: https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-03-2026-tt-ttcp-bai-bo-mot-so-thong-tu-cua-tong-thanh-tra-chinh-phu--52a5f5a0-a1fa-11f1-9e30-d727e74a61bb; nạp 2026-12-16\nĐiều 2. Điều khoản thi hành\n1. Thông tư này có hiệu lực thi hành kể từ ngày 01 tháng 10 năm 2026.\n2. Vụ trưởng Vụ Pháp chế, Chánh Văn phòng Thanh tra Chính phủ, Thủ trưởng các vụ, cục, đơn vị thuộc Thanh tra Chính phủ và các cơ quan, tổ chức, cá nhân có liên quan chịu trách nhiệm thi hành Thông tư này./.\nNơi nhận:\n- Công báo; CSDL quốc gia về pháp luật; Cổng TTĐT của Thanh tra Chính phủ; (lược bớt danh sách nơi nhận)\n- Lưu: VT, PC (10 bản).\nKT. TỔNG THANH TRA\nPHÓ TỔNG THANH TRA\n(Đã ký)\nLê Tiến Đạt\n",
+    "muc_luc.txt": "# 03/2026/TT-TTCP — Thông tư bãi bỏ một số thông tư của Tổng Thanh tra Chính phủ (15/8/2026)\n# nguồn: https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-03-2026-tt-ttcp-bai-bo-mot-so-thong-tu-cua-tong-thanh-tra-chinh-phu--52a5f5a0-a1fa-11f1-9e30-d727e74a61bb; nạp 2026-12-16\n  Điều 1. Bãi bỏ toàn bộ các thông tư của Tổng Thanh tra Chính phủ\n  Điều 2. Điều khoản thi hành\n"
+  }
+}

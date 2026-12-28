@@ -1,0 +1,37 @@
+{
+  "van_ban": {
+    "kiem_tra": [
+      {
+        "ngay": "2026-12-14",
+        "bac": "B",
+        "bang": "lawgical",
+        "noi_dung": "06/2022/QH15 \"Hết hiệu lực một phần\"; sửa đổi bởi 06/2026/QH16 (23/04/2026) còn hiệu lực.",
+        "link": "lawgical.vn — Danh mục Luật (get_laws)"
+      },
+      {
+        "ngay": "2026-12-14",
+        "bac": "A",
+        "bang": "web",
+        "noi_dung": "Luật 06/2026/QH16 hiệu lực 01/10/2026.",
+        "link": "https://congbao.chinhphu.vn/van-ban/luat-so-06-2026-qh16-469533.htm"
+      }
+    ],
+    "toan_van": null,
+    "sua_doi_boi": [
+      "06/2026/QH16"
+    ],
+    "ma": "thi_dua_khen_thuong",
+    "so_hieu": "06/2022/QH15",
+    "ten": "Luật Thi đua, khen thưởng",
+    "hieu_luc_tu": "",
+    "het_hieu_luc": "",
+    "dung_cho": [
+      "thi-dua-khen-thuong"
+    ],
+    "quy_dinh": [],
+    "da_kiem_tra": false,
+    "loai": "Luật",
+    "co_quan": "Quốc hội"
+  },
+  "tep": {}
+}

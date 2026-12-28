@@ -1,0 +1,35 @@
+{
+  "van_ban": {
+    "kiem_tra": [
+      {
+        "ngay": "2026-12-14",
+        "bac": "B",
+        "bang": "lawgical",
+        "noi_dung": "35/2013/QH13 còn hiệu lực; luật mới 16/2026/QH16 \"Chưa có hiệu lực\".",
+        "link": "lawgical.vn — Danh mục Luật (get_laws)"
+      },
+      {
+        "ngay": "2026-12-14",
+        "bac": "A",
+        "bang": "web",
+        "noi_dung": "Luật 16/2026/QH16 hiệu lực 01/03/2027 thay luật này; vụ việc chưa kết thúc trước đó tiếp tục theo 35/2013 (Điều 35).",
+        "link": "https://congbao.chinhphu.vn/van-ban/luat-so-16-2026-qh16-470451.htm"
+      }
+    ],
+    "toan_van": null,
+    "sua_doi_boi": [],
+    "ma": "hoa_giai_co_so",
+    "so_hieu": "35/2013/QH13",
+    "ten": "Luật Hòa giải ở cơ sở",
+    "hieu_luc_tu": "",
+    "het_hieu_luc": "2027-03-01",
+    "dung_cho": [
+      "hoa-giai"
+    ],
+    "quy_dinh": [],
+    "da_kiem_tra": false,
+    "loai": "Luật",
+    "co_quan": "Quốc hội"
+  },
+  "tep": {}
+}

@@ -1,0 +1,36 @@
+{
+  "van_ban": {
+    "kiem_tra": [
+      {
+        "ngay": "2026-12-14",
+        "bac": "B",
+        "bang": "lawgical",
+        "noi_dung": "Còn hiệu lực; ban hành 26/06/2025.",
+        "link": "lawgical.vn — Danh mục Luật (get_laws)"
+      },
+      {
+        "ngay": "2026-12-14",
+        "bac": "A",
+        "bang": "web",
+        "noi_dung": "Hiệu lực 01/01/2026 (Điều 38).",
+        "link": "https://vanban.chinhphu.vn/?classid=1&docid=214590&pageid=27160"
+      }
+    ],
+    "toan_van": null,
+    "sua_doi_boi": [],
+    "ma": "luat_bvdlcn",
+    "so_hieu": "91/2025/QH15",
+    "ten": "Luật Bảo vệ dữ liệu cá nhân",
+    "hieu_luc_tu": "2026-01-01",
+    "het_hieu_luc": "",
+    "dung_cho": [
+      "tiep-nhan-don",
+      "kntc-thu-tuc"
+    ],
+    "quy_dinh": [],
+    "da_kiem_tra": false,
+    "loai": "Luật",
+    "co_quan": "Quốc hội"
+  },
+  "tep": {}
+}

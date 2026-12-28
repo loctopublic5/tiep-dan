@@ -1,0 +1,33 @@
+{
+  "van_ban": {
+    "kiem_tra": [
+      {
+        "ngay": "2026-12-14",
+        "bac": "B",
+        "bang": "lawgical",
+        "noi_dung": "Còn hiệu lực; ban hành 10/12/2025.",
+        "link": "lawgical.vn — Danh mục Luật (get_laws)"
+      },
+      {
+        "ngay": "2026-12-14",
+        "bac": "A",
+        "bang": "web",
+        "noi_dung": "Hiệu lực 01/03/2026; chuyển tiếp 12–18 tháng cho hệ thống AI đang có.",
+        "link": "https://congbao.chinhphu.vn/van-ban/luat-so-134-2025-qh15-468694.htm"
+      }
+    ],
+    "toan_van": null,
+    "sua_doi_boi": [],
+    "ma": "luat_ai",
+    "so_hieu": "134/2025/QH15",
+    "ten": "Luật Trí tuệ nhân tạo",
+    "hieu_luc_tu": "2026-03-01",
+    "het_hieu_luc": "",
+    "dung_cho": [],
+    "quy_dinh": [],
+    "da_kiem_tra": false,
+    "loai": "Luật",
+    "co_quan": "Quốc hội"
+  },
+  "tep": {}
+}

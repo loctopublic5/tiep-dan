@@ -1,0 +1,30 @@
+{
+  "van_ban": {
+    "kiem_tra": [
+      {
+        "ngay": "2026-12-23",
+        "bac": "B",
+        "bang": "lawgical",
+        "noi_dung": "Đúng số, cơ quan, loại; ghi \"Hết hiệu lực một phần\" (chưa tra phần nào).",
+        "link": "https://lawgical.vn/tra-cuu/van-ban/luat-72-2025-qh15"
+      }
+    ],
+    "toan_van": null,
+    "sua_doi_boi": [],
+    "ma": "luat_cqdp",
+    "so_hieu": "72/2025/QH15",
+    "ten": "Luật Tổ chức chính quyền địa phương (16/6/2025)",
+    "loai": "Luật",
+    "co_quan": "Quốc hội",
+    "hieu_luc_tu": "2025-06-16",
+    "het_hieu_luc": "",
+    "dung_cho": [
+      "kntc-thu-tuc",
+      "ke-hoach-nam"
+    ],
+    "quy_dinh": [],
+    "da_kiem_tra": false,
+    "_ghi_chu": "Chỉ dùng ở dòng căn cứ của quyết định. Chưa tra phần nào đã hết hiệu lực."
+  },
+  "tep": {}
+}
