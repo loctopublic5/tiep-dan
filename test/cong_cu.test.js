@@ -11,6 +11,7 @@ const H = require('../chung/scripts/han_kntc.js');
 const D = require('../chung/scripts/don_doc.js');
 const B = require('../chung/scripts/bao_cao.js');
 const S = require('../chung/scripts/sang_thang.js');
+const X = require('../chung/scripts/xlsx_sua.js');
 const { ghiBang } = require('../chung/scripts/bang_xlsx.js');
 const { taoBieu, thuMuc } = require('./bieu_gia.js');
 
@@ -68,8 +69,69 @@ test('don_doc: số đơn khớp biểu; đơn tố cáo không lộ tên, đị
 test('sang_thang: chỉ chuyển đơn chưa xong; từ chối nhảy tháng', () => {
   const f = taoBieu(thuMuc(), { them12: { N6: 1, O6: 0 } }), k = S.keHoach(f, { thang: 1, nam: 2027 });
   assert.deepStrictEqual([k.ten_moi, k.nam_moi, k.con, k.xoa], ['Tháng 1', true, 3, [6]]);
-  assert.throws(() => so.canExcel('linux'), /tab Code/);
   assert.throws(() => S.keHoach(f, { thang: 2, nam: 2027 }), /tháng tiếp theo phải là tháng 1\/2027/);
+});
+
+/** Mỗi mã, phần trong file .xlsx phải có thật và không trùng (trùng là Excel không mở được). */
+function soatXlsx(f) {
+  const m = L.docZip(f), co = new Set(m.map((x) => x.ten)), rel = L.layNoiDung(m, 'xl/_rels/workbook.xml.rels'), wb = L.layNoiDung(m, 'xl/workbook.xml');
+  const ids = [...rel.matchAll(/\bId="([^"]+)"/g)].map((x) => x[1]), sheet = [...wb.matchAll(/<sheet\b[^>]*?sheetId="(\d+)" r:id="([^"]+)"/g)];
+  for (const ds of [ids, sheet.map((s) => s[1]), sheet.map((s) => s[2]), m.map((x) => x.ten)]) assert.strictEqual(new Set(ds).size, ds.length, `trùng: ${ds}`);
+  for (const x of rel.matchAll(/Target="([^"]+)"/g)) assert.ok(co.has(`xl/${x[1]}`), `thiếu ${x[1]}`);
+  assert.ok(sheet.every((s) => ids.includes(s[2])));
+}
+test('sang_thang: ra file mới không cần Excel; sang năm, rồi mở tiếp tháng sau từ chính file đó', () => {
+  const dir = thuMuc(), f = taoBieu(dir, { them12: { N6: 1, O6: 0, G8: '=G5' } }), goc = fs.readFileSync(f), t1 = path.join(dir, 't1.xlsx'), t2 = path.join(dir, 't2.xlsx');
+  assert.strictEqual(S.sangThang(f, { thang: 1, nam: 2027, ra: t1, dongTrong: 5 }).chuyen_sang, 3);
+  assert.ok(goc.equals(fs.readFileSync(f)), 'biểu gốc không đổi');
+  soatXlsx(t1);
+  const b = so.moBieu(t1), s = b.sheets[0], o = so.docO(s, b.ss);
+  assert.deepStrictEqual(b.sheets.map((x) => x.ten), ['Tháng 1', 'KNTC']);
+  assert.match(o.get(1).get(1), /THÁNG 1$/);
+  assert.deepStrictEqual([o.get(4).get(2), o.get(8).get(2)], ['Tháng 12 chuyển sang: 3 đơn', 'ĐƠN PHÁT SINH THÁNG 1']);
+  assert.deepStrictEqual([5, 6, 7].map((r) => o.get(r).get(2)), ['Trần Thị Mẫu', 'Đỗ Thị Thử', 'Đỗ Thị Thử'], 'ô gộp dọc: mỗi dòng đủ tên');
+  assert.ok(!o.has(3) || !/Phạm Văn Ví Dụ/.test(JSON.stringify([...o].map(([, m]) => [...m]))), 'đơn đã xong không chuyển sang');
+  assert.strictEqual(o.get(4).get(15), 3, 'tổng tính sẵn, không chờ Excel');
+  const kieu = (r) => +s.xml.match(new RegExp(`<c r="B${r}" s="(\\d+)"`))[1];
+  assert.deepStrictEqual([kieu(5), kieu(9)], [4, 6], 'dòng trống theo khung dòng đơn, bỏ màu tô');
+  assert.ok(!/Phạm Văn Ví Dụ/.test(L.layNoiDung(b.cacMuc, 'xl/sharedStrings.xml')), 'chữ của sheet đã bỏ không nằm lại trong file');
+  const don = path.join(dir, 'don.json');
+  fs.writeFileSync(don, JSON.stringify({ da_chot: { ten: 'x' }, nguoi_gui: { ho_ten: 'Người Mới' }, tom_tat: 'a & b <c>', ngay_nhan: '2027-01-05', de_xuat: { loai: 'to_cao' } }));
+  assert.deepStrictEqual(so.them(t1, { don }).canh_bao, [], 'dòng trống nằm trong vùng tổng');
+  assert.strictEqual(S.sangThang(t1, { thang: 2, nam: 2027, ra: t2 }).chuyen_sang, 4);
+  soatXlsx(t2);
+  assert.deepStrictEqual(so.moBieu(t2).sheets.map((x) => x.ten), ['Tháng 1', 'Tháng 2', 'KNTC']);
+});
+
+test('sang_thang: biểu đang lọc, có dòng ẩn; tháng không còn đơn nào', () => {
+  const dir = thuMuc(), f = taoBieu(dir, { them12: { O5: 1, O8: 1, N5: 1, N8: 1, O6: 1 } }), ra = path.join(dir, 'ra.xlsx'), b = so.moBieu(f), s = b.sheets.find((x) => x.ten === 'Tháng 12');
+  L.ghiZip(f, b.cacMuc, { [s.muc]: s.xml.replace('<row r="6"', '<row r="6" hidden="1"').replace('</sheetData>', '</sheetData><autoFilter ref="A3:O9"><filterColumn colId="13"><filters><filter val="1"/></filters></filterColumn></autoFilter>').replace('<sheetData>', '<sheetPr filterMode="1"/><sheetData>') });
+  const con = so.docBieu(f).sheets.find((x) => x.sheet.ten === 'Tháng 12').don.filter((d) => !d.da_xong).length;
+  const r = S.sangThang(f, { thang: 1, nam: 2027, ra, dongTrong: 3 }), x = so.moBieu(ra).sheets[0].xml;
+  assert.strictEqual(r.chuyen_sang, con);
+  assert.ok(!/hidden="1"|filterColumn|filterMode/.test(x));
+  assert.strictEqual(x.match(/<autoFilter/g).length, 1);
+  soatXlsx(ra);
+});
+
+test('xlsx_sua: tính công thức, công thức chia sẻ; hàm lạ thì không đoán', () => {
+  const o = { 'A1': 2, 'A2': 3, 'B1': 'chữ', 'C1': 10 }, lay = (s, c, r) => o[`${s ? 'C' : so.chuCot(c)}${r}`];
+  for (const [f, v] of [['+A1+A2*2', 8], ['SUM(A1:B2,4)-1', 8], ['(A1-A2)/2', -0.5], ["+'Tháng 1'!Z1", 10], ['A1*50%', 1], ['-A1+A9', -2]]) assert.strictEqual(X.giaTri(f, lay), v, f);
+  assert.strictEqual(X.giaTri('$A1*A$1', lay, 2, 1), 30, 'chia sẻ: chỉ dời phần không có $');
+  for (const f of ['VLOOKUP(A1,A1:B2,2)', '+#REF!/2', 'A1+B1', 'A1/A9', 'SUM(A1']) assert.throws(() => X.giaTri(f, lay), /./, f);
+});
+
+test('bao_cao dien: ghi đúng ô, tính lại tổng, không đè công thức', () => {
+  const dir = thuMuc(), f = path.join(dir, 'b.xlsx'), ra = path.join(dir, 'ra.xlsx'), so_lieu = { '01 TCD': { F: 7, G: null } }, ky = { tu: '2026-12-15', den: '2027-01-14' };
+  ghiBang(f, { sheet: '01 TCD', tren: ['Số liệu tính từ ngày 15/11/2026 đến ngày 14/12/2026'], tieuDe: ['BIỂU'], cot: Array.from({ length: 8 }, (_, i) => ({ ten: `c${i}`, rong: 6 })), hang: [['Tháng 1', 0, 0, 0, 0, 1, 2, 0]] });
+  const b = so.moBieu(f), s = b.sheets[0];
+  L.ghiZip(f, b.cacMuc, { [s.muc]: s.xml.replace(/<c r="B4" s="4"><v>0<\/v><\/c>/, '<c r="B4" s="4"><f>F4+L4+R4</f><v>1</v></c>') });
+  const r = B.dien(f, { ky: 'Tháng 1', du: { ky, so_lieu }, ra });
+  const k = so.moBieu(ra), o = so.docO(k.sheets[0], k.ss);
+  assert.deepStrictEqual([o.get(4).get(2), o.get(4).get(6), o.get(4).get(7)], [7, 7, 2]);
+  assert.match(o.get(1).get(1), /15\/12\/2026 đến ngày 14\/01\/2027/);
+  assert.deepStrictEqual([r.da_dien, r.con_trong], [1, ['01 TCD!G4']]);
+  assert.throws(() => B.dien(f, { ky: 'Tháng 1', du: { ky, so_lieu: { '01 TCD': { B: 1 } } }, ra: path.join(dir, 'x.xlsx') }), /có công thức/);
 });
 
 test('bao_cao so-lieu: đếm đúng kỳ; ô máy không đếm được để null, không ghi 0', () => {

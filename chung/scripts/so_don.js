@@ -532,9 +532,6 @@ const TEN = [[/^phong (ht|ha tang)\b/, 'Phòng Hạ tầng - Nông nghiệp và 
 /** Tên đầy đủ của đơn vị ghi tắt trong biểu; ô ghi hai đơn vị thì giữ nguyên. */
 const tenDonVi = (v) => { const k = khoaDonVi(v); return (TEN.find(([re]) => re.test(k)) || [])[1] || v; };
 
-/** Dừng sớm khi máy không thể có Excel (phiên Cowork là máy ảo Linux). */
-const canExcel = (he = process.platform) => { if (he !== 'win32') dung('Lệnh này cần Excel trên Windows. Phiên Cowork chạy trong máy ảo Linux nên không mở được Excel: mở phiên mới ở tab Code, chọn thư mục trên máy (Local). Biểu gốc giữ nguyên.'); };
-
 if (require.main === module) {
   const t = thamSo(process.argv.slice(2));
   const lenh = t._[0];
@@ -571,15 +568,20 @@ function cauHinh(goc, { bieu, xacNhan = false } = {}) {
   if (!goc || !fs.existsSync(goc)) dung('Cần --goc là thư mục gốc đã có.');
   const f = path.join(goc, 'Tiếp dân', 'cau_hinh.json');
   const ch = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : { bieu: '', xac_nhan: null };
+  const that = (b) => (b && !path.isAbsolute(b) && !/^[A-Za-z]:/.test(b) ? path.resolve(goc, b) : b);
   if (bieu) {
     if (!fs.existsSync(bieu)) dung(`Không thấy biểu: ${bieu}`);
     const tuyet = path.resolve(bieu);
-    if (tuyet !== ch.bieu) Object.assign(ch, { bieu: tuyet, xac_nhan: null });
+    // Biểu trong thư mục gốc thì nhớ đường dẫn tính từ gốc: Claude Chat chạy trên đám mây, thư mục gốc nằm ở đường dẫn khác.
+    const tu = path.relative(path.resolve(goc), tuyet), nho = tu.startsWith('..') || path.isAbsolute(tu) ? tuyet : tu.split(path.sep).join('/');
+    if (tuyet !== that(ch.bieu)) ch.xac_nhan = null;
+    ch.bieu = nho;
     if (xacNhan) ch.xac_nhan = { ngay: homNay(), so_don: Object.fromEntries(doc(tuyet).map((x) => [x.sheet, x.so_don])) };
     fs.mkdirSync(path.dirname(f), { recursive: true });
     fs.writeFileSync(f, JSON.stringify(ch, null, 2) + '\n');
   } else if (xacNhan) dung('--xac-nhan cần --bieu.');
-  return { file: f, ...ch, bieu_con: !!ch.bieu && fs.existsSync(ch.bieu) };
+  const b = that(ch.bieu);
+  return { file: f, ...ch, bieu: b, bieu_con: !!b && fs.existsSync(b) };
 }
 
-module.exports = { tenDonVi, canExcel, cauHinh, cacNgay, docBieu, doc, loc, soat, dem, trung, them, capNhat, giaTriDong, dangMo, sheetThang, laSheetThang, khoaDonVi, gopDon, congNgay, cachNgay, ddmmyyyy, homNay, moBieu, docO, soCot, chuCot, oMoi, boDau, thamSo, LoiDung };
+module.exports = { tenDonVi, cauHinh, cacNgay, docBieu, doc, loc, soat, dem, trung, them, capNhat, giaTriDong, dangMo, sheetThang, laSheetThang, khoaDonVi, gopDon, congNgay, cachNgay, ddmmyyyy, homNay, moBieu, docO, soCot, chuCot, oMoi, boDau, thamSo, LoiDung };

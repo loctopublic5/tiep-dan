@@ -1,7 +1,7 @@
 # tiep-dan
 
 Plugin Claude cho cán bộ tiếp công dân xã Quốc Oai (tên khai báo `tiep-dan`), tách ra từ `noi_vu-tu_phap`.
-Bản 0.4.0 (mang sẵn kho luật): đủ 9 skill dùng thử được. Cán bộ nói gì, dùng skill nào:
+Bản 0.5.0 (mang sẵn kho luật, chạy được trong Claude Chat, không cần Excel): đủ 9 skill dùng thử được. Cán bộ nói gì, dùng skill nào:
 
 | Cán bộ nói | Skill |
 |---|---|

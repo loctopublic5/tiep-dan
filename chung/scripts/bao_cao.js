@@ -5,7 +5,7 @@
  *   node bao_cao.js so-lieu --bieu "<biểu theo dõi>.xlsx" --tu YYYY-MM-DD --den YYYY-MM-DD [--goc <gốc>] --ra so_lieu.json
  *        Đếm từ biểu theo dõi và sổ tiếp công dân, ĐỀ XUẤT số cho từng ô, kèm nguồn; ô không đếm được thì để null (cán bộ điền).
  *   node bao_cao.js dien --bieu-mau "<biểu báo cáo>.xlsx" --ky "Tháng 12" --so-lieu so_lieu.json --ra "<biểu mới>.xlsx"
- *        Điền vào BẢN SAO bằng Excel đã cài: dòng của kỳ, cột theo chữ cái (sheet 01 PCTN: theo mã số). Từ chối ô có công thức,
+ *        Điền vào BẢN SAO (không cần Excel, tự tính lại công thức): dòng của kỳ, cột theo chữ cái (sheet 01 PCTN: theo mã số). Từ chối ô có công thức,
  *        ô còn null thì giữ nguyên và báo lại. Sửa luôn dòng "Số liệu tính từ ngày…". Đọc lại file và kiểm chéo.
  *   node bao_cao.js kiem --bieu-mau "<biểu>.xlsx" --ky "Tháng 12"          Chỉ kiểm chéo.
  *   node bao_cao.js loi-van --bieu-mau "<biểu>.xlsx" --ky "Tháng 12" --tu … --den … [--bieu-truoc "<biểu năm trước>.xlsx"] --ra du_lieu.json
@@ -14,9 +14,9 @@
  */
 'use strict';
 const fs = require('fs');
-const os = require('os');
 const path = require('path');
-const { spawnSync } = require('child_process');
+const L = require('./docx_lib.js');
+const X = require('./xlsx_sua.js');
 const so = require('./so_don.js');
 const { dem: demTiep } = require('./tiep_dan.js');
 
@@ -137,22 +137,6 @@ function docSoLieu(f) {
 
 /* ---------------------------------------------------------------- điền biểu ---- */
 
-const PS = String.raw`param([string]$f)
-$ErrorActionPreference = 'Stop'
-$k = Get-Content -LiteralPath $f -Raw -Encoding UTF8 | ConvertFrom-Json
-$x = New-Object -ComObject Excel.Application; $x.Visible = $false; $x.DisplayAlerts = $false; $x.ScreenUpdating = $false
-try {
-  $x.AutomationSecurity = 3
-  $wb = $x.Workbooks.Open([string]$k.file, 0, $false)
-  foreach ($g in $k.ghi) {
-    $o = $wb.Worksheets.Item([string]$g.sheet).Range([string]$g.o)
-    if ($g.so) { $v = [double]$g.v } else { $v = [string]$g.v }
-    [void][System.__ComObject].InvokeMember('Value2', [Reflection.BindingFlags]::SetProperty, $null, $o, @($v))
-  }
-  $x.CalculateFull(); $wb.Save(); $wb.Close($false); 'XONG'
-} finally { $x.Quit(); [void][Runtime.InteropServices.Marshal]::ReleaseComObject($x) }
-`;
-
 function dien(file, { ky, du, ra }) {
   if (!ra || !/\.xlsx$/i.test(ra)) dung('Cần --ra "<file mới>.xlsx".');
   if (fs.existsSync(ra)) dung(`${path.basename(ra)} đã có — chọn tên khác, không ghi đè.`);
@@ -186,22 +170,18 @@ function dien(file, { ky, du, ra }) {
       if (mo !== cu && !thay.has(cu) && !coCongThuc(s, chuCot(c) + r)) { thay.add(cu); ghi.push({ sheet: s.ten, o: chuCot(c) + r, v: mo, so: false }); }
     }
   }
-  so.canExcel();
-  const tam = fs.mkdtempSync(path.join(os.tmpdir(), 'bao-cao-'));
-  let doc;
+  const b = so.moBieu(file), tam = `${ra}.dang-ghi`;
+  let chua_tinh;
   try {
-    const lam = path.join(tam, 'bieu.xlsx');
-    fs.copyFileSync(file, lam);
-    fs.writeFileSync(path.join(tam, 'k.json'), JSON.stringify({ file: lam, ghi }));
-    fs.writeFileSync(path.join(tam, 'lam.ps1'), '\ufeff' + PS);
-    const r = spawnSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(tam, 'lam.ps1'), path.join(tam, 'k.json')], { encoding: 'utf8', timeout: 180000 });
-    if (!/XONG/.test(r.stdout || '')) dung(`Excel không làm được: ${boDau(r.stderr || r.error?.message || '').slice(0, 400)} Biểu gốc giữ nguyên.`);
-    doc = docBang(lam);
+    for (const g of ghi) { const s = b.sheets.find((x) => x.ten === g.sheet); s.xml = X.datO(s.xml, g.o, g.v); }
+    const t = X.tinhCongThuc(b.sheets, b.ss); chua_tinh = t.chua_tinh;
+    L.ghiZip(tam, b.cacMuc, { 'xl/workbook.xml': X.tinhLaiKhiMo(b.wb), ...Object.fromEntries(b.sheets.map((s) => [s.muc, t.xml[s.ten]])) });
+    const doc = docBang(tam);
     const sai = ghi.filter((g) => { const [, c, d] = g.o.match(/^([A-Z]+)(\d+)$/); const v = doc.find((s) => s.ten === g.sheet).o.get(+d)?.get(soCot(c)); return g.so ? Number(v || 0) !== g.v : chuan(v) !== chuan(g.v); });
     if (sai.length) dung(`Đọc lại thấy ${sai.length} ô không đúng số đã điền (${sai.slice(0, 5).map((g) => `${g.sheet}!${g.o}`).join(', ')}) — không giao file.`);
-    fs.copyFileSync(lam, ra);
-  } finally { fs.rmSync(tam, { recursive: true, force: true }); }
-  return { ra, ky, da_dien: soO, con_trong, kiem_cheo: kiem(ra, ky), ghi_chu: 'Biểu gốc chưa đổi. Ô còn trống giữ như trong biểu gốc.' };
+    fs.renameSync(tam, ra);
+  } finally { fs.rmSync(tam, { force: true }); }
+  return { ra, ky, da_dien: soO, con_trong, ...(chua_tinh.length ? { chua_tinh: `${chua_tinh.join(', ')}: máy chưa tính được, mở file bằng Excel sẽ tự tính; kiểm chéo dưới đây chưa gồm các ô này.` } : {}), kiem_cheo: kiem(ra, ky), ghi_chu: 'Biểu gốc chưa đổi. Ô còn trống giữ như trong biểu gốc.' };
 }
 
 /* ----------------------------------------------------------------- lời văn ---- */

@@ -50,6 +50,11 @@ Bản 0.3.1 (23/12/2026): sửa sau khi đóng vai cán bộ chạy thử gói �
 Bản 0.3.0 (23/12/2026): `scripts/van_ban.js` + `assets/mau_van_ban/`, `sang_thang.js`, `bang_xlsx.js`, `tiep_dan.js`, `han_kntc.js`, `don_doc.js`,
 `bao_cao.js`; `so_don.js` thêm `soat`, `cap-nhat`; `thoi_han.json` thêm 10 bước; `can_cu.json` thêm TT 06/2025, TT 06/2024, TT 01/2024 (hết hiệu lực),
 Luật Tổ chức chính quyền địa phương; `test/van_ban.test.js`, `test/cong_cu.test.js`.
+
+Bản 0.5.0 (30/12/2026): chạy đủ trong Claude Chat (đám mây Linux), bỏ hẳn phần gọi Excel. `scripts/xlsx_sua.js` (ghi ô, tính lại công thức) mới;
+`sang_thang.js`, `bao_cao.js dien` ghi thẳng file .xlsx, đã đối chiếu với kết quả bản cũ chạy bằng Excel: giá trị, công thức trùng khớp;
+`so_don.js cau-hinh` nhớ đường dẫn biểu tính từ thư mục gốc. `chung/QUY_TAC.md` mục "Chạy ở đâu" viết lại.
+
 `assets/tu_khoa_moc.json`: cùng cấu trúc với bản của noi_vu-tu_phap (`loc_trang.js` đọc), từ khoá thay bằng của
 đơn thư, giữ nguyên khối `nguong` (14/12/2026, cho skill `tiep-nhan-don`).
 

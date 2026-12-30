@@ -15,10 +15,11 @@ biểu theo dõi (sheet, dòng) hoặc lời cán bộ.
 
 ## Chạy ở đâu
 
-Phiên phải mở ở **tab Code** của Claude Desktop, trên Windows, chọn thư mục trên máy (Local). Phiên Cowork chạy lệnh trong máy ảo
-Linux: đọc đơn, tra luật được, nhưng không mở được Excel, Word của máy nên không sang tháng, không điền biểu, không đo trang chữ ký.
-Lệnh đầu tiên báo không phải Windows (`node -p process.platform` khác `win32`) thì nói ngay với cán bộ và dừng việc cần Excel, Word.
-Lệnh `node` không chạy được: bảo cán bộ cài Node.js (`winget install OpenJS.NodeJS.LTS`) rồi đóng, mở lại Claude.
+Cán bộ dùng Claude Chat (đã gộp Cowork), chọn thư mục làm việc ở **Project or folder**. Lệnh chạy trên máy Linux của Claude, không có
+Word, Excel; mọi script của plugin vẫn chạy đủ, trừ đo trang chữ ký (xem "Tự soát văn bản Word").
+- Không thấy thư mục của cán bộ: nhờ cán bộ bấm **Project or folder** → **Add folder** rồi chọn thư mục; không tự tạo thư mục khác thay thế.
+- File làm ra phải ghi vào thư mục cán bộ đã chọn, nêu tên file khi bàn giao. Trước khi ghi vào biểu, nhắc cán bộ đóng biểu trong Excel.
+- Lệnh trên Windows (`node -p process.platform` ra `win32`) mà không có `node`: bảo cán bộ cài `winget install OpenJS.NodeJS.LTS` rồi mở lại Claude.
 
 ## Thư mục làm việc
 
@@ -73,7 +74,7 @@ node <plugin>/chung/scripts/van_ban.js ds [--mau <mẫu>] | soan --mau <mẫu> -
 node <plugin>/chung/scripts/tai_vbpl.js "<link vbpl.vn | ItemID>" --ra "<file>.txt"   # tải toàn văn + tình trạng hiệu lực từ vbpl.vn để nạp kho
 ```
 
-- `loc_trang.js` cần poppler; không có thì bảo cán bộ `winget install oschwartz10612.Poppler`.
+- `loc_trang.js` cần poppler. Không có: trên Linux thì đọc thẳng file PDF, ảnh; trên Windows thì bảo cán bộ `winget install oschwartz10612.Poppler`.
   Từ khoá mỏ neo (`assets/tu_khoa_moc.json`) là của đơn thư: lá đơn, phiếu chuyển đơn, biên bản ghi lời trình bày, giấy ủy quyền, văn bản đã giải quyết trước.
 - `dien_mau.js`, `dien_bang.js` không ghi đè file đã có: hỏi rồi mới thêm `--ghi-de`.
 - `so_don.js doc|loc|dem|trung|them --bieu <xlsx>`: đọc, lọc theo hạn, đếm kỳ 15→14, tìm đơn trùng, thêm dòng (xem đầu file). Chỉ `them`, `cap-nhat` ghi. `them` cần `da_chot`, từ chối khi Excel đang mở, sao lưu trước, tự đọc lại. Lần đầu: chạy `doc` trên bản sao biểu, cán bộ xác nhận số đếm rồi mới cho `them`.
@@ -82,7 +83,7 @@ node <plugin>/chung/scripts/tai_vbpl.js "<link vbpl.vn | ItemID>" --ra "<file>.t
 - `van_ban.js`: mọi văn bản của plugin soạn từ mẫu chữ ở `assets/mau_van_ban/*.txt` (xã đổi lời thì sửa file .txt). Ô thiếu in «CẦN ĐIỀN»; đơn tố cáo tự giấu tên, địa chỉ.
 - `tiep_dan.js them|dem|in|lich --goc <gốc>`: sổ tiếp công dân, số liệu Biểu 01/TCD, lịch tiếp của Chủ tịch.
 - `han_kntc.js --loai khieu_nai|to_cao|tiep_dan --moc <json>`: hạn từng bước theo `thoi_han.json`.
-- `don_doc.js thang|vu`: công văn đôn đốc và biểu kèm. `sang_thang.js`: mở sheet tháng mới, ra file mới. `bao_cao.js so-lieu|dien|kiem|loi-van`: 6 biểu báo cáo và biểu PCTN. `sang_thang.js` và `bao_cao.js dien` cần Excel trên máy.
+- `don_doc.js thang|vu`: công văn đôn đốc và biểu kèm. `sang_thang.js`: mở sheet tháng mới, ra file mới. `bao_cao.js so-lieu|dien|kiem|loi-van`: 6 biểu báo cáo và biểu PCTN. Không lệnh nào cần Excel; có `canh_bao` hoặc `chua_tinh` thì nói lại với cán bộ.
 - Tên người ký: `<gốc>/Tiếp dân/cau_hinh.json`, mục `"gia_tri"`: `chanh_van_phong`, `pho_chanh_van_phong`, `chu_tich`, `pho_chu_tich_phu_trach`. Chưa có thì hỏi cán bộ một lần rồi ghi vào đó (giữ nguyên các mục khác của file). Không ghi vào file của plugin: cập nhật plugin là mất.
 - `phieu_don.js --don <don.json> [--ghi-de]`: phiếu đề xuất xử lý đơn ra Word, cạnh don.json.
 
@@ -96,7 +97,8 @@ Mọi file Word giao cán bộ phải được tự soát trước khi báo xong
 - Cách làm: văn bản qua `dien_mau.js` tự được `can_trang.chuanTrang` xử lý. Văn bản tự dựng thì qua
   `can_trang.giuKhoiKy`. Sau đó chạy `node <plugin>/chung/scripts/can_trang.js "<file>.docx"` (cần Word):
   phần ký tràn trang thì lệnh tự thu giãn dòng; vẫn báo "⚠ CHỮ KÝ TÁCH TRANG" thì xem lại trước khi giao.
-- Máy không có Word thì nói rõ với cán bộ là chưa đo trang, nhờ mở file xem phần ký trước khi in.
+- Không có Word (Claude Chat): đổi file sang PDF nếu có sẵn công cụ (`soffice --headless --convert-to pdf`), xem ảnh trang cuối, chữ ký tách trang
+  thì thu gọn đoạn trước. Không đổi được thì nói rõ là chưa đo trang. Cả hai trường hợp đều nhờ cán bộ mở file bằng Word xem phần ký trước khi in.
 
 ## Bảo mật và bí mật người tố cáo
 

@@ -168,6 +168,14 @@ test('tiep-nhan-don: don.json mẫu trong SKILL.md ghi được vào biểu sau 
   assert.deepStrictEqual([d.ten, d.loai, d.linh_vuc, d.nguon], ['Nguyễn Văn A', 'KNPA', 'Đất đai', 'Bưu điện']);
 });
 
+test('so_don cau-hinh: chuyển thư mục gốc sang chỗ khác vẫn thấy biểu, giữ xác nhận', () => {
+  const dir = thuMuc(), goc = path.join(dir, 'may'), goc2 = path.join(dir, 'dam-may'); fs.mkdirSync(goc);
+  so.cauHinh(goc, { bieu: taoBieu(goc), xacNhan: true });
+  fs.renameSync(goc, goc2);
+  const r = so.cauHinh(goc2);
+  assert.ok(r.bieu_con && r.xac_nhan && r.bieu.startsWith(goc2));
+});
+
 test('so_don cau-hinh: nhớ biểu và số đếm đã xác nhận; đổi biểu thì xoá xác nhận', () => {
   const goc = thuMuc();
   assert.deepStrictEqual(so.cauHinh(goc).xac_nhan, null);
